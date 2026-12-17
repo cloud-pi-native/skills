@@ -39,18 +39,26 @@ behind it; no bare-request implementation.
    statement plus a `- [ ]` acceptance tasklist, Définition du fini — never
    the solution; analysis goes in comments. Search existing issues before
    creating. Open via `cpn-issue` and verify the Socle initialization via
-   `cpn-project`: current PI Backlog, `Status = Backlog`, `PI` unset and `Category`.
+   `cpn-project`: current PI Backlog, `Status = Backlog`, `PI` unset and `Epic`.
 2. **Triage before work**: set each empty, determinable field — labels
    from `gh label list`, never invented. Set and verify Assignee and Milestone
    at creation via `cpn-triage`. Triage alone does not schedule the issue.
 3. **Work on a planned issue**: follow the Socle selection below; never
    promote a new issue as part of opening or triaging it. Branch from
    `origin/main`, implement, commit.
-4. **Draft PR** via `cpn-pr`: verify Socle, `PI`, `Category`, draft state, exclusive
+4. **Draft PR** via `cpn-pr`: verify Socle, `PI`, `Epic`, draft state, exclusive
    team review request, the native issue link, Assignee and Milestone before handing off.
 5. **Human approving review is the merge gate** — do not self-merge.
 6. **Close deliberately**: verify every acceptance box, then close the issue
    with an evidence comment. Never rely on PR-merge auto-close.
+7. **Issue status on every transition.** Each phase moves the linked issue's
+   native planning status — `setIssueStatus` with the per-repo status ids from
+   `repository.planningStatuses`, read back after the write (mechanism in
+   `cpn-issue`, « Issue statuses »): `In progress` when work starts,
+   `In review` when the PR flips ready, `Done`/`Not planned`/`Duplicate`
+   only through the deliberate close. A change whose linked issue status did
+   not move is an incomplete change — the issue list must never lag the
+   PR behind it.
 
 Written artifacts — issues, PR bodies, comments — stay terse: one statement
 per fact, no rephrasing, no filler. Inflation buries signal.

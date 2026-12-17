@@ -69,7 +69,7 @@ gh issue create --repo cloud-pi-native/console \
 ```
 
 After opening, finish the Socle initialization in `cpn-project`: verify
-`PI-Backlog`, `Status = Backlog`, `PI` unset and `Category`. Apply `cpn-triage`
+`PI-Backlog`, `Status = Backlog`, `PI` unset and `Epic`. Apply `cpn-triage`
 immediately to set and reread `Assignee` and `Milestone` without promoting
 or scheduling the issue. Report missing values with the issue URL.
 
@@ -78,8 +78,7 @@ or scheduling the issue. Report missing values with the issue URL.
 Ouvrir une Épic seulement si plusieurs tickets livrables séparément
 concourent à un résultat commun qui mérite son propre suivi. Un ticket
 ordinaire suffit pour une seule unité. Ni le milestone de livraison ni le
-champ `Category` de Socle (la swimlane du Kanban) ne créent la relation
-parent–enfant.
+champ `Epic` de Socle ne créent la relation parent–enfant.
 
 1. **Épic.** Appliquer le parcours d’ouverture standard (dont Socle et
    triage). Indiquer le formulaire dédié `EPIC.yml` résolu ci-dessus dans
@@ -274,6 +273,12 @@ gh api graphql -f query='mutation($i:ID!,$s:ID!){ setIssueStatus(input:
 # read-back: the status and the close reason agree
 gh api repos/cloud-pi-native/console/issues/<N> --jq '{state, state_reason, status}'
 ```
+
+Ce statut n'est pas facultatif : tout changement lié à l'issue le déplace —
+`In progress` au début du travail, `In review` quand la PR passe ready,
+`Done`/`Not planned`/`Duplicate` à la fermeture délibérée (règle complète
+dans `cpn-dev`, Lifecycle). Un changement dont le statut de l'issue n'a pas
+bougé est un changement incomplet.
 
 ## Pitfalls
 

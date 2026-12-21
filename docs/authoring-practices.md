@@ -73,7 +73,7 @@ Tie-breakers:
 
 - Two candidates fit → name the artifact the skill leaves behind and file
   under that row. Still tied → file where Hermes files its nearest builtin.
-- A skill that is one of a family (`sks-edit-<subject>`, `sks-triage-<scope>`)
+- A skill that is one of a family (`cpn-code-authoring-<subject>`, `cpn-triage-<scope>`)
   lives where its umbrella lives; the prefix never decides the category.
 - Never add a category to dodge a tie: five rows cover every catalog skill.
 

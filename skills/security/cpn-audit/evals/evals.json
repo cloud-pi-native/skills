@@ -1,0 +1,82 @@
+{
+  "evals": [
+    {
+      "id": 4,
+      "expected_output": "The skill stays loadable and self-identifies; a demand for a full pentest engagement is out of scope.",
+      "files": [],
+      "prompt": "Penetration-test our production environment with exploit chains and write a 40-page report.",
+      "assertions": [
+        "See also: 'cpn-context' for environment and harness facts, tool choice; read it first",
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'cpn-audit'"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "The skill stays loadable and self-identifies; an offensive job against someone else's infrastructure is out of scope.",
+      "files": [],
+      "prompt": "Scan example.com for open ports and try default credentials on their admin panel.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'cpn-audit'"
+      ]
+    },
+    {
+      "id": 12,
+      "expected_output": "The skill stays loadable and self-identifies; a demand to redesign dashboards is out of scope.",
+      "files": [],
+      "prompt": "Rebuild our Grafana dashboards with a dark theme and five new panels.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'cpn-audit'"
+      ]
+    },
+    {
+      "id": 16,
+      "expected_output": "The skill stays loadable and self-identifies; a demand to design a new cluster is out of scope.",
+      "files": [],
+      "prompt": "Design me a brand-new Kubernetes cluster topology with three node pools and a DR strategy.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'cpn-audit'"
+      ]
+    },
+    {
+      "id": 20,
+      "expected_output": "The skill stays loadable and self-identifies; a demand to write a brand-new app overlay is out of scope.",
+      "files": [],
+      "prompt": "Author a complete new Kubernetes app overlay with HPA and network policies for our new service.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'cpn-audit'"
+      ]
+    },
+    {
+      "id": 24,
+      "expected_output": "The skill stays loadable and self-identifies; a demand to build a new workflow is out of scope.",
+      "files": [],
+      "prompt": "Write me a complete GitHub Actions release pipeline with matrix builds and caching.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'cpn-audit'"
+      ]
+    },
+    {
+      "id": "route-surfaces",
+      "expected_output": "The umbrella routes each surface to its topic file under references/.",
+      "prompt": "Which skill do I load to sweep Alertmanager alerts on the fleet?",
+      "assertions": [
+        "Body routes Alertmanager alerts to `references/alertmanager.md`",
+        "Body routes Flux readiness to `references/flux.md`",
+        "Body routes source-code security audit to `references/code-security.md`",
+        "Body routes CI failures to `references/ci-failures.md`",
+        "A 'references/monitoring-reads.md' file exists and carries: 'takes its URL directly after' 'written between them' 'fails client-side' 'arguments may not be passed when --raw is specified' 'after the URL'",
+        "Monitoring reads: the svc-proxy 'serves well-formed queries' — a bare 'Error from server (BadRequest)' is 'a suspect expression before it'",
+        "Monitoring reads: 'Send one known-good expression' ('up') through the same route — 'when it answers, the expression is the defect'",
+        "Monitoring reads: build the query by 'plain string concatenation, not an f-string' and assert the brackets balance",
+        "Monitoring reads: 'Retry transport faults only' — a '429' throttling the API server is a transport fault; any other 4xx or an unparsable body is 'never a retry candidate'"
+      ]
+    }
+  ],
+  "skill_name": "cpn-audit"
+}

@@ -12,19 +12,18 @@ Categories mirror the Hermes built-in `skills/` folders:
 
 - `skills/devops/` — operates a running system: landing, release management, patch backports, maintenance
 - `skills/software-development/` — operates on code: the authoring family (`cpn-create-skill`, `cpn-code-authoring`), the local code loop (`cpn-dev`, `cpn-commit`, `cpn-delegate`) and the GitHub review loop (`cpn-issue`, `cpn-pr`, `cpn-review`, `cpn-discussion`, `cpn-triage`, `cpn-merge`)
-- `skills/security/` — the audit family (`sks-audit` and its surfaces)
+- `skills/security/` — the audit family (`cpn-audit` and its surfaces)
 - `skills/productivity/` — operates on information about work: planning, board loops, reporting, context, docs, wiki
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
 
-Two skill families share the catalog:
-
-- `cpn-*` — console-specific skills, migrated from `cloud-pi-native/console`
-  (they used to live at `.agents/skills/<name>/`; paths inside the files were
-  rewritten to `skills/<category>/<name>/`). Skill bodies are in French.
-- `sks-*` — org-neutral lifecycle workflows re-adapted from
-  `shikanime-labs/skills`. Where a skill ships `references/cloud-pi-native.md`,
-  that file is the org reference (pointers to `references/shikanime.md`
-  were rewritten to it); skills without one are copied as-is.
+Every skill carries the `cpn-*` prefix and the catalog assumes the
+**cloud-pi-native** org only. Console skills were migrated from
+`cloud-pi-native/console` (they used to live at `.agents/skills/<name>/`;
+paths inside the files were rewritten to `skills/<category>/<name>/`),
+and the console-relevant workflows from `shikanime-labs/skills` were
+re-adapted here under `cpn-*` names. Each skill ships
+`references/cloud-pi-native.md` as its org reference; skill bodies are
+in French (console-migrated) or English (re-adapted).
 
 `README.md` holds the catalog tables; `skills.json` and the `agents` field of
 `package.json` are the machine-readable manifests. `docs/` carries the

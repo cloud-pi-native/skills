@@ -99,7 +99,7 @@ def main():
                 text = data.decode("utf-8")
             except UnicodeDecodeError:
                 continue
-            if re.search(r"\.agents/skills/cpn-", text):
+            if re.search(r"(?<!~/)\.agents/skills/cpn-", text):
                 fail(f"{os.path.relpath(p, ROOT)}: stale .agents/skills/cpn-* path (migration leftover)")
             for m in re.finditer(r"references/shikanime\.md", text):
                 if os.path.exists(os.path.join(ROOT, os.path.relpath(p, ROOT).split("/")[0],

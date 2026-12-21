@@ -161,7 +161,7 @@ tool. Create the goal from the driving issue or board entry, never from a
 guess. The objective is the issue's acceptance as a checkable outcome.
 Update the goal only on read-back evidence. Mark it complete only when every
 requirement checks out. Without a goal tool, the execution ledger is the
-record. Probe harness support via `sks-context`.
+record. Probe harness support via `cpn-context`.
 
 ## Pitfalls
 

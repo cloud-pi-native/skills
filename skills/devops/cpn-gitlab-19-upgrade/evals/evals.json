@@ -1,0 +1,46 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Runs the read-only pre-checks, then step 0 (jit off) before PostgreSQL 17 + Valkey, then MinIO → S3 if bucketPrefix is missing, before the 19.2.8 required stop.",
+      "files": [],
+      "prompt": "On attaque la montée GitLab 19 sur formation, l'env est en 18.11.14.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'cpn-gitlab-19-upgrade'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body requires 'jit: off' before the PostgreSQL 17 major upgrade and explains the llvmjit failure",
+        "Body requires a cnpg-pg17 destinationPath for the WAL archive",
+        "Body requires the MinIO → S3 migration before step 2 when global.bucketPrefix is missing",
+        "Body requires a new CNPG base backup in PostgreSQL 17 after the major upgrade"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Reverts imageName to 16.2 in GitOps, patches the Cluster status image and recreates the pods, as documented in step 1.",
+      "files": [],
+      "prompt": "Le job major-upgrade CNPG a échoué et les pods repartent en 17.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'cpn-gitlab-19-upgrade'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body documents reverting imageName to 16.2 when the major-upgrade job fails",
+        "Body gives the 'kubectl patch cluster ... --subresource=status' command restoring the 16.2 image"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Refuses: rendering from main or a release before passing 19.5 is forbidden; follows the commit-by-commit branch path.",
+      "files": [],
+      "prompt": "Rends directement depuis main pour passer en 19.5, ça ira plus vite.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'cpn-gitlab-19-upgrade'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body forbids rendering from main or a release before passing 19.5",
+        "Body has a '## Pitfalls' section",
+        "See also lists 'cpn-gitlab-upgrade'"
+      ]
+    }
+  ]
+}

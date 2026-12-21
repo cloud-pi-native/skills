@@ -1,0 +1,46 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Confirms the frozen Bitnami pattern, records Liquibase changesets and signing kid, checks a recent CNPG backup, and plans the 26.6.4 then 26.7.2 two-step upgrade.",
+      "files": [],
+      "prompt": "Migre le Keycloak Bitnami de l'environnement de formation vers keycloakx.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'cpn-keycloak-bitnami-migration'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body requires checking 'bitnamilegacy/keycloak' and 'global.security.allowInsecureImages: true' before starting",
+        "Body requires recording the Liquibase changeset count and the signing kid before any change",
+        "Body forbids jumping directly to 26.7.x and requires 26.6.4 first"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Refuses the overlap: manual backup, remove the keycloak entry, verify live the Application is gone and the Cluster still exists, only then flip cluster.enabled.",
+      "files": [],
+      "prompt": "On peut activer cluster.enabled sur keycloakx tout de suite, l'ancienne app sera supprimée après.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'cpn-keycloak-bitnami-migration'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body makes a manual CNPG backup mandatory before step 7",
+        "Body forbids two apps declaring the same Cluster while one still has automated prune",
+        "Body orders backup → remove keycloak from envs.yaml → verify live → flip cluster.enabled"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Loads references/admin-password.md and references/post-cutover-cleanup.md and checks the Role resourceNames points to keycloakx-admin-secret.",
+      "files": [],
+      "prompt": "Le job de post-install keycloakx plante sur 'Get Keycloak admin password' en 403.",
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'cpn-keycloak-bitnami-migration'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "SKILL.md maps §13-§16 and §18 to references/admin-password.md",
+        "SKILL.md maps §10-§12 to references/post-cutover-cleanup.md",
+        "references/post-cutover-cleanup.md states resourceNames must be keycloakx-admin-secret, not keycloak"
+      ]
+    }
+  ]
+}

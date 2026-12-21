@@ -102,32 +102,43 @@ def main() -> None:
             f"only in manifest {sorted(seen - on_disk)}"
         )
 
-    for root, dirs, files in os.walk(skills_root):
-        dirs[:] = [d for d in dirs if d != "__pycache__"]
-        for fn in files:
-            p = os.path.join(root, fn)
-            with open(p, "rb") as f:
-                data = f.read()
-            try:
-                text = data.decode("utf-8")
-            except UnicodeDecodeError:
-                continue
-            if re.search(r"(?<!~/)\.agents/skills/cpn-", text):
-                rel = os.path.relpath(p, ROOT)
-                fail(f"{rel}: stale .agents/skills/cpn-* path (migration")
-            if re.search(r"references/shikanime\.md", text) and os.path.exists(
-                os.path.join(
-                    ROOT,
-                    os.path.relpath(p, ROOT).split("/")[0],
-                    "references",
-                    "cloud-pi-native.md",
-                )
-            ):
-                rel = os.path.relpath(p, ROOT)
-                fail(
-                    f"{rel}: references/shikanime.md pointer in a skill "
-                    "that ships references/cloud-pi-native.md"
-                )
+    # scanned scope: skill trees, docs, CI, root docs — everything but the
+    # checker itself (it carries the patterns)
+    scan_files = []
+    for base in (
+        skills_root,
+        os.path.join(ROOT, "docs"),
+        os.path.join(ROOT, ".github"),
+    ):
+        for root, dirs, files in os.walk(base):
+            dirs[:] = [
+                d for d in dirs if d not in ("__pycache__", ".ruff_cache")
+            ]
+            scan_files += [os.path.join(root, fn) for fn in files]
+    scan_files += [
+        os.path.join(ROOT, f)
+        for f in ("README.md", "AGENTS.md")
+        if os.path.isfile(os.path.join(ROOT, f))
+    ]
+    for p in scan_files:
+        with open(p, "rb") as f:
+            data = f.read()
+        try:
+            text = data.decode("utf-8")
+        except UnicodeDecodeError:
+            continue
+        rel = os.path.relpath(p, ROOT)
+        if re.search(r"(?<!~/)\.agents/skills/cpn-", text):
+            fail(f"{rel}: stale .agents/skills/cpn-* path (migration leftover)")
+        # shikanime-org leftovers must not re-enter this catalog. The bare
+        # `shikanime` gh login and the automata@shikanime.studio bot trailer
+        # are cloud-pi-native identities (console uses both) and stay allowed.
+        if re.search(
+            r"shikanime-labs|shikanime-studio|[Ss]hikanime Org"
+            r"|references/shikanime\.md",
+            text,
+        ):
+            fail(f"{rel}: shikanime-org leftover (migration residue)")
 
     check_references_reachable(skills_root)
 

@@ -267,7 +267,7 @@ doc), not inline.
   plus the `ponytail:` prefix; it stays one line.
 - Verdicts cite the failing class or the passing class number.
 
-## Shikanime Org Conventions
+## cloud-pi-native Org Conventions
 
 Org map for the `skills/software-development/` authoring skills, shared via
 this base skill (`cpn-edit`) when operating in a the cloud-pi-native org repo.

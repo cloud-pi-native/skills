@@ -228,7 +228,7 @@ interact with live state — the live cross-check passed
 - `cpn-commit` / `cpn-pr` — commit shape and PR envelope.
 - `cpn-review` — reviewer lens before merge.
 
-## Shikanime Org Conventions
+## cloud-pi-native Org Conventions
 
 Read this when authoring manifests in a cloud-pi-native repo. The skill body
 is generic; these are the org instantiations.

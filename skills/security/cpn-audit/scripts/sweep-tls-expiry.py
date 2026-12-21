@@ -170,7 +170,7 @@ def in_scope(hostname: str) -> None:
 
 
 def probe_leaf(hostname: str, timeout: int = 8) -> None:
-    context = ssl._create_unverified_context()  # noqa: S323
+    context = ssl._create_unverified_context()  # noqa: S323 — expiry probe, cert content is the payload
     with (
         socket.create_connection((hostname, 443), timeout=timeout) as sock,
         context.wrap_socket(sock, server_hostname=hostname) as tls_sock,

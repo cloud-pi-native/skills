@@ -15,7 +15,7 @@ CHECKER = os.path.join(ROOT, "scripts", "check-catalog.py")
 
 
 def run_checker(root: str) -> subprocess.CompletedProcess:
-    return subprocess.run(  # noqa: S603
+    return subprocess.run(  # noqa: S603 — trusted interpreter
         [sys.executable, os.path.join(root, "scripts", "check-catalog.py")],
         capture_output=True,
         text=True,
@@ -75,6 +75,7 @@ class LiveRepo(unittest.TestCase):
             for name in os.listdir(os.path.join(ROOT, "skills", cat)):
                 p = os.path.join(ROOT, "skills", cat, name, "SKILL.md")
                 if os.path.isfile(p):
+                    # 25k/50k char budget (authoring practices)
                     size = os.path.getsize(p)
                     self.assertLess(
                         size, 50_000, f"{p}: {size} chars over the hard ceiling"

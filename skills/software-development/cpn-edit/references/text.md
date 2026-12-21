@@ -211,7 +211,10 @@ recover it in about a minute. The passing classes are closed:
 
 Everything else FAILS. A comment that labels, summarizes, sections,
 restates the line beneath it, or narrates the change is deleted — the
-commit body carries the narration.
+commit body carries the narration. Stripping applies this bar per
+comment, never as a blanket: a comment that passes the bar stays, and
+dropping it is only necessary when it fails the bar. A `noqa` keeps
+its reason — the reason is the fact the code cannot show.
 
 ## Refactor-first ladder
 

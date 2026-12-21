@@ -101,7 +101,7 @@ def fetch_series(
         params["end"] = str(int(end))
     url = base + "/series?" + urllib.parse.urlencode(params)
     try:
-        with urllib.request.urlopen(url, timeout=30) as response:  # noqa: S310
+        with urllib.request.urlopen(url, timeout=30) as response:  # noqa: S310 — internal vmselect URL
             payload = json.load(response)
     except urllib.error.URLError as error:
         raise RuntimeError(f"vmselect series read failed: {error}") from error

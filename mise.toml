@@ -1,9 +1,11 @@
 min_version = "2026.5.15"
 
+# Dependencies are tracked as exact pins in VCS (the console convention;
+# no lockfile) — bump deliberately, never by accident.
 [tools]
-python = "3.14"
-ruff = "0.17"
-ty = "1.4"
+python = "3.14.11"
+ruff = "0.17.8"
+ty = "1.4.0"
 
 [tasks.check]
 description = "Validate the skills catalog (manifests, frontmatter, stale paths, reference reachability)"

@@ -102,7 +102,10 @@ required check green.
 ## Environment
 
 Dependencies are managed with [mise](https://mise.jdx.dev/) — `mise.toml`
-pins the tools (python 3.14, ruff, ty). After cloning:
+pins the tools as **exact versions** (python 3.14.11, ruff 0.17.8, ty 1.4.0),
+tracked in VCS like `cloud-pi-native/console` does; bump them deliberately.
+The Python code itself is stdlib-only — no pip dependencies to track.
+After cloning:
 
 ```bash
 mise install        # install the pinned tools (python, ruff, ty)

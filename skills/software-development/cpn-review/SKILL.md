@@ -182,3 +182,8 @@ author amends.
    reasons they remain unverified. Never merge from here.
 
 Review scenarios: [evals/evals.json](evals/evals.json).
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

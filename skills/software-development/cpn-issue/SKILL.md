@@ -294,3 +294,8 @@ For a new issue, verify the Socle initialization via `cpn-project`, in addition 
 gh issue view <N> --repo cloud-pi-native/console \
   --json number,title,labels,state
 ```
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

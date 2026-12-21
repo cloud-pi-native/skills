@@ -170,7 +170,8 @@ cleanup targets.
 ### State snapshots
 
 Each filing sweep keeps dedup state under the state dir
-(`HERMES_TRIAGE_STATE_DIR`, else `~/.hermes/triage-state`):
+(the harness-provided triage state dir — e.g. `$HERMES_TRIAGE_STATE_DIR`
+under Hermes, else `~/.hermes/triage-state`):
 `cronjob-sweep-state.json`, `tls-expiry-sweep-state.json`,
 `remote-write-attribution-sweep-state.json`, and the advisory
 state file. Removing one resets dedup identity: the next run

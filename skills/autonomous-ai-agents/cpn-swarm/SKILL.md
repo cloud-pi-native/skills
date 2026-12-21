@@ -27,8 +27,8 @@ platforms:
 
 # Agent Swarm
 
-Distribute one task across a cluster of agents over the Hermes A2A protocol
-(<https://hermes-agent.nousresearch.com/docs/user-guide/messaging/a2a>). Route
+Distribute one task across a cluster of agents over A2A (harness docs, e.g.
+<https://hermes-agent.nousresearch.com/docs/user-guide/messaging/a2a>). Route
 each unit by the capability it needs, the machine it should run on, and the live
 resource pressure on the runner — then optionally run the whole swarm inside a
 disposable sandbox so a misroute costs nothing.
@@ -169,7 +169,7 @@ unit has a child card, and each child ends `done` with evidence metadata or
 
 ## A2A API
 
-Transport setup, the Hermes toolset (`a2a_discover`, `a2a_call`, …), security
+Transport setup, the A2A toolset (`a2a_discover`, `a2a_call`, …), security
 model, and a quick test live in `references/a2a.md` — read it when enabling or
 debugging A2A delivery.
 

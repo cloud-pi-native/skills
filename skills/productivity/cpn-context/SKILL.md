@@ -2,7 +2,7 @@
 name: cpn-context
 description:
   "Use when working in a cloud-pi-native's repos or operating the agent harness
-  (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment
+  (any harness — Hermes, Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment
   facts, and harness references."
 version: 0.3.4
 author: Automata
@@ -76,7 +76,9 @@ split to file-disjoint siblings, never shipped as a parallel dialect.
 
 Skill bodies assume the cloud-pi-native org; conventions live in
 `references/cloud-pi-native.md`: identity, checkout layout, remote split,
-protected repos, commit trailers, toolchain.
+protected repos, commit trailers, toolchain. Org-wide working conventions
+(scope, artifact language, doctrine): `references/org-scope.md` — read both
+first.
 
 ## Board substrate
 
@@ -190,8 +192,9 @@ mapping loads on demand:
   toolset, and the plugin surface.
 
 The mapping table in `references/harness.md` routes each primitive to
-its mapping file. Catalog resync on the Hermes side is the catalog resync pass;
-the Vibe-side routes live in `references/vibe.md`.
+its mapping file. Catalog resync on the harness side is the catalog resync
+pass; the per-harness routes live in the mapping files
+(`references/hermes.md`, `references/vibe.md`, …).
 
 ## How the family fits
 

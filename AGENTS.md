@@ -8,7 +8,7 @@ its own directory under `skills/<category>/<name>/` with a `SKILL.md`.
 
 ## Structure
 
-Categories mirror the Hermes built-in `skills/` folders:
+Five fixed categories:
 
 - `skills/devops/` — operates a running system: landing, release management, patch backports, maintenance
 - `skills/software-development/` — operates on code: the authoring family (`cpn-create-skill`, `cpn-edit`), the local code loop (`cpn-dev`, `cpn-commit`, `cpn-delegate`) and the GitHub review loop (`cpn-issue`, `cpn-pr`, `cpn-review`, `cpn-discussion`, `cpn-triage`, `cpn-merge`)
@@ -76,7 +76,7 @@ required check green.
 
 ## Adding a New Skill
 
-1. Create a directory under the Hermes category matching what the skill
+1. Create a directory under the category matching what the skill
    operates on (categorization in `docs/authoring-practices.md`).
 2. Write a `SKILL.md` with valid YAML frontmatter (`name`, `description`,
    `license`) per `docs/authoring-practices.md`; `name` must match the
@@ -92,7 +92,7 @@ required check green.
    "Single file versus references/" in `docs/authoring-practices.md`).
 3. Add the skill to the catalog tables in `README.md` and to both manifests
    (`skills.json`, `package.json` `agents.skills`).
-4. Run `mise run check` — CI runs the same check.
+4. Run `mise run check` and `mise run test` — CI runs the same checks.
 5. Commit with a conventional-commit message.
 
 ## Environment
@@ -103,4 +103,5 @@ pins the tools (python 3.14). After cloning:
 ```bash
 mise install     # install the pinned tools
 mise run check   # validate the catalog (scripts/check-catalog.py)
+mise run test    # run the catalog test suite (tests/)
 ```

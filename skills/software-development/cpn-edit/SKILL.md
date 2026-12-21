@@ -62,6 +62,9 @@ the prose topic: `references/text.md`. Topic files point at them from there.
   board/kanban, delegation, CLI).
 `cpn-dev` (dev loop write phase), `cpn-commit`, `cpn-pr`, `cpn-context`.
 
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.
+
 ## Verification
 
 No standalone command: each topic file carries its own verification

@@ -230,3 +230,8 @@ gh api graphql -f query='
     }
   }' -f id=<ITEM_ID>
 ```
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

@@ -24,3 +24,5 @@ jobs:
           install: true
       - name: Validate the skills catalog
         run: mise run check
+      - name: Run the catalog tests
+        run: mise run test

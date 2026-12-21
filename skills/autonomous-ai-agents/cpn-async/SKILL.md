@@ -123,8 +123,8 @@ an upstream defect found mid-pass; never re-dispatch a finished leaf to
 add scope. With a board, each child works its claimed card (the worker
 receives the harness task pointer) and the parent completes the card only
 after re-running the leaf gate — card primitives in `cpn-context`
-under the Hermes harness. Dispatch skeleton: see
-`references/harness-delegation.md`, Hermes row.
+for the running harness. Dispatch skeleton: see
+`references/harness-delegation.md`, the matching harness row.
 
 **Size each leaf against the child's call budget before fan-out.** A child
 caps at roughly 50 tool calls and a measured box costs at least two (the

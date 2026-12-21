@@ -16,10 +16,10 @@ Source: agentskills.io best practices (`skill-creation/best-practices`,
   non-obvious edge cases, exact APIs); omit what it already knows. Aim for
   moderate detail — concise stepwise guidance beats exhaustive coverage.
   When a skill needs delegation, spawning, or multi-agent coordination, point
-  at the `hermes-agent` skill (its spawning-additional-hermes-instances
-  section) instead of restating `delegate_task` call shapes or spawn commands.
-  See
-  <https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent#spawning-additional-hermes-instances>.
+  at the harness's own agent-orchestration skill (e.g. Hermes'
+  `hermes-agent` spawning section:
+  <https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent#spawning-additional-hermes-instances>)
+  instead of restating `delegate_task` call shapes or spawn commands.
 - **Defaults, not menus.** Pick one default tool/approach per decision; mention
   alternatives only as an escape hatch.
 - **Procedures over declarations.** Teach how to approach a class of problems,
@@ -53,7 +53,7 @@ Source: agentskills.io best practices (`skill-creation/best-practices`,
 
 ## Categorization
 
-`skills/` mirrors the Hermes built-in categories. File a skill by what it
+`skills/` uses five fixed categories. File a skill by what it
 operates on, never by what it touches — a skill that drives `gh` is not a
 devops skill for that reason alone.
 
@@ -66,13 +66,13 @@ devops skill for that reason alone.
 | agent orchestration | `autonomous-ai-agents` | fans out to, or evolves, other agents |
 
 The GitHub review loop (issue, PR, comment, discussion, triage and its
-notification sweep) is `software-development`: Hermes files its own `github`
+notification sweep) is `software-development`: agents file their own `github`
 skill there.
 
 Tie-breakers:
 
 - Two candidates fit → name the artifact the skill leaves behind and file
-  under that row. Still tied → file where Hermes files its nearest builtin.
+  under that row. Still tied → file where the running harness files its nearest builtin.
 - A skill that is one of a family (`cpn-edit-<subject>`, `cpn-triage-<scope>`)
   lives where its umbrella lives; the prefix never decides the category.
 - Never add a category to dodge a tie: five rows cover every catalog skill.
@@ -124,6 +124,9 @@ mode, not the fix.
   single many-hundred-line reference defeats progressive disclosure.
 - Code can be executable tool or reference documentation — state explicitly
   whether a script is run or read.
+- Every `references/*.md` is reachable from `SKILL.md` through explicit
+  pointers — directly or via a chained reference (`a.md` → `b.md`).
+  `mise run check` enforces reachability.
 
 ## Testing descriptions
 

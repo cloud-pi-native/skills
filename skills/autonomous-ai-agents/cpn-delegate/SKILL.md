@@ -69,3 +69,6 @@ git status --porcelain # clean before switching units
 
 `cpn-dev` (lifecycle, quality gates) · `cpn-commit` · `cpn-pr` ·
 `cpn-merge` (landing, cleanup).
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

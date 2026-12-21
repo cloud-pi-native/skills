@@ -4,5 +4,9 @@ min_version = "2026.5.15"
 python = "3.14"
 
 [tasks.check]
-description = "Validate the skills catalog (manifests, frontmatter, stale paths)"
+description = "Validate the skills catalog (manifests, frontmatter, stale paths, reference reachability)"
 run = "python3 scripts/check-catalog.py"
+
+[tasks.test]
+description = "Run the catalog test suite (tests/)"
+run = "python3 -m unittest discover -s tests -v"

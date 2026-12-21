@@ -32,3 +32,8 @@ Avant de poser une question, annoncer qu’aucune rédaction ne commence sans co
 ## Sortie attendue
 
 Rapporter le périmètre retenu, les limites signalées, les sources consultées, la conception approuvée, les fichiers créés, les scénarios et résultats comparatifs, les corrections effectuées et les contrôles structurels. Déléguer explicitement toute action corrélaire au skill CPN approprié.
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

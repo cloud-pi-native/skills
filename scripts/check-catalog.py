@@ -107,7 +107,45 @@ def main():
                     fail(f"{os.path.relpath(p, ROOT)}: references/shikanime.md pointer in a skill "
                          "that ships references/cloud-pi-native.md")
 
+    check_references_reachable(skills_root)
+
     print(f"OK: {len(seen)} skills, manifests consistent")
+
+
+def check_references_reachable(skills_root):
+    """Every references/*.md must be reachable from SKILL.md through explicit
+    pointers — directly or via a chained reference (a.md -> b.md)."""
+    for cat in os.listdir(skills_root):
+        for name in os.listdir(os.path.join(skills_root, cat)):
+            d = os.path.join(skills_root, cat, name)
+            refs = os.path.join(d, "references")
+            skill_md = os.path.join(d, "SKILL.md")
+            if not os.path.isfile(skill_md) or not os.path.isdir(refs):
+                continue
+            ref_files = [f for f in os.listdir(refs) if f.endswith(".md")]
+            if not ref_files:
+                continue
+
+            def mentions(path):
+                with open(path, encoding="utf-8") as f:
+                    text = f.read()
+                return {r for r in ref_files
+                        if re.search(r"(?<![\w/.-])(?:references/)?" + re.escape(r) + r"(?![\w-])",
+                                     text)}
+
+            graph = {"SKILL.md": mentions(skill_md)}
+            for r in ref_files:
+                graph[r] = mentions(os.path.join(refs, r))
+            seen, stack = set(), ["SKILL.md"]
+            while stack:
+                cur = stack.pop()
+                if cur in seen:
+                    continue
+                seen.add(cur)
+                stack.extend(graph.get(cur, ()))
+            missing = [r for r in ref_files if r not in seen]
+            if missing:
+                fail(f"{d}: references not reachable from SKILL.md: {sorted(missing)}")
 
 
 if __name__ == "__main__":

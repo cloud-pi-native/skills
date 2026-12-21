@@ -229,6 +229,9 @@ An empty audit output means every title conforms.
 - Harness board primitives — the live execution state of planned units,
   read beside the milestone audit.
 
+- `references/nixpkgs-calendar.md` — the nixpkgs release calendar; re-read every
+  cycle when aligning release planes to a nixpkgs release (dates move).
+
 ## Execution ledger
 
 Track the work in the execution ledger: one entry per work item (gate, review

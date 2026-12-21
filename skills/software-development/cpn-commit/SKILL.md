@@ -77,3 +77,8 @@ commit that is already pushed and under review.
 
 `git log -1 --format=%B` — shape matches the table; footer `Refs #N` present
 when an issue stands behind the commit.
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

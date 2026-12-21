@@ -301,3 +301,8 @@ return 0 for a window with real recent commits. Before reporting "no
 commits", cross-check `orgs/<org>/repos` `pushed_at` and enumerate
 `repos/<repo>/commits?since=` for every repo pushed since the cursor
 day; use that live enumeration for the sync window.
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

@@ -166,3 +166,8 @@ frontmatter and audit, and the workflow changes only the GitHub description.
   unknown upgrade consequences require clarification, not reassurance.
 - Do not ask users to reconfirm a supplied value or an approval condition that
   repository evidence already verifies; report the verification and continue.
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

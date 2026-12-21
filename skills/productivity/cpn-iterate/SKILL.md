@@ -87,3 +87,8 @@ gh pr view <PR> -R cloud-pi-native/console --json state,url \
 
 Fini quand chaque carte tirée est livrée, garée bloquée avec rationale, ou
 que le budget expire avec le rapport disant lequel des trois.
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

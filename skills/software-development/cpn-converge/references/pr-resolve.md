@@ -300,3 +300,15 @@ gh pr checks "$N" --repo "$R"   # exit 0 — required checks green on the head
 
 - `cpn-converge` — the parent skill: jj restack/conflict/divergence
   loop that Gate 1 routes through.
+
+- `pr-resolve-cloud-pi-native.md` — cloud-pi-native PR-resolution overrides;
+  read when reconciling a PR in a cloud-pi-native repo.
+
+- `resolve.md` — command deep-dive; read when actually reconciling review
+  threads and checks.
+
+- `coderabbit.md` — CodeRabbit review-comment triage recipe; read when the PR
+  carries `coderabbitai[bot]` comments (Gate 4).
+
+- `example-comment.md` — evidence-citing reconcile comment template; read when
+  posting a resolution comment.

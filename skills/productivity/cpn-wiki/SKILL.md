@@ -58,3 +58,6 @@ reported blocker, never a silent scope change.
 ## See also
 
 `cpn-commit` (message shape) · `cpn-dev` (lifecycle).
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

@@ -1,7 +1,8 @@
 # Skills
 
-The agent skills catalog of the **cloud-pi-native** org, for
-[Hermes](https://hermes-agent.nousresearch.com/docs) and compatible agents.
+The agent skills catalog of the **cloud-pi-native** org, for any
+[Agent Skills](https://agentskills.io)-compatible agent (Hermes, Mistral
+Vibe, Claude Code, Codex, …).
 
 Every skill carries the **`cpn-*`** prefix and this catalog assumes the
 **cloud-pi-native** org only: skills target `cloud-pi-native` repos (default
@@ -71,12 +72,16 @@ npx skills add cloud-pi-native/skills -g
 npx skills add cloud-pi-native/skills --skill cpn-dev -g
 ```
 
-### Install as a Hermes skill source
+### Install as a skill source in a specific harness (optional)
+
+Harnesses with their own registry read this repo directly — e.g. Hermes:
 
 ```bash
 hermes skills tap add cloud-pi-native/skills
 hermes skills list
 ```
+
+Other harnesses: use `npx skills` above or clone the repo below.
 
 ### Install by cloning the repo
 
@@ -85,7 +90,8 @@ The package is not published to npm — install from the repo itself:
 ```bash
 git clone https://github.com/cloud-pi-native/skills.git
 # copy the skills you need into your agent's skill directory, e.g.
-cp -r skills/software-development/cpn-dev ~/.hermes/skills/cpn-dev
+cp -r skills/software-development/cpn-dev ~/.claude/skills/cpn-dev
+# any agent skills dir works: ~/.agents/skills, ~/.hermes/skills, …
 ```
 
 The `skills.json` manifest at the repo root lists every skill with its path
@@ -95,8 +101,9 @@ field for tooling that reads the repo directly.
 ## What's Here
 
 Skills follow the [Agent Skills](https://agentskills.io/specification)
-specification and live in five subdirectories named after the Hermes
-built-in categories. The `path` fields in `skills.json` and `package.json`
+specification and live in five category subdirectories: `devops`,
+`software-development`, `security`, `productivity`,
+`autonomous-ai-agents`. The `path` fields in `skills.json` and `package.json`
 point into them.
 
 ### Devops
@@ -146,7 +153,7 @@ Operates on information about work: planning, board loops, reporting, context, d
 
 | Skill | Description |
 | --- | --- |
-| `cpn-context` | Use when working in a cloud-pi-native's repos or operating the agent harness (Hermes or Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references. |
+| `cpn-context` | Use when working in a cloud-pi-native's repos or operating the agent harness (any harness — Hermes, Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references. |
 | `cpn-docs` | Use when editing cloud-pi-native docs repos or authoring ADRs. |
 | `cpn-iterate` | Use when running a board-driven work loop across cards: pull the next card, run the unit lifecycle, stop on empty active column, BLOCKED parking, or exhausted budget. |
 | `cpn-plan` | Use when planning a milestone from a goal: converge the direction, decompose into dependency-ordered units, fill the milestone with triaged, boarded issues and delivery dependencies. |

@@ -74,3 +74,8 @@ En cas de scope insuffisant, erreur ou limite d’API : arrêter la phase, relir
 ## Vérification
 
 Après écriture, relire chaque issue et item ciblé — de préférence par requête GraphQL ciblée plutôt qu’en relistant tout le Projet — et vérifier : état GitHub, itération attendue et milestone attendu ou préservé. Rapporter les écarts résiduels, notamment les anomalies d’issues fermées non approuvées.
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

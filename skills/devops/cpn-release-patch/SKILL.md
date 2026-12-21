@@ -102,3 +102,6 @@ the release-please PR targets `hotfix/<x.y.z>`.
 `cpn-pr` (branch
 conventions) · `cpn-merge` (landing the release PR) ·
 `cpn-dev` (lifecycle).
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

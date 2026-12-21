@@ -263,3 +263,8 @@ gh api repos/cloud-pi-native/console/issues/N --jq '{type: (.type.name // "-"),
 bash skills/software-development/cpn-triage/scripts/scan-untriaged.sh cloud-pi-native/console
 # l'ensemble non trié a diminué
 ```
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

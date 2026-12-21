@@ -130,3 +130,8 @@ gh issue list -R cloud-pi-native/console --json number,milestone \
 Fini quand chaque unité approuvée est ouverte et triée sur le milestone,
 les dépendances et liens natifs sont vérifiés, et chaque nouvelle issue
 est confirmée dans le Backlog du PI courant, sans affectation à `PI`.
+
+## See also
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

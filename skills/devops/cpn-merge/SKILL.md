@@ -121,3 +121,6 @@ gh pr list --repo cloud-pi-native/console --state open
 
 `cpn-pr` (opening, merge queue) · `cpn-review` (review, reconcile) ·
 `cpn-delegate` (isolation, cleanup).
+
+- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
+  this skill; read first.

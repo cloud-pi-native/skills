@@ -15,7 +15,7 @@ CHECKER = os.path.join(ROOT, "scripts", "check-catalog.py")
 
 
 def run_checker(root: str) -> subprocess.CompletedProcess:
-    return subprocess.run(  # noqa: S603 — current interpreter on the repo's own checker
+    return subprocess.run(  # noqa: S603
         [sys.executable, os.path.join(root, "scripts", "check-catalog.py")],
         capture_output=True,
         text=True,
@@ -71,7 +71,6 @@ class LiveRepo(unittest.TestCase):
                 self.assertTrue(os.path.isfile(p), f"missing {p}")
 
     def test_skill_md_bodies_under_size_budget(self: Any) -> None:
-        # 25k chars recommended, 50k hard ceiling (docs/authoring-practices.md)
         for cat in os.listdir(os.path.join(ROOT, "skills")):
             for name in os.listdir(os.path.join(ROOT, "skills", cat)):
                 p = os.path.join(ROOT, "skills", cat, name, "SKILL.md")

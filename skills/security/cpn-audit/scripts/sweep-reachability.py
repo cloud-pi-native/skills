@@ -96,11 +96,11 @@ def resolve(hostname: str) -> None:
 
 def probe_https(hostname: str) -> None:
     context = (
-        ssl._create_unverified_context()  # noqa: S323 — probe parity with curl -k; reachability only
+        ssl._create_unverified_context()  # noqa: S323
     )
     request = urllib.request.Request(f"https://{hostname}/", method="GET")
     try:
-        with urllib.request.urlopen(  # noqa: S310 — host comes from cluster config
+        with urllib.request.urlopen(  # noqa: S310
             request, timeout=PROBE_TIMEOUT, context=context
         ) as response:
             return response.status, ""

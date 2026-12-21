@@ -39,7 +39,7 @@ class PyScriptContract(unittest.TestCase):
 
         for script in PY_SCRIPTS:
             with self.subTest(script=os.path.relpath(script, ROOT)):
-                answer = subprocess.run(  # noqa: S603 — current interpreter on a repo script
+                answer = subprocess.run(  # noqa: S603
                     [sys.executable, script, "--help"],
                     check=False,
                     capture_output=True,

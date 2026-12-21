@@ -50,6 +50,11 @@
         "path": "skills/software-development/cpn-discussion"
       },
       {
+        "name": "cpn-docs",
+        "description": "Use when editing cloud-pi-native docs repos or authoring ADRs.",
+        "path": "skills/productivity/cpn-docs"
+      },
+      {
         "name": "cpn-issue",
         "description": "Use when drafting or revising issue titles and descriptions, opening, triaging, or closing an issue in this repo, including epics and their GitHub sub-issues.",
         "path": "skills/software-development/cpn-issue"
@@ -98,6 +103,11 @@
         "name": "cpn-review",
         "description": "Use when reviewing a PR or reconciling its review threads in this repo: ticket/Epic scope, documentation and downstream impact, French findings, DoD ledger, never merge.",
         "path": "skills/software-development/cpn-review"
+      },
+      {
+        "name": "cpn-test",
+        "description": "Use when running or interpreting the console test stack — unit, e2e, migration validation or the SonarQube gate — before pushing or on red CI.",
+        "path": "skills/software-development/cpn-test"
       },
       {
         "name": "cpn-triage",

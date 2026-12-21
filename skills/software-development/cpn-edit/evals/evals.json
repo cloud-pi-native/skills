@@ -1,0 +1,41 @@
+{
+  "evals": [
+    {
+      "id": "route-typescript",
+      "expected_output": "edit. Match: .ts/.tsx under apps/ or a shared package.",
+      "prompt": "I'm writing a new service in apps/server-nestjs. Which authoring skill applies?",
+      "assertions": [
+        "See also: 'cpn-context' for environment and harness facts, tool choice; read it first",
+        "Body routes TypeScript to `references/ts.md`"
+      ]
+    },
+    {
+      "id": "route-markdown",
+      "expected_output": "edit. Match: markdown files under skills/, docs/, READMEs — markdown-prose.md for mechanics, text.md for sentence content.",
+      "prompt": "I'm rewriting the README and the docs pages in this repo. Which authoring reference applies?",
+      "assertions": [
+        "Body routes markdown files in skills/, docs/, and READMEs to `references/markdown-prose.md`",
+        "Body takes one markdown file as two layers: markdown-prose.md owns the mechanics and text.md owns the sentence content"
+      ]
+    },
+    {
+      "id": "route-edge-no-double-apply",
+      "expected_output": "No double-apply. The .nix module uses edit; the generated YAML would be edit' surface, but it is a different file — the Nix side is Nix-only.",
+      "prompt": "A .nix module emits YAML via sopsFile. Does it also need edit for the generated file?",
+      "assertions": [
+        "Body states the no-double-apply rule with the two distinct skills"
+      ]
+    },
+    {
+      "id": "skill-tracker-anatomy",
+      "expected_output": "Yes: the anatomy lists an execution-ledger tracker line with catalog semantics as an audited requirement for procedural skills, harness toolset in cpn-context references/hermes.md.",
+      "files": [],
+      "prompt": "Does the catalog-skill anatomy checklist in skill.md require a todo tracker line?",
+      "assertions": [
+        "Response confirms the anatomy checklist includes the execution-ledger tracker line",
+        "Response states the line's semantics: complete only after read-back, skipped with a reason"
+      ]
+    }
+  ],
+  "skill_name": "cpn-edit"
+}

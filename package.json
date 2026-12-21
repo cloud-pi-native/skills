@@ -30,11 +30,6 @@
         "path": "skills/security/cpn-audit"
       },
       {
-        "name": "cpn-code-authoring",
-        "description": "Use when writing or reviewing domain code in cloud-pi-native/console: naming consensus, client-service verbs, layer discipline, fixture shape, migration parity for apps/backend and nginx routing.",
-        "path": "skills/software-development/cpn-code-authoring"
-      },
-      {
         "name": "cpn-commit",
         "description": "Use when committing in this repo: conventional commit shape enforced by commitlint.",
         "path": "skills/software-development/cpn-commit"
@@ -73,6 +68,11 @@
         "name": "cpn-docs",
         "description": "Use when editing cloud-pi-native docs repos or authoring ADRs.",
         "path": "skills/productivity/cpn-docs"
+      },
+      {
+        "name": "cpn-edit",
+        "description": "Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TS, console domain code, k8s/helm, prose, GitHub text, skills).",
+        "path": "skills/software-development/cpn-edit"
       },
       {
         "name": "cpn-issue",

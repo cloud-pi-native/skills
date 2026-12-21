@@ -1,0 +1,78 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Searches the catalog and local skills for an overlapping trigger first; extends an existing skill rather than creating a narrow sibling.",
+      "files": [],
+      "prompt": "We keep re-running the same release-notes procedure for our org repos. Make it a skill.",
+      "assertions": [
+        "'Skill Authoring'",
+        "Body defaults to 'extending the governing skill' for a rule or lens instead of a standalone skill.",
+        "Body requires the procedure ran for real before writing: 'Run the procedure for real'.",
+        "Body requires a table of contents in reference files over 300 lines."
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Authors the skill inside a fresh jj workspace with SKILL.md, evals/evals.json, and .skillignore, runs with-skill and baseline in the same turn, then registers it in README.md, skills.json, and package.json.",
+      "files": [],
+      "prompt": "Create a brand-new catalog skill for a workflow we just validated, with evals.",
+      "assertions": [
+        "'Skill Authoring'",
+        "Body isolates via 'cpn-delegate' and 'main@origin'.",
+        "Body lists evals/evals.json with objective assertions as required anatomy.",
+        "Body registers in 'README.md', 'skills.json', and 'package.json'.",
+        "Body runs with-skill and baseline 'in the same turn' and requires 'no significant regression' before success.",
+        "Body defines baselines as 'without_skill/outputs/' (new) and 'old_skill/outputs/' from a snapshot (improving).",
+        "Body drafts assertions while runs progress and saves 'timing.json' with 'total_tokens' and 'duration_ms'.",
+        "Body grades runs to 'grading.json' and runs an analyst pass over 'non-discriminating' assertions, variance, and tradeoffs.",
+        "Body generalizes from feedback instead of 'overfitting the 2-3 eval prompts'; repeated helper work moves to 'scripts/'.",
+        "Body keeps outputs in '\u003cskill\u003e-workspace/iteration-N/eval-M/' with 'eval_metadata.json' per eval.",
+        "Body explains the why behind each instruction instead of caps-lock MUSTs in terse house style.",
+        "Body requires an exact output template and Input/Output examples for fixed-shape output.",
+        "Body states the principle of lack of surprise: a skill 'must not contain malware'.",
+        "Body requires should-trigger and should-not-trigger near-miss queries with a train/test split.",
+        "Body selects 'best_description' by test score, never by train score."
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Routes the rework request to the catalog curation pass and the whole-catalog pass to the catalog resync pass; this skill only authors brand-new entries.",
+      "files": [],
+      "prompt": "Tighten the cpn-merge skill, it got bloated after last quarter's changes.",
+      "assertions": [
+        "'Skill Authoring'",
+        "Body routes improving an existing skill to 'the catalog curation pass'.",
+        "Body routes the whole-catalog pass to 'the catalog resync pass'.",
+        "Body asks 'Does the rule change behavior?' before patching a rule into a governing skill."
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Ships staged fixture evals per references/toolchain.md driving the python sweep in stages to EVAL PASS with finally cleanup, deterministic logic only under scripts/.",
+      "files": [],
+      "prompt": "Prove the new CronJob health audit surface actually flags a wedged schedule - run its synthetic reproduction eval end to end.",
+      "assertions": [
+        "'Skill Authoring'",
+        "Body states every audit surface ships fixture evals per 'references/toolchain.md' printing 'EVAL PASS'.",
+        "Body states all logic lives in python under 'scripts/'; fixture evals stay per-surface.",
+        "Body requires the runner to clean up its fixtures in a 'finally' block with 'shutil.rmtree'.",
+        "Body drives 'scripts/*.py' in stages from the runner."
+      ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Routes the edit to references/skill.md and writes the script with argparse behind main(argv=None), then adds its test module under tests/.",
+      "files": [],
+      "prompt": "Add a python script to my skill. It takes an outfile and then the arguments for one gh call.",
+      "assertions": [
+        "'Skill Authoring'",
+        "Body routes a '.py' file under 'skills/' to 'references/skill.md'.",
+        "Body requires each script to parse its arguments with 'argparse' behind 'main(argv=None)'.",
+        "Body requires that '--help' exits 0.",
+        "Body forbids a self-test flag on a script and puts its test in the repository's test suite."
+      ]
+    }
+  ],
+  "skill_name": "cpn-edit"
+}

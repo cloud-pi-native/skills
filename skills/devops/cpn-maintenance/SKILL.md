@@ -134,7 +134,7 @@ ledger toolset.
    manifests. Commit per `cpn-commit`.
 
 6. Open the PR per `cpn-pr`: body shape from the queried repo/org
-   template (fallback: `cpn-code-authoring` `references/github-text.md`, Fallback
+   template (fallback: `cpn-edit` `references/github-text.md`, Fallback
    Body Shapes), where a section the
    selected shape offers names the post-merge checks step 8 will run.
    Add no heading the shape lacks. Link the issue as Development

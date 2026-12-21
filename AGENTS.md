@@ -11,7 +11,7 @@ its own directory under `skills/<category>/<name>/` with a `SKILL.md`.
 Categories mirror the Hermes built-in `skills/` folders:
 
 - `skills/devops/` — operates a running system: landing, release management, patch backports, maintenance
-- `skills/software-development/` — operates on code: the authoring family (`cpn-create-skill`, `cpn-code-authoring`), the local code loop (`cpn-dev`, `cpn-commit`, `cpn-delegate`) and the GitHub review loop (`cpn-issue`, `cpn-pr`, `cpn-review`, `cpn-discussion`, `cpn-triage`, `cpn-merge`)
+- `skills/software-development/` — operates on code: the authoring family (`cpn-create-skill`, `cpn-edit`), the local code loop (`cpn-dev`, `cpn-commit`, `cpn-delegate`) and the GitHub review loop (`cpn-issue`, `cpn-pr`, `cpn-review`, `cpn-discussion`, `cpn-triage`, `cpn-merge`)
 - `skills/security/` — the audit family (`cpn-audit` and its surfaces)
 - `skills/productivity/` — operates on information about work: planning, board loops, reporting, context, docs, wiki
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate
@@ -38,7 +38,7 @@ dev/test/commit → PR → review/converge → merge → release → docs/wiki**
 
 mapped to skills: `cpn-context` → `cpn-plan`/`cpn-milestone` →
 `cpn-discussion` → `cpn-triage` → `cpn-issue`/`cpn-issue-refine` →
-`cpn-project`/`cpn-iterate` → `cpn-delegate` → `cpn-dev`/`cpn-code-authoring`/
+`cpn-project`/`cpn-iterate` → `cpn-delegate` → `cpn-dev`/`cpn-edit`/
 `cpn-commit`/`cpn-test` → `cpn-pr` → `cpn-review`/`cpn-converge` →
 `cpn-merge` → `cpn-release-notes`/`cpn-release-patch`/`cpn-pi-transition` →
 `cpn-docs`/`cpn-wiki`, with `cpn-audit`/`cpn-maintenance` running continuously

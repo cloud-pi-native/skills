@@ -1,15 +1,7 @@
----
-name: cpn-code-authoring
-description:
-  "Use when writing or reviewing domain code in cloud-pi-native/console:
-  naming consensus, client-service verbs, layer discipline, fixture
-  shape, migration parity for apps/backend and nginx routing."
-license: Apache-2.0
-metadata:
-  version: 1.2.1
----
 
-# Console code authoring
+# Console domain code
+
+Routed here from `cpn-edit` when the edited files are console domain code.
 
 Conventions ratified across the strangler-fig PR fleet.
 Every rule below was decided in review, with a production reason; when code
@@ -17,9 +9,9 @@ and this skill disagree, fix the code or cite the exception here.
 
 ## Boundaries
 
-This skill covers writing and reviewing domain code only. Commits: `cpn-commit`.
+This topic covers writing and reviewing console domain code only. Commits: `cpn-commit`.
 PRs and bodies: `cpn-pr`. Review findings and thread reconciliation: `cpn-review`.
-Repo structure and environment chains stay in `AGENTS.md`.
+Repo structure and environment chains stay in the console repo's `AGENTS.md`.
 
 ## Code structure
 
@@ -138,7 +130,7 @@ would rotate it every sync (`ensureAuthApproleRoleSecretId`).
 ## Migration parity
 
 Rules for comparing `apps/backend` with the removed `apps/server`
-in Git history live in [references/migration-parity.md](references/migration-parity.md).
+in Git history live in [migration-parity.md](migration-parity.md).
 
 ## Realigning an open branch
 

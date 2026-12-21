@@ -11,10 +11,47 @@ skills were migrated from
 (where they lived under `.agents/skills/`), and the console-relevant
 lifecycle workflows were re-adapted here under `cpn-*` names.
 
-The catalog covers the full lifecycle: **discussion → issue → issue
-comments → PR**, with proven-done gates, French artifacts (issues,
-discussions, PR bodies), conventional-commit English messages, signed
-commits, and landing through the merge queue.
+The catalog covers the full lifecycle, with proven-done gates, French
+artifacts (issues, discussions, PR bodies), conventional-commit English
+messages, signed commits, and landing through the merge queue.
+
+## The lifecycle
+
+```mermaid
+flowchart LR
+  CTX[cpn-context] --> PLAN[cpn-plan / cpn-milestone]
+  PLAN --> DISC[cpn-discussion]
+  DISC --> TRI[cpn-triage]
+  TRI --> ISS[cpn-issue / cpn-issue-refine]
+  ISS --> BOARD[cpn-project / cpn-iterate]
+  BOARD --> W[cpn-delegate]
+  W --> DEV[cpn-dev / cpn-code-authoring / cpn-commit / cpn-test]
+  DEV --> PR[cpn-pr]
+  PR --> REV[cpn-review / cpn-converge]
+  REV --> MERGE[cpn-merge]
+  MERGE --> REL[cpn-release-notes / cpn-release-patch / cpn-pi-transition]
+  MERGE --> DOCS[cpn-docs / cpn-wiki]
+```
+
+| Stage | Skills | What happens |
+| --- | --- | --- |
+| Context | `cpn-context` | Org and harness facts before any work: accounts, board, toolchain. |
+| Plan | `cpn-plan`, `cpn-milestone` | Converge the direction, decompose into dependency-ordered units, fill the milestone; milestone/release-plane mechanics. |
+| Discuss | `cpn-discussion` | RFC discussion as the pre-issue stage when the problem is unconverged. |
+| Triage | `cpn-triage` | Sweep the backlog/notifications: fields, labels, clustering into épics/sub-issues. |
+| Issue | `cpn-issue`, `cpn-issue-refine` | French problem statement + command-decidable acceptance tasklist; iterate the issue to convergence. |
+| Board | `cpn-project`, `cpn-iterate` | Card on the Socle project, Status moved to the real phase; the loop pulls the next card. |
+| Isolate | `cpn-delegate` | One fresh worktree per unit so concurrent WIP never folds in. |
+| Implement | `cpn-dev`, `cpn-code-authoring`, `cpn-commit`, `cpn-test` | Local loop, authoring conventions, conventional commits, unit/e2e test stack. |
+| Open PR | `cpn-pr` | Draft with `Refs #N`, isolation gate, duplicate/stack check. |
+| Review | `cpn-review`, `cpn-converge` | PR verdict against ticket/Epic/docs impact; restack and reconcile threads on moved main. |
+| Land | `cpn-merge` | DoD ledger, CI, human approval, merge queue (rebase). |
+| Release | `cpn-release-notes`, `cpn-release-patch`, `cpn-pi-transition` | RC/stable notes, hotfix backports, PI iteration moves. |
+| Document | `cpn-docs`, `cpn-wiki` | Docs repos and ADRs; wiki pages. |
+
+Continuous org operations run alongside the loop: `cpn-audit` (fleet/org
+health), `cpn-maintenance` (renovate/runtime bumps), and `cpn-async` /
+`cpn-swarm` for parallel fan-out of multi-unit work.
 
 ## Quick Start
 

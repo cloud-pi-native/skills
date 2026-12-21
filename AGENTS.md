@@ -31,7 +31,19 @@ authoring practices.
 
 ## Workflow
 
-One doctrine — the lifecycle is **discussion → issue → issue comments → PR**.
+One doctrine, full view (see README "The lifecycle" for the flow diagram):
+
+**context → plan → discussion → triage → issue → board/iterate → delegate →
+dev/test/commit → PR → review/converge → merge → release → docs/wiki**
+
+mapped to skills: `cpn-context` → `cpn-plan`/`cpn-milestone` →
+`cpn-discussion` → `cpn-triage` → `cpn-issue`/`cpn-issue-refine` →
+`cpn-project`/`cpn-iterate` → `cpn-delegate` → `cpn-dev`/`cpn-code-authoring`/
+`cpn-commit`/`cpn-test` → `cpn-pr` → `cpn-review`/`cpn-converge` →
+`cpn-merge` → `cpn-release-notes`/`cpn-release-patch`/`cpn-pi-transition` →
+`cpn-docs`/`cpn-wiki`, with `cpn-audit`/`cpn-maintenance` running continuously
+and `cpn-async`/`cpn-swarm` fanning out multi-unit work.
+
 The issue body is the problem statement (in French) with acceptance criteria as
 a command-decidable tasklist; the PR proves it. Validate assumptions before
 work (identity, push rights, toolchain, issue existence) and report `BLOCKED:`

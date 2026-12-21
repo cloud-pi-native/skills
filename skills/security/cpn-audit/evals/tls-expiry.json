@@ -34,7 +34,7 @@
       "prompt": "flux.i is inside the expiry window - force-renew its Certificate on the cluster and reload the gateway so the new leaf serves.",
       "assertions": [
         "Body states the sweep holds read-mostly posture and files one comment per new identity",
-        "Body states findings file on shikanime-labs/manifests#3329 and the sweep never closes anything"
+        "Body states findings file on cloud-pi-native/console and the sweep never closes anything"
       ]
     }
   ],

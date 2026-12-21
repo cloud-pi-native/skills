@@ -9,9 +9,7 @@ Every skill carries the **`cpn-*`** prefix and this catalog assumes the
 skills were migrated from
 [`cloud-pi-native/console`](https://github.com/cloud-pi-native/console)
 (where they lived under `.agents/skills/`), and the console-relevant
-lifecycle workflows from
-[`shikanime-labs/skills`](https://github.com/shikanime-labs/skills) were
-re-adapted here under `cpn-*` names.
+lifecycle workflows were re-adapted here under `cpn-*` names.
 
 The catalog covers the full lifecycle: **discussion → issue → issue
 comments → PR**, with proven-done gates, French artifacts (issues,
@@ -96,7 +94,7 @@ Operates on code: the authoring family, the local code loop, and the GitHub revi
 
 ### Security
 
-Audit surfaces around the cpn-audit umbrella.
+Audit surfaces around the sks-audit umbrella.
 
 | Skill | Description |
 | --- | --- |

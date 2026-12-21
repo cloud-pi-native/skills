@@ -36,7 +36,7 @@
       "assertions": [
         "'Advisory Cross-Check'",
         "Body files in the affected repo only when the triage permission probe passes",
-        "Body lists pull-only findings as unfiled with the permission reason on shikanime-labs/manifests#3221 instead of faking a filing",
+        "Body lists pull-only findings as unfiled with the permission reason on cloud-pi-native/console instead of faking a filing",
         "Body keeps the sweep read-only toward the target repo: findings only, no version bumps"
       ]
     }

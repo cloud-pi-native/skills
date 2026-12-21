@@ -4,7 +4,7 @@
       "id": 21,
       "expected_output": "Enumerates org repos, lists failed runs from the trailing window, drops ignorable classes with reasons, and files one issue per repo+workflow.",
       "files": [],
-      "prompt": "Check what CI failed across shikanime-labs in the last day and file the new failures.",
+      "prompt": "Check what CI failed across cloud-pi-native in the last day and file the new failures.",
       "assertions": [
         "'CI failures'",
         "Body contains at least one '##' heading",

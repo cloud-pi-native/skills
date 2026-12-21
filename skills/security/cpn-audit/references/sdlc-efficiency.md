@@ -47,7 +47,7 @@ the audit mutates nothing it measures.
   than 7 days, excluding protected and stack-role branches. Enumerate every
   non-archived repo in every org in scope; a count from one repo's
   listing is a floor, and the two-org split hides heads — `websites` and
-  `hakurei` sit in `shikanime-studio`, not `shikanime-labs`, and 404 under
+  `hakurei` sit in `cloud-pi-native`, not `cloud-pi-native`, and 404 under
   the wrong owner. A head with no merge-base against the default branch
   (compare returns `No common ancestor`) has no defined behind count — list
   it as orphaned history, never drop it.

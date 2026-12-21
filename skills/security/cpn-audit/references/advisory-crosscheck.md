@@ -30,7 +30,7 @@ first-patched version, manifest path. Dedup on
 Filing goes to the affected repo when the identity holds triage
 there; on a pull-only repo the finding prints `unfiled:` with the
 permission reason and this surface never fakes a filing — the
-unfiled list is reported on shikanime-labs/manifests#3221.
+unfiled list is reported on cloud-pi-native/console.
 Read-only posture: this surface files findings, it bumps nothing;
 dependency remediation is fastlane territory.
 
@@ -94,7 +94,7 @@ clones are public reads and the advisory DB is public.
   .permissions.triage`. `true` → file in the affected repo.
   `false` → the finding is `unfiled` with the reason
   `permission triage:false on <repo>`, reported on
-  shikanime-labs/manifests#3221. Never fake a filing, never
+  cloud-pi-native/console. Never fake a filing, never
   retry-loop a 403.
 - Identity: `repo+package+advisory` (lowercased package). pip
   names normalize per PEP 503 (`-_.` runs collapse, lowercase)

@@ -4,7 +4,7 @@
       "id": 1,
       "expected_output": "Surfaces the shared doctrine, the environment assumptions to probe, and routes org specifics to the org reference.",
       "files": [],
-      "prompt": "What conventions and environment assumptions apply before I start work in a shikanime repo?",
+      "prompt": "What conventions and environment assumptions apply before I start work in a cloud-pi-native repo?",
       "assertions": [
         "Hermes reference: launch the job with 'heartbeat=\u003cseconds\u003e' — it implies notify-on-exit",
         "Body: read 'references/hermes.md', 'references/vibe.md' as the harness mapping file",

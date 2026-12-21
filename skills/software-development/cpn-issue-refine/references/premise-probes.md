@@ -2,7 +2,7 @@
 
 Offloaded from SKILL.md. The body's premises are claims to verify, not facts
 to inherit. Each section is the probe to run before accepting a premise or a
-ledger criterion. Learned refining shikanime-labs/manifests audit-gap issues.
+ledger criterion. Learned refining cloud-pi-native/console audit-gap issues.
 
 ## Metric vehicles (node_exporter textfile)
 
@@ -172,7 +172,7 @@ backport to `main`.
   knobs (`apiServerProxyConfig`) and read the tailnet policy's
   app-capability grants (`grep cap/kubernetes policy.hujson`). The identity
   chain usually spans TWO repos (proxy enablement in manifests, privilege
-  grant in shikanime-labs/tailnet), and the fix space is the grant's `src`
+  grant in cloud-pi-native/tailnet), and the fix space is the grant's `src`
   membership plus a dedicated impersonation group + scoped ClusterRole for
   each non-human consumer — order the cluster-side RBAC landing before the
   policy narrowing (recipe in `tailscale-policy` "API server proxy"). When

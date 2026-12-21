@@ -12,7 +12,7 @@ carries `.enc.` (yaml, env, xml, leading-dot variants). A file is
 Sops-managed when it carries an `sops:` metadata block or at least one
 `ENC[` payload. The key, value and allowlist rules are those of the
 push-time scanner `scripts/check-enc-plaintext.sh` in
-`shikanime-labs/manifests`, so a finding here and a CI failure there
+`cloud-pi-native/console`, so a finding here and a CI failure there
 agree on the same line.
 
 ```sh

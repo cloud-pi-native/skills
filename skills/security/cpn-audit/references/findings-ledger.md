@@ -12,7 +12,7 @@ it goes stale the next day.
 - cdi-operator readyz refused churn (#3326).
 - grafana 503 readiness (#3447).
 - halogen-flash-0/1 probe timeouts (#3463/#3396).
-- envoy-shikanime-* proxy churn on nemishi (#3220).
+- envoy-* proxy churn on nemishi (#3220).
 - cert-manager-webhook recreate loop (#3446).
 - nemishi disk alerts (#3417/#3028).
 - telsha APFS (#3445).

@@ -20,7 +20,7 @@ Every skill carries the `cpn-*` prefix and the catalog assumes the
 **cloud-pi-native** org only. Console skills were migrated from
 `cloud-pi-native/console` (they used to live at `.agents/skills/<name>/`;
 paths inside the files were rewritten to `skills/<category>/<name>/`),
-and the console-relevant workflows from `shikanime-labs/skills` were
+and the console-relevant workflows from `cloud-pi-native/skills` were
 re-adapted here under `cpn-*` names. Each skill ships
 `references/cloud-pi-native.md` as its org reference; skill bodies are
 in French (console-migrated) or English (re-adapted).
@@ -69,6 +69,15 @@ required check green.
 2. Write a `SKILL.md` with valid YAML frontmatter (`name`, `description`,
    `license`) per `docs/authoring-practices.md`; `name` must match the
    directory. Add `evals/evals.json` when the skill carries scenarios.
+   Follow the split used across this catalog: **`SKILL.md` carries the
+   instructions** (when
+   to use, procedure, pitfalls, verification, see-also) and
+   **`references/` carries the implementation** — long procedures, org
+   facts, command recipes — loaded on demand with an explicit condition
+   ("read `references/x.md` when …"), never a generic "see references/".
+   Default to a single `SKILL.md`; split into `references/` only when the
+   content is conditional AND the body is under size pressure (see
+   "Single file versus references/" in `docs/authoring-practices.md`).
 3. Add the skill to the catalog tables in `README.md` and to both manifests
    (`skills.json`, `package.json` `agents.skills`).
 4. Run `python3 scripts/check-catalog.py` — CI runs the same check.

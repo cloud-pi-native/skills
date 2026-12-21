@@ -13,7 +13,7 @@ DEFAULT_STATE_PATH = os.path.join(
     or os.path.expanduser("~/.hermes/triage-state"),
     "auth-sweep-state.json",
 )
-FILING_REPO = "shikanime-labs/manifests"
+FILING_REPO = "cloud-pi-native/console"
 FILING_ISSUE = 3628
 MARKER_PATTERN = re.compile(
     r"Unauthorized|image pull access denied|authentication required"

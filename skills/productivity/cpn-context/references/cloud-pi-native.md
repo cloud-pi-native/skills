@@ -23,6 +23,6 @@ Environment facts for running the workflow family in cloud-pi-native repos
 - Discussions: `cloud-pi-native/.github` has `has_discussions: false` —
   no org-level RFC surface; RFCs live in `console` Discussions
   (General / Ideas, `cpn-discussion` → `references/cloud-pi-native.md`).
-- shikanime-labs mirrors (e.g. `cloud-pi-native-console`) are a separate
+- cloud-pi-native mirrors (e.g. `cloud-pi-native-console`) are a separate
   case — probe per repo, never infer rights from the org
   (`cpn-triage` → `references/write-permissions.md`).

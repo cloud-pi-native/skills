@@ -1,7 +1,7 @@
 # Cloud-pi-native PR Resolution Specifics
 
 Load when reconciling review threads on a cloud-pi-native org PR — these
-override the shikanime org defaults while the generic gates in SKILL.md still
+override the the cloud-pi-native org defaults while the generic gates in SKILL.md still
 apply.
 
 - Repos: `cloud-pi-native/*`; the strictest repo (`console`) blocks

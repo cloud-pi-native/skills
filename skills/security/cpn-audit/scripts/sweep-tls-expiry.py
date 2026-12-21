@@ -15,7 +15,7 @@ DEFAULT_STATE_PATH = os.path.join(
     or os.path.expanduser("~/.hermes/triage-state"),
     "tls-expiry-sweep-state.json",
 )
-FILING_REPO = "shikanime-labs/manifests"
+FILING_REPO = "cloud-pi-native/console"
 FILING_ISSUE = 3329
 MIN_WINDOW = datetime.timedelta(days=30)
 RENEW_BEFORE_FACTOR = 3
@@ -237,7 +237,7 @@ def finding_body(finding, detected, include_issue_reference):
         lines.append(f"- {detail}")
     lines.append(f"- Detected: {detected}")
     lines.append("")
-    lines.append("Tracked on the TLS cert expiry surface for shikanime-labs.")
+    lines.append("Tracked on the TLS cert expiry surface for cloud-pi-native.")
     if include_issue_reference:
         lines.append(f"Filed against #{FILING_ISSUE} after it closed.")
     return "\n".join(lines) + "\n"

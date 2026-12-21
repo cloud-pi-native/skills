@@ -22,7 +22,7 @@ run, so fall back to `gh api repos/<repo>/actions/jobs/<id>/logs`;
 
 ## CI Failures (deep dive)
 
-- Orgs: `shikanime-labs` and `shikanime-studio`.
+- Orgs: `cloud-pi-native` and `cloud-pi-native`.
 - Failures file in the repo where they failed; assignee `yorha-operator`
   where eligible — always (participation role).
 - Console quirk (`cloud-pi-native/console`): push branches touching only

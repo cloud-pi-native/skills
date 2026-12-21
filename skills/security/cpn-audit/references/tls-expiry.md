@@ -16,7 +16,7 @@ inside; ACME certs keep the 30-day bar. `*.<tailnet-domain>` hosts are served by
 tailscale-operator ACME, invisible to cert-manager, and stay out of scope. Dedup
 on hostname+cert-name (cert findings on namespace/name); findings print to
 stdout (cron delivers) and a manual run files one comment per new identity on
-shikanime-labs/manifests#3329. State snapshot at `tls-expiry-sweep-state.json`
+cloud-pi-native/console. State snapshot at `tls-expiry-sweep-state.json`
 under the state dir (`HERMES_TRIAGE_STATE_DIR` or `~/.hermes/triage-state`)
 carries the filed identities and the per-cert `notAfter` map.
 
@@ -48,7 +48,7 @@ filing, and the synthetic-reproduction eval.
   when the local credential is Forbidden. Read-mostly: the only CP-admin writes
   this surface makes are the eval's seeded test Certificate, deleted in the same
   run.
-- Filing target: shikanime-labs/manifests#3329 while it stays open;
+- Filing target: cloud-pi-native/console while it stays open;
   a closed issue routes each new identity to a fresh issue referencing it. The
   manifests issue tracks this surface's own closure; the sweep files findings
   there, it never closes anything.

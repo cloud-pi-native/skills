@@ -25,7 +25,7 @@ misattribution-shaped silence, not health. The naive global scan is not
 decidable fleet-wide — legitimate host jobs and recording rules carry no
 attribution labels — so every series is judged against its own leg. Dedup on leg
 or ghost job identity; findings print to stdout (cron delivers) and a manual run
-files one comment per new identity on shikanime-labs/manifests#3678. State
+files one comment per new identity on cloud-pi-native/console. State
 snapshot at `remote-write-attribution-sweep-state.json` under the state dir
 (`HERMES_TRIAGE_STATE_DIR` or `~/.hermes/triage-state`) carries the filed
 identities and the last per-leg verdicts.
@@ -50,7 +50,7 @@ filing, and the synthetic-reproduction eval.
   reads cluster-wide yes; secrets and operator CRs Forbidden; `pods/portforward`
   and `pods/exec` in `monitoring-system` Forbidden; pod create/delete plus exec
   in `kube-system` allowed).
-- Filing target: shikanime-labs/manifests#3678 while it stays open; a
+- Filing target: cloud-pi-native/console while it stays open; a
   closed issue routes each new identity to a fresh issue referencing it. The
   manifests issue tracks this surface's own closure; the sweep files findings
   there, it never closes anything.

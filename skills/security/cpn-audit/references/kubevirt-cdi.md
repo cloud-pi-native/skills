@@ -19,7 +19,7 @@ alerts or not at all.
   `/var/lib/rancher/rke2/bin/kubectl`. Probe the local credential
   once per sweep; on Forbidden switch vantage, never retry-loop.
 - Read-only posture: this surface files findings, it mutates
-  nothing. Filing repo: shikanime-labs/manifests.
+  nothing. Filing repo: cloud-pi-native/console.
 
 ## Reads
 
@@ -73,7 +73,7 @@ stays quiet on node-caused wedges: the `kubectl get cdi cdi`
 conditions read self-heals while the zombie pods linger, and a
 surface that filed them would fire on the node's outage, not on
 CDI health. Dedup on namespace/name against
-shikanime-labs/manifests.
+cloud-pi-native/console.
 
 ## AC3: the cdi-operator wedge class
 
@@ -97,7 +97,7 @@ also degrade.
 
 Executed from the CP-admin vantage; output attached to
 manifests#3326. Nodes all Ready (fushi recovered). One VMI
-(`shikanime/automata-0`, phase Running, Ready=True, node
+(`automata-0`, phase Running, Ready=True, node
 sashina). virt-handler desired 8 ready 8. CDI conditions
 Available=True Progressing=False Degraded=False. CDI pods all
 Running on ashira/nemishi — no Terminating wedges, the

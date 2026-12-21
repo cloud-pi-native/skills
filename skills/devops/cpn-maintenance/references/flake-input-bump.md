@@ -25,7 +25,7 @@ the consumer.
    the running system renders the fix.
 5. The automata VM chain is two hops deeper than a host rebuild: machines
    `main` push triggers the Release workflow, which builds and publishes
-   `ghcr.io/shikanime-labs/machines/automata`; the running VM pulls the
+   `ghcr.io/cloud-pi-native/machines/automata`; the running VM pulls the
    tag pinned in manifests `apps/automata/base/kustomization.yaml`
    (`newTag: <git-describe>@sha256:...`). Full chain: lock bump → Release
    run green on the merge SHA → image-tag bump PR in manifests → Flux

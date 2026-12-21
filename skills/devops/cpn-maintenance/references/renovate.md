@@ -115,7 +115,7 @@ Org-specific detail for the daily renovate landing pass in the
 
 ### Landing mechanics
 
-- The yorha-operator token is push-only (admin=false) on shikanime-labs
+- The yorha-operator token is push-only (admin=false) on cloud-pi-native
   repos: `--admin` is NOT available. Plain
   `gh pr merge --squash --match-head-commit` lands fine after
   yorha-operator self-approves on repos whose ruleset lacks a
@@ -123,7 +123,7 @@ Org-specific detail for the daily renovate landing pass in the
   xqbit, tailscale-gateway, machines — all verified 2026-11/12).
 - Renovate PRs are authored by the renovate bot, so yorha-operator can
   directly `gh pr review --approve` them (code-owner via
-  `@shikanime-labs/core`) — no verbal-lgtm detour needed; approval binds to
+  `@cloud-pi-native/core`) — no verbal-lgtm detour needed; approval binds to
   the head and flips mergeStateStatus to CLEAN when it was the only missing
   gate.
 - yorha-operator's OWN `learning:` inline review comments on a renovate PR
@@ -143,7 +143,7 @@ Org-specific detail for the daily renovate landing pass in the
   to the yorha-operator token: all 5 repo rulesets enumerated (only Landing
   protections carries required_status_checks, contexts = the two nix
   Checks), `/branches/main/protection` 404,
-  `/orgs/shikanime-labs/rulesets` 404 even with admin:org scope. Org-owner
+  `/orgs/cloud-pi-native/rulesets` 404 even with admin:org scope. Org-owner
   web-UI action needed; do not re-audit from this token, evidence already
   posted on #66.
 - The ruleset LIST endpoint returns `rules: [null]` stubs — GET each

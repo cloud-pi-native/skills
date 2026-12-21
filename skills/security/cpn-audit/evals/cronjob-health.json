@@ -13,7 +13,7 @@
         "Body flags a status.active Job carrying SuccessCriteriaMet or Complete, or older than 2x the period, as wedged-active-job",
         "Body flags recent CronJob-owned Jobs with Failed and BackoffLimitExceeded as backoff-limit-exhausted",
         "Body treats suspend=true as an observation line, never a finding",
-        "Body dedups on namespace/name and files one comment per new identity on shikanime-labs/manifests#3410",
+        "Body dedups on namespace/name and files one comment per new identity on cloud-pi-native/console",
         "Body keeps a lastScheduleTime snapshot at cronjob-sweep-state.json for cross-run stale detection"
       ]
     },

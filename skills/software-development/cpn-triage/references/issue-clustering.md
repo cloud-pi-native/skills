@@ -4,7 +4,7 @@ Comment inventorier les épics, rattacher des issues, et juger « livré » d'ap
 les PR liées. Vérifié en production sur `cloud-pi-native` le 2026-12-17
 (balayage org : 384 issues ouvertes, 22 épics, 135 liens de sous-issues).
 Miroir adapté de `cpn-triage/references/issue-clustering.md` (catalogue
-shikanime-labs/skills) ; artefacts en français, spécificités cloud-pi-native.
+cloud-pi-native/skills) ; artefacts en français, spécificités cloud-pi-native.
 
 ## 1. Inventaire des épics
 

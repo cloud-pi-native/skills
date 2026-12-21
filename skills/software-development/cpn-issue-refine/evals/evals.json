@@ -4,7 +4,7 @@
       "id": 1,
       "expected_output": "An issue iteratively resolved to convergence via research/comments, leaving a clean problem statement and decidable tasklist.",
       "files": [],
-      "prompt": "Refine issue #88 in shikanime-studio/sk-async — the problem is still foggy, research the open questions and resolve them in comments before we write the PR.",
+      "prompt": "Refine issue #88 in cloud-pi-native/sk-async — the problem is still foggy, research the open questions and resolve them in comments before we write the PR.",
       "assertions": [
         "See also: 'cpn-context' for environment and harness facts, tool choice; read it first",
         "Frontmatter parses as valid YAML.",

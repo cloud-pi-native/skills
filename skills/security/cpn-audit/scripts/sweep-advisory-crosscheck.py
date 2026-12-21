@@ -487,7 +487,7 @@ def file_finding(finding, state, dry_run):
     body = (
         f"{finding_line(finding)}\n\n"
         "Filed by the advisory cross-check audit surface "
-        "(shikanime-labs/manifests#3221): pinned version intersects "
+        "(cloud-pi-native/console): pinned version intersects "
         "the GitHub Advisory Database vulnerable range.\n"
     )
     result = run(

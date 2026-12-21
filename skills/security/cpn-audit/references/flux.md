@@ -15,8 +15,8 @@ patches target the source overlay, never rendered output.
 
 ## Flux Readiness (deep dive)
 
-- Orgs: `shikanime-labs` and `shikanime-studio`.
-- Filing repo for fleet GitOps failures: `shikanime-labs/manifests`.
+- Orgs: `cloud-pi-native` and `cloud-pi-native`.
+- Filing repo for fleet GitOps failures: `cloud-pi-native/console`.
 - Fleet cluster: nishir. Kubectl context `automata` on the VM host, credentials
   from the projected service-account volume at
   `/var/run/secrets/kubernetes.io/serviceaccount`.

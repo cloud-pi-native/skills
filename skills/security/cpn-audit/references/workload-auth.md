@@ -12,8 +12,7 @@ credentials|x509|certificate signed by unknown authority`. Bare `401`/`403`
 numerals are forbidden markers: as substrings they hit UUIDs, klog timestamps
 and byte counts in ordinary logs — measured 10/20 false positives at refine
 time. Dedup on namespace plus workload identity (pod name with its hash suffix
-stripped), and file one comment per new identity on shikanime-
-labs/manifests#3628 (a new issue referencing #3628 if it is closed); the
+stripped), and file one comment per new identity on cloud-pi-native/console (a new issue referencing #3628 if it is closed); the
 snapshot is updated at the end of every run. Findings surface a class the
 phase/restart-based surfaces miss by construction: pods oscillating Running with
 auth-failing containers emit no Warning events.
@@ -27,7 +26,7 @@ the snapshot file reflects the run.
   (`kubeconfig-nishir`; RBAC read-mostly: pod reads
   and logs yes cluster-wide; pod create/delete in `default` is Forbidden,
   in `kube-system` allowed).
-- Filing target: shikanime-labs/manifests#3628 while it stays open; a
+- Filing target: cloud-pi-native/console while it stays open; a
   closed issue routes each new identity to a fresh issue referencing it.
 - State snapshot (default path in `scripts/sweep-auth-failures.py`)
   holds `restart_counts` (namespace/pod/container map), `filed_identities`,
@@ -45,7 +44,7 @@ the snapshot file reflects the run.
 - Filing text, one comment per identity: conclusion first, then pod
   identity, exit reason, marker line, detection timestamp.
 - NFD worker on fushi precedent: 764 `Unauthorized` exits invisible to the
-  events and phase-based surfaces, see shikanime-labs/manifests#3481; root
+  events and phase-based surfaces, see cloud-pi-native/console; root
   cause was host clock skew, remediation is host-side.
 - Synthetic-reproduction eval (vehicle A): follow the staged
   fixture procedure in `cpn-review` `references/toolchain.md`; it

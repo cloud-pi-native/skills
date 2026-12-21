@@ -4,7 +4,7 @@
       "id": 1,
       "expected_output": "Enumerates code-scanning, secret-scanning, and dependabot alerts per org, keeps open ones, explores paths the feeds do not model as sandboxed trials composed with sks-adversarial and fanned out with cpn-async, self-audits the sweep's own path, and files new alerts in the affected repos.",
       "files": [],
-      "prompt": "Run the security audit across shikanime-labs and shikanime-studio and file what's new.",
+      "prompt": "Run the security audit across cloud-pi-native and cloud-pi-native and file what's new.",
       "assertions": [
         "'GitHub security alerts'",
         "Body contains at least one '##' heading",

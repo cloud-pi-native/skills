@@ -15,8 +15,8 @@ are issue-only, never a PR from an audit run.
 
 ## Kubernetes Warning Events (deep dive)
 
-- Orgs: `shikanime-labs` and `shikanime-studio`.
-- Filing repo for fleet findings: `shikanime-labs/manifests`.
+- Orgs: `cloud-pi-native` and `cloud-pi-native`.
+- Filing repo for fleet findings: `cloud-pi-native/console`.
 - Fleet cluster: nishir. Kubectl context `automata` on the VM host, credentials
   from the projected service-account volume at
   `/var/run/secrets/kubernetes.io/serviceaccount`.

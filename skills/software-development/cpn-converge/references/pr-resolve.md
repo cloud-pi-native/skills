@@ -13,7 +13,7 @@ the merge-queue pre-check runs from the parent's isolated workspace.
 - Thread/CI GraphQL mechanics: `resolve.md`.
 - CodeRabbit evaluation rules: `coderabbit.md`.
 - Worked thread-closure comment: `example-comment.md`.
-- Org facts: `pr-resolve-cloud-pi-native.md` (shikanime orgs, self-approval
+- Org facts: `pr-resolve-cloud-pi-native.md` (cloud-pi-native, self-approval
   quirks, merge-queue workflow ids),
   `pr-resolve-cloud-pi-native.md` (cloud-pi-native repos).
 

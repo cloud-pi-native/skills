@@ -1,6 +1,6 @@
 # Shikanime Org Conventions
 
-- Scope: work runs against `shikanime-labs/*` / `shikanime-studio/*`
+- Scope: work runs against `cloud-pi-native/*` / `cloud-pi-native/*`
   repos only; outside both, confirm the target repo with the user
   first.
 - Org identity and repo layout: `cpn-context`

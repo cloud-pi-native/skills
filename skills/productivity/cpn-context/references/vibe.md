@@ -58,7 +58,7 @@ Three install routes, all landing in the discovery paths above:
 2. Point `skill_paths` in `config.toml` at the category directories of
    a clone, one entry per `skills/<category>/`.
 3. Use a registry installer that targets Vibe, for example
-   `npx skills add shikanime-labs/skills --skill cpn-dev -g`.
+   `npx skills add cloud-pi-native/skills --skill cpn-dev -g`.
 
 From a clone of this repo:
 
@@ -85,8 +85,8 @@ Route 3 — registry install with a skills.sh-compatible installer that
 targets Vibe:
 
 ```bash
-npx skills add shikanime-labs/skills --skill cpn-dev -g
-npx skills add shikanime-labs/skills -g
+npx skills add cloud-pi-native/skills --skill cpn-dev -g
+npx skills add cloud-pi-native/skills -g
 ```
 
 `skill_paths` is the first entry in the discovery order, so route 2

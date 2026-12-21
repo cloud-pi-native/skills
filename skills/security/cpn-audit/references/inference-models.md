@@ -1,7 +1,7 @@
 # Inference Model Drift
 
 Outdated-model drift between the provider catalogs and the routed
-inference AIGatewayRoutes in shikanime-labs/manifests. The scheduled
+inference AIGatewayRoutes in cloud-pi-native/console. The scheduled
 producer is the `6h-sync-inference-models` Hermes cron, monitor-gated by
 `~/.hermes/scripts/inference-models-watch.py`; this surface defines what
 counts as a finding when an audit pass or the producer enumerates.

@@ -16,7 +16,7 @@ DEFAULT_STATE_PATH = os.path.join(
     or os.path.expanduser("~/.hermes/triage-state"),
     "remote-write-attribution-sweep-state.json",
 )
-FILING_REPO = "shikanime-labs/manifests"
+FILING_REPO = "cloud-pi-native/console"
 FILING_ISSUE = 3678
 IN_CLUSTER_PROMETHEUS = "monitoring-system/vmks-victoria-metrics-k8s-stack"
 REMOTE_WRITE_RE = re.compile(r"-remoteWrite\\.url=(\\S+)")
@@ -262,7 +262,7 @@ def finding_body(finding, detected, include_issue_reference):
     lines.append(f"- Series: {finding.get('series', 0)}")
     lines.append(f"- Detected: {detected}")
     lines.append("")
-    lines.append("Tracked on the remote-write attribution surface for shikanime-labs.")
+    lines.append("Tracked on the remote-write attribution surface for cloud-pi-native.")
     if include_issue_reference:
         lines.append(f"Filed against #{FILING_ISSUE} after it closed.")
     return "\n".join(lines) + "\n"

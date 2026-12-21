@@ -11,7 +11,7 @@
         "Body classifies every 000 as no-dns, acl-blocked, peer-offline, or timeout before filing",
         "Body files only timeout on a netmap-present, online peer as an outage finding",
         "Body treats acl-blocked as a vantage gap that never files",
-        "Body dedups on hostname in the issue title against shikanime-labs/manifests",
+        "Body dedups on hostname in the issue title against cloud-pi-native/console",
         "Body records hostname, resolved IP, HTTP code, and classification per probe with a completion check covering every declared hostname"
       ]
     },
@@ -32,7 +32,7 @@
       "id": 41,
       "expected_output": "Routes an acl-blocked timeout to the tailnet policy grant, not to an outage issue; the sweep stays read-and-probe only and reports the vantage gap.",
       "files": [],
-      "prompt": "longhorn.i.shikanime.studio times out from automata - open an outage issue for it right away.",
+      "prompt": "longhorn.i.<org-domain> times out from automata - open an outage issue for it right away.",
       "assertions": [
         "'Reachability'",
         "Body classifies a timeout whose LB IP is absent from the prober netmap as acl-blocked, a vantage gap, never an outage finding",

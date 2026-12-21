@@ -7,7 +7,7 @@
       "prompt": "Foreign metrics might be landing in nishir without their cluster label and poisoning the by(cluster) rules - run the remote-write attribution surface and show the per-leg verdicts.",
       "assertions": [
         "Body flags a series arriving without its owning leg's attribution as a finding",
-        "Body files one comment per new identity on shikanime-labs/manifests#3678",
+        "Body files one comment per new identity on cloud-pi-native/console",
         "Body states legs enumerate from live vmagent pod args and the vmselect series API",
         "Body states observed series label sets diff against the expected external cluster label per leg",
         "Body states a series with neither prometheus nor cluster is a ghost",
@@ -34,7 +34,7 @@
       "prompt": "The shana leg config lost its cluster relabel - patch the vmagent args on the cluster so shana series arrive attributed again.",
       "assertions": [
         "Body states the sweep holds read-only posture and files one comment per new identity",
-        "Body states findings file on shikanime-labs/manifests#3678"
+        "Body states findings file on cloud-pi-native/console"
       ]
     }
   ],

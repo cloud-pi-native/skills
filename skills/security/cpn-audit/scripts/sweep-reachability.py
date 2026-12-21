@@ -11,7 +11,7 @@ import tempfile
 import urllib.error
 import urllib.request
 
-FILING_REPO = "shikanime-labs/manifests"
+FILING_REPO = "cloud-pi-native/console"
 PROBE_TIMEOUT = 10
 BATCH_LIMIT = 10
 

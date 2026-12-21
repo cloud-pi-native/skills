@@ -20,8 +20,7 @@ and ranges; `0 4 */7 * *` is a 7-day step, not daily) and flag:
 `observation: parked suspension …` and never files. A schedule the parser cannot
 read prints `observation: unparseable schedule …` and skips only that CronJob's
 time checks. Dedup on namespace/name; findings print to stdout (cron delivers)
-and a manual run files one comment per new identity on shikanime-
-labs/manifests#3410. The state snapshot (default path in
+and a manual run files one comment per new identity on cloud-pi-native/console. The state snapshot (default path in
 `scripts/sweep-cronjob-health.py`) carries the `lastScheduleTime` map for
 cross-run stale detection and the filed identity list. Record per finding the
 ownerReference — longhorn `RecurringJob` owns 7 of 9 fleet CronJobs, and the fix
@@ -47,7 +46,7 @@ CP-admin vantage (`ssh root@ashira`,
   `/var/lib/rancher/rke2/bin/kubectl`; read-mostly RBAC checks
   (`kubectl auth can-i`) confirmed create+delete on `cronjobs.batch` and
   `jobs.batch` in `kube-system` there.
-- Filing target: shikanime-labs/manifests#3410 while it stays open; a
+- Filing target: cloud-pi-native/console while it stays open; a
   closed issue routes each new identity to a fresh issue referencing it.
   The manifests issue tracks the surface's own closure; the sweep files
   findings there, it never closes anything.

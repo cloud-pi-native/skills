@@ -19,12 +19,12 @@ envoy LB address absent from the prober netmap), `peer-offline` (peer
 present in the netmap, offline), and `timeout` (netmap-present, online
 peer, TCP dead). An HTTP response of any code is `ok` and never files.
 Only `timeout` on a netmap-present, online peer files an issue in
-shikanime-labs/manifests; `acl-blocked` prints as a vantage gap and
+cloud-pi-native/console; `acl-blocked` prints as a vantage gap and
 never files an outage. A timeout resolving to the prober's own
 tailscale IP is a self-probe artifact and only observes.
 
 Dedup on hostname in the issue title:
-`gh issue list -R shikanime-labs/manifests --state open --search
+`gh issue list -R cloud-pi-native/console --state open --search
 "<hostname> in:title"`. One issue per hostname, updated by later runs.
 Cadence is the existing `daily-fleet-health-audit` cron; no new
 scheduler.
@@ -37,7 +37,7 @@ whole declared surface, not just the flagged subset.
 
 - Fleet cluster: nishir, kubeconfig under the agent home
   (`kubeconfig-nishir`).
-- Filing repo: shikanime-labs/manifests. Dedup key is the hostname in
+- Filing repo: cloud-pi-native/console. Dedup key is the hostname in
   the issue title; the sweep files `timeout` findings only and never
   closes anything.
 - Cadence: the existing `daily-fleet-health-audit` cron on automata.
@@ -71,7 +71,7 @@ whole declared surface, not just the flagged subset.
   `tailscale ping`). The tailnet grant since landed in part
   (vaultwarden joined the netmap) while most of that set still probes
   `acl-blocked` from automata; close the remainder in
-  shikanime-labs/tailnet `policy.hujson` with a matching `tests`
+  cloud-pi-native/tailnet `policy.hujson` with a matching `tests`
   entry before trusting `timeout` verdicts on those hosts.
 - Control pair (2026-10-26): `bazarr.i` (granted to `tag:machine`)
   answers `401`; `radarr.i` (not granted) times out. A naive

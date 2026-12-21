@@ -61,7 +61,7 @@
       "id": 5,
       "expected_output": "Enumerates open renovate PRs per org repo, triages each by check state, lands only the eligible ones under the standing authorization, and reports the rest with their blocking reasons.",
       "files": [],
-      "prompt": "Do the daily renovate sweep across shikanime-labs and shikanime-studio.",
+      "prompt": "Do the daily renovate sweep across cloud-pi-native and cloud-pi-native.",
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'cpn-maintenance'",
         "Body sends the dependency pass to 'references/renovate.md'",

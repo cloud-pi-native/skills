@@ -21,14 +21,14 @@ CVE or advisory absence is blind, not clean — audit the sweep's own path.
 
 ## Perimeter Redteam (deep dive)
 
-- Orgs: `shikanime-labs` and `shikanime-studio`.
+- Orgs: `cloud-pi-native` and `cloud-pi-native`.
 - Perimeter source: depth-1 clone of
-  `https://github.com/shikanime-labs/manifests` — public endpoints, Envoy
+  `https://github.com/cloud-pi-native/console` — public endpoints, Envoy
   Gateway routes, TLS hostnames.
-- Filing repo for findings: `shikanime-labs/manifests`; assignee
+- Filing repo for findings: `cloud-pi-native/console`; assignee
   `yorha-operator` where eligible — always (participation role).
 - Fleet: nishir (KubeVirt VMs behind Envoy Gateway); tailnet hostnames under
-  `*.i.shikanime.studio`.
+  `*.i.<org-domain>`.
 - mTLS-gated inference endpoints return curl `000` by design — that is the
   gateway rejecting an unauthenticated client, never a finding.
 - Fastlane merge mechanics and receipt comment are the fastlane gate's.

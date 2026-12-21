@@ -20,8 +20,8 @@ This file carries the remediation sweep; workspace GC no longer does.
 
 ## Fleet Host Health
 
-- Orgs: `shikanime-labs` and `shikanime-studio`.
-- Filing repo for fleet findings: `shikanime-labs/manifests`.
+- Orgs: `cloud-pi-native` and `cloud-pi-native`.
+- Filing repo for fleet findings: `cloud-pi-native/console`.
 - Fleet cluster: nishir. Workstation reads go through
   `kubectl --context nishir-k8s-operator.<tailnet-domain> get --raw` and the
   vmselect service proxy

@@ -164,7 +164,7 @@ findings, confirmed resolutions, and carry-over.
 
 Resources an audit run or fixture eval leaves behind, and their
 removal. Findings filed on
-shikanime-labs/manifests#3329 and #3678 are records, never
+cloud-pi-native/console and #3678 are records, never
 cleanup targets.
 
 ### State snapshots

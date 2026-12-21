@@ -8,7 +8,7 @@ Load when working in the cloud-pi-native/console repository.
   (`gh issue view <N> --repo cloud-pi-native/console`).
 - Record the enumerated units (capability tag, target machine, resource
   weight) in the linked issue **before** dispatching — org convention, same
-  as the shikanime linked-issue record.
+  as the linked-issue record.
 - Artifact language (issues) is **French**.
 
 ## Routing deltas vs the generic procedure

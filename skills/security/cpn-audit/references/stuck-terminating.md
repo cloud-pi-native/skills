@@ -48,7 +48,7 @@ clean one.
 
 - The wide `STATUS` column prints `Terminating` for a pod with a
   `deletionTimestamp`, verified on nishir on 2026-12-17 against
-  `envoy-shikanime-synapse` on `kushira`: one row matched, 389 did not.
+  `envoy-synapse` on `kushira`: one row matched, 389 did not.
 - Zero is not healthy on its own. Cross-check node readiness before reporting
   a clean read, since a dead node moves every pod on it here at once.
 - `deletionTimestamp` is the end of the grace period, so it starts in the
@@ -58,7 +58,7 @@ clean one.
   "18d", so the next read can tell a fixed pod from a still-stuck one.
 - A pod with a finalizer waits on whatever removes the finalizer. Name it in
   the finding; removing it by hand is an owner decision, never an audit write.
-- Dedup by namespace/name against open issues in `shikanime-labs/manifests`.
+- Dedup by namespace/name against open issues in `cloud-pi-native/console`.
   When the pod's node is not `Ready` and already has an open tracking issue,
   record one line per node: the node, the pod count, the oldest deletion.
   Otherwise every stuck pod gets its own line.

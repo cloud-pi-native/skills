@@ -37,7 +37,7 @@ never flagged.
    ones.
 
 3. **Route `contract-mismatch` findings** to a tracking issue in
-   `shikanime-labs/manifests` referencing `#3686`, decided per
+   `cloud-pi-native/console` referencing `#3686`, decided per
    the deep-dive section below.
 
 ## Pitfalls
@@ -72,7 +72,7 @@ python3 scripts/sweep-scrape-contract.py \
   dead model for 7+ days with no `TargetDown` — the endpoint answered
   200 on `/metrics` regardless, so the failure is invisible to liveness
   checks and only the model contract betrays it.
-- Fleet tracking issue: shikanime-labs/manifests#3686 (the surface request).
+- Fleet tracking issue: cloud-pi-native/console (the surface request).
   Findings route to a new manifests issue referencing #3686; the sweep
   itself files nothing and never patches a live CR.
 - The join, three hops: scrape → Service → route.
@@ -92,7 +92,7 @@ python3 scripts/sweep-scrape-contract.py \
      passthrough-original-model convention) over the backendRefs of the
      rules fronting its Services.
 - Headless normalization: the Backend for llama-cpp points at
-  `llama-cpp-headless.shikanime.svc.cluster.local` while the scrape
+  `llama-cpp-headless.svc.cluster.local` while the scrape
   selector selects both `llama-cpp` and `llama-cpp-headless`; strip the
   `-headless` suffix on both sides before comparing, or every in-cluster
   llama-cpp-style join misses.
@@ -118,8 +118,8 @@ python3 scripts/sweep-scrape-contract.py \
   `--aiservices-json`, `--backends-json`, `--services-json`.
 - Fleet baseline (2026-12-06): 34 VMServiceScrapes, 7 AIGatewayRoutes, 11
   AIServiceBackends, 15 Backends; exactly one scrape carries a model param
-  (`shikanime/llama-cpp`, `params.model=qwen/qwen3-embedding-4b`) and it
-  matches the `shikanime/qwen` route override — clean sweep, exit 0.
+  (`llama-cpp`, `params.model=qwen/qwen3-embedding-4b`) and it
+  matches the `qwen` route override — clean sweep, exit 0.
 - Triage recipe for a `contract-mismatch` finding: (1) read the scrape's
   selector and the route's `matches[].headers` `x-ai-eg-model` values to
   confirm which rule fronts the service; (2) decide which side drifted —

@@ -13,7 +13,7 @@ DEFAULT_STATE_PATH = os.path.join(
     or os.path.expanduser("~/.hermes/triage-state"),
     "cronjob-sweep-state.json",
 )
-FILING_REPO = "shikanime-labs/manifests"
+FILING_REPO = "cloud-pi-native/console"
 FILING_ISSUE = 3410
 SCAN_BACK_DAYS = 62
 SCAN_FORWARD_DAYS = 31
@@ -373,7 +373,7 @@ def finding_body(finding, include_issue_reference):
         lines.append(f"- {detail}")
     lines.append(f"- Detected: {finding['detected']}")
     lines.append("")
-    lines.append("Tracked on the CronJob health surface for shikanime-labs.")
+    lines.append("Tracked on the CronJob health surface for cloud-pi-native.")
     if include_issue_reference:
         lines.append(f"Filed against #{FILING_ISSUE} after it closed.")
     return "\n".join(lines) + "\n"

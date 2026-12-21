@@ -1,7 +1,7 @@
 {
   "name": "cloud-pi-native/skills",
   "version": "1.0.0",
-  "description": "Agent skills catalog for cloud-pi-native: the cpn-* console skills migrated from cloud-pi-native/console plus the cloud-pi-native-relevant sks-* workflows re-adapted from shikanime-labs/skills, covering the full discussion, issue, and PR lifecycle.",
+  "description": "Agent skills catalog for cloud-pi-native: cpn-* skills covering the full discussion, issue, and PR lifecycle in cloud-pi-native repos (default cloud-pi-native/console), all assuming the cloud-pi-native org only.",
   "license": "Apache-2.0",
   "skills": [
     {

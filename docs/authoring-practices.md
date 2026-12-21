@@ -128,6 +128,22 @@ mode, not the fix.
   pointers — directly or via a chained reference (`a.md` → `b.md`).
   `mise run check` enforces reachability.
 
+## Skill scripts
+
+A script under `scripts/` is executable tooling, not reference prose, and it
+ships with a tested contract (`tests/test_skill_scripts.py`, run by
+`mise run test`):
+
+- **Python** — `def main(argv=None) -> int` with argparse (`--help` exits 0
+  and prints `usage:`), all external calls through `subprocess.run` only (so
+  tests can mock them), and an `if __name__ == "__main__": sys.exit(main())`
+  guard. Hyphenated file names are loaded in tests via `runpy.run_path`.
+- **Shell** — clean under `bash -n`, and `-h`/`--help` prints the header
+  usage comment and exits 0 without touching the network.
+- Lint and type-check come from the pinned toolchain: `mise run lint`
+  (ruff) and `mise run typecheck` (ty), configured in `pyproject.toml`;
+  skill scripts and tests carry the same per-file relaxations as upstream.
+
 ## Testing descriptions
 
 The description is the routing surface; the body cannot help if the trigger

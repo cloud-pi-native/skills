@@ -5,11 +5,12 @@ import json
 import os
 import re
 import sys
+from typing import NoReturn
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def fail(msg):
+def fail(msg) -> NoReturn:
     print(f"FAIL: {msg}", file=sys.stderr)
     sys.exit(1)
 
@@ -101,11 +102,11 @@ def main():
                 continue
             if re.search(r"(?<!~/)\.agents/skills/cpn-", text):
                 fail(f"{os.path.relpath(p, ROOT)}: stale .agents/skills/cpn-* path (migration leftover)")
-            for m in re.finditer(r"references/shikanime\.md", text):
-                if os.path.exists(os.path.join(ROOT, os.path.relpath(p, ROOT).split("/")[0],
-                                               "references", "cloud-pi-native.md")):
-                    fail(f"{os.path.relpath(p, ROOT)}: references/shikanime.md pointer in a skill "
-                         "that ships references/cloud-pi-native.md")
+            if re.search(r"references/shikanime\.md", text) and os.path.exists(
+                os.path.join(ROOT, os.path.relpath(p, ROOT).split("/")[0],
+                             "references", "cloud-pi-native.md")):
+                fail(f"{os.path.relpath(p, ROOT)}: references/shikanime.md pointer in a skill "
+                     "that ships references/cloud-pi-native.md")
 
     check_references_reachable(skills_root)
 
@@ -126,7 +127,7 @@ def check_references_reachable(skills_root):
             if not ref_files:
                 continue
 
-            def mentions(path):
+            def mentions(path, ref_files=ref_files):
                 with open(path, encoding="utf-8") as f:
                     text = f.read()
                 return {r for r in ref_files

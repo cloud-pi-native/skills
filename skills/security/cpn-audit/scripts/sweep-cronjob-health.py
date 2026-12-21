@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import tempfile
+import sys
 
 DEFAULT_STATE_PATH = os.path.join(
     os.environ.get("HERMES_TRIAGE_STATE_DIR")
@@ -457,13 +458,13 @@ def save_state(path, state):
         handle.write("\n")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", default=DEFAULT_STATE_PATH)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--cronjobs-json")
     parser.add_argument("--jobs-json")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     now = datetime.datetime.now(datetime.UTC)
     if args.cronjobs_json:
         cronjobs = load_json(args.cronjobs_json)
@@ -521,7 +522,8 @@ def main():
         f"completion check: enumerated {len(items)} of {len(items)} cronjobs,"
         f" findings {len(findings)}, observations {observations}"
     )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -2,10 +2,20 @@ min_version = "2026.5.15"
 
 [tools]
 python = "3.14"
+ruff = "0.17"
+ty = "1.4"
 
 [tasks.check]
 description = "Validate the skills catalog (manifests, frontmatter, stale paths, reference reachability)"
 run = "python3 scripts/check-catalog.py"
+
+[tasks.lint]
+description = "Lint the Python tooling (ruff, config in pyproject.toml)"
+run = "ruff check ."
+
+[tasks.typecheck]
+description = "Type-check the Python tooling (ty, config in pyproject.toml)"
+run = "ty check"
 
 [tasks.test]
 description = "Run the catalog test suite (tests/)"

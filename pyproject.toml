@@ -1,0 +1,40 @@
+[project]
+name = "cloud-pi-native-skills"
+version = "0.2.0"
+description = "Agent skills catalog for cloud-pi-native (tool config only; the catalog manifests are skills.json and package.json)."
+requires-python = ">=3.12"
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["**/*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "ANN", "S", "B", "C4", "SIM", "RUF", "BLE"]
+
+[tool.ruff.lint.per-file-ignores]
+# skill scripts keep the repo baseline: no annotations, long prose strings,
+# subprocess calls, and nix/env shebangs
+"skills/**" = [
+  "ANN",
+  "S",
+  "BLE",
+  "C4",
+  "SIM",
+  "RUF",
+  "B",
+  "I",
+  "UP",
+  "E501",
+  "E741",
+]
+"skills/*/*/scripts/*.py" = ["EXE005"]
+# repo tooling scripts: same baseline as skill scripts
+"scripts/**" = ["ANN", "S", "E501"]
+# tests trade annotations and strict style for readability
+"tests/**" = ["ANN", "S101", "S603", "S607", "RUF005", "E501"]
+
+[tool.ty.src]
+include = ["tests", "scripts"]
+
+[tool.ty.environment]
+python-version = "3.12"

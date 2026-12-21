@@ -92,16 +92,20 @@ required check green.
    "Single file versus references/" in `docs/authoring-practices.md`).
 3. Add the skill to the catalog tables in `README.md` and to both manifests
    (`skills.json`, `package.json` `agents.skills`).
-4. Run `mise run check` and `mise run test` — CI runs the same checks.
+4. Run `mise run check`, `mise run lint`, `mise run typecheck`, and
+   `mise run test` — CI runs the same checks. Skill `scripts/` follow the
+   tested contract in `docs/authoring-practices.md` ("Skill scripts").
 5. Commit with a conventional-commit message.
 
 ## Environment
 
 Dependencies are managed with [mise](https://mise.jdx.dev/) — `mise.toml`
-pins the tools (python 3.14). After cloning:
+pins the tools (python 3.14, ruff, ty). After cloning:
 
 ```bash
-mise install     # install the pinned tools
-mise run check   # validate the catalog (scripts/check-catalog.py)
-mise run test    # run the catalog test suite (tests/)
+mise install        # install the pinned tools (python, ruff, ty)
+mise run check      # validate the catalog (scripts/check-catalog.py)
+mise run lint       # ruff over the Python tooling (config in pyproject.toml)
+mise run typecheck  # ty over the Python tooling
+mise run test       # run the catalog test suite (tests/)
 ```

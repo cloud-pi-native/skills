@@ -9,6 +9,7 @@ import socket
 import ssl
 import subprocess
 import tempfile
+import sys
 
 DEFAULT_STATE_PATH = os.path.join(
     os.environ.get("HERMES_TRIAGE_STATE_DIR")
@@ -320,14 +321,14 @@ def save_state(path, state):
         handle.write("\n")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", default=DEFAULT_STATE_PATH)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--certificates-json")
     parser.add_argument("--httproutes-json")
     parser.add_argument("--skip-probes", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     now = datetime.datetime.now(datetime.UTC)
     detected = now.isoformat(timespec="seconds")
     if args.certificates_json:
@@ -393,7 +394,8 @@ def main():
     print(
         f"completion check: enumerated {len(items)} of {len(items)} certificates, {probed} of {len(hostnames)} hostnames probed, findings {len(findings)}"
     )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

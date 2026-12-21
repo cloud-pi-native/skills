@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import urllib.error
 import urllib.request
+import sys
 
 FILING_REPO = "cloud-pi-native/console"
 PROBE_TIMEOUT = 10
@@ -217,13 +218,13 @@ def file_finding(result):
         os.unlink(body_path)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--hostnames-json")
     parser.add_argument("--services-json")
     parser.add_argument("--netmap-json")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.hostnames_json:
         with open(args.hostnames_json, encoding="utf-8") as fh:
             routes = json.loads(fh.read())
@@ -301,7 +302,8 @@ def main():
         f"completion check: enumerated {len(results)} of {len(hostnames)} "
         f"hostnames, findings {len(findings)}, gaps {len(gaps)}"
     )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

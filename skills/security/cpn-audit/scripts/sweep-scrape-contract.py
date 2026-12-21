@@ -223,7 +223,7 @@ def evaluate(scrapes, routes, aiservices, backends, services):
     return items, findings, lines
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Audit VMServiceScrape model params against AIGatewayRoute "
         "modelNameOverride declarations."
@@ -238,7 +238,7 @@ def main():
         action="store_true",
         help="print findings but exit 0 (read-only rehearsal)",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     offline = args.scrapes_json is not None
     if offline:
         missing = [
@@ -283,7 +283,8 @@ def main():
     )
     if findings and not args.dry_run:
         sys.exit(1)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

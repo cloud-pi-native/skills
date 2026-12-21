@@ -10,6 +10,7 @@ import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
+import sys
 
 DEFAULT_STATE_PATH = os.path.join(
     os.environ.get("HERMES_TRIAGE_STATE_DIR")
@@ -353,7 +354,7 @@ def load_series_json(path):
     return payload.get("data", []) or []
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", default=DEFAULT_STATE_PATH)
     parser.add_argument("--dry-run", action="store_true")
@@ -361,7 +362,7 @@ def main():
     parser.add_argument("--series-start", type=float)
     parser.add_argument("--series-end", type=float)
     parser.add_argument("--probe-job")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     now = datetime.datetime.now(datetime.UTC)
     detected = now.isoformat(timespec="seconds")
     if args.series_json:
@@ -429,7 +430,8 @@ def main():
         f"completion check: enumerated {len(verdicts)} of {len(verdicts)} legs,"
         f" findings {len(findings)}"
     )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

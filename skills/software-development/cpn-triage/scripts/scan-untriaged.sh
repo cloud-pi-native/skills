@@ -7,6 +7,11 @@
 # per repo. Output: TSV number, kind, missing classes.
 set -euo pipefail
 
+if [[ ${1:-} == "-h" || ${1:-} == "--help" ]]; then
+  awk 'NR>1 && /^#/ {sub(/^# ?/, ""); print; next} NR>1 {exit}' "$0"
+  exit 0
+fi
+
 if [[ $# -ne 1 || -z $1 ]]; then
   echo "Error: REPO (OWNER/REPO) is required." >&2
   echo "Usage: scripts/scan-untriaged.sh cloud-pi-native/console" >&2

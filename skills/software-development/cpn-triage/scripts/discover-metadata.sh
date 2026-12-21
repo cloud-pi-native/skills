@@ -6,6 +6,11 @@
 # metadata class; a missing section means that class stays empty.
 set -euo pipefail
 
+if [[ ${1:-} == "-h" || ${1:-} == "--help" ]]; then
+  awk 'NR>1 && /^#/ {sub(/^# ?/, ""); print; next} NR>1 {exit}' "$0"
+  exit 0
+fi
+
 if [[ $# -ne 1 || -z $1 ]]; then
   echo "Error: REPO (OWNER/REPO) is required." >&2
   echo "Usage: scripts/discover-metadata.sh cloud-pi-native/console" >&2

@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import tempfile
+import sys
 
 DEFAULT_STATE_PATH = os.path.join(
     os.environ.get("HERMES_TRIAGE_STATE_DIR")
@@ -188,11 +189,11 @@ def print_finding(finding):
     print(f"  detected: {finding['detected']}")
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", default=DEFAULT_STATE_PATH)
     parser.add_argument("--dry-run", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     now = datetime.datetime.now(datetime.UTC).isoformat(timespec="seconds")
     counts, reasons = collect_restart_counts()
     state = load_state(args.path if hasattr(args, "path") else args.state)
@@ -236,7 +237,8 @@ def main():
     state["last_run"] = now
     save_state(args.state, state)
     print(f"findings: {len(findings)}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

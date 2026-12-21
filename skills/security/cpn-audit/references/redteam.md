@@ -21,7 +21,7 @@ CVE or advisory absence is blind, not clean — audit the sweep's own path.
 
 ## Perimeter Redteam (deep dive)
 
-- Orgs: `cloud-pi-native` and `cloud-pi-native`.
+- Org: `cloud-pi-native`.
 - Perimeter source: depth-1 clone of
   `https://github.com/cloud-pi-native/console` — public endpoints, Envoy
   Gateway routes, TLS hostnames.

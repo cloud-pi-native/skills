@@ -16,7 +16,7 @@ against active alerts — runs whenever the audit enumerates alerts.
 
 ## Endpoints and scope
 
-- Orgs: `cloud-pi-native` and `cloud-pi-native`.
+- Org: `cloud-pi-native`.
 - Filing repo for fleet alerts: `cloud-pi-native/console`.
 - Fleet cluster: nishir. Workstation-side reads go through
   `kubectl get --raw <svc-http:port:port/proxy/...>`.

@@ -41,7 +41,7 @@ mapped to skills: `cpn-context` → `cpn-plan`/`cpn-milestone` →
 `cpn-project`/`cpn-iterate` → `cpn-delegate` → `cpn-dev`/`cpn-edit`/
 `cpn-commit`/`cpn-test` → `cpn-pr` → `cpn-review`/`cpn-converge` →
 `cpn-merge` → `cpn-release-notes`/`cpn-release-patch`/`cpn-pi-transition` →
-`cpn-docs`/`cpn-wiki`, with `cpn-audit`/`cpn-maintenance` running continuously
+`cpn-doc`, with `cpn-audit`/`cpn-maintenance` running continuously
 and `cpn-async`/`cpn-swarm` fanning out multi-unit work.
 
 The issue body is the problem statement (in French) with acceptance criteria as

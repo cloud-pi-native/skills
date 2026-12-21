@@ -1,12 +1,11 @@
----
-name: cpn-docs
-description: Use when editing cloud-pi-native docs repos or authoring ADRs.
-license: Apache-2.0
-metadata:
-  version: 1.0.0
----
+# Documentation Repos (Implementation Detail)
 
-# Cloud-pi-native docs contributions
+Load when authoring in the two cloud-pi-native documentation repos —
+`cloud-pi-native/documentation` (VitePress site) or
+`cloud-pi-native/documentation-interne-socle` (flat French markdown,
+ADRs). Console-specific mechanics live here: content branches, fiche
+authoring, ADR authoring, identity/API visibility, commit + PR flow,
+landing gates, jj push pitfalls.
 
 ## The two repos
 
@@ -301,8 +300,3 @@ return 0 for a window with real recent commits. Before reporting "no
 commits", cross-check `orgs/<org>/repos` `pushed_at` and enumerate
 `repos/<repo>/commits?since=` for every repo pushed since the cursor
 day; use that live enumeration for the sync window.
-
-## See also
-
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.

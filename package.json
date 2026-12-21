@@ -65,9 +65,9 @@
         "path": "skills/software-development/cpn-discussion"
       },
       {
-        "name": "cpn-docs",
-        "description": "Use when editing cloud-pi-native docs repos or authoring ADRs.",
-        "path": "skills/productivity/cpn-docs"
+        "name": "cpn-doc",
+        "description": "Use when documenting a cloud-pi-native project: canonical docs/ and documentation repos (fiches, ADRs) under PR, and the repo wiki as index (enable it, keep Home.md current, direct push).",
+        "path": "skills/productivity/cpn-doc"
       },
       {
         "name": "cpn-edit",
@@ -153,11 +153,6 @@
         "name": "cpn-triage",
         "description": "Use when triaging issues or PRs in this repo, one item or the whole backlog: sweep untriaged items, fill every empty derivable field, and requalify items whose evidence moved after triage.",
         "path": "skills/software-development/cpn-triage"
-      },
-      {
-        "name": "cpn-wiki",
-        "description": "Use when editing the repository wiki: Home stays the index, one owner per page, direct push without PR, clone the .wiki.git remote first.",
-        "path": "skills/productivity/cpn-wiki"
       }
     ]
   }

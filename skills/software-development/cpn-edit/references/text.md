@@ -181,7 +181,7 @@ the self-check findings fixed.
 
 - `cpn-edit` SKILL.md — prose mechanics for GitHub text.
 - `cpn-commit`, `cpn-pr`, `cpn-issue` — the surfaces this style feeds.
-- `cpn-docs` — repo-wiki workflow that carries the
+- `cpn-doc` — the docs/wiki workflow that carries the
 final text.
 
 ## Comment Policy

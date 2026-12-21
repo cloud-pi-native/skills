@@ -31,7 +31,7 @@ flowchart LR
   PR --> REV[cpn-review / cpn-converge]
   REV --> MERGE[cpn-merge]
   MERGE --> REL[cpn-release-notes / cpn-release-patch / cpn-pi-transition]
-  MERGE --> DOCS[cpn-docs / cpn-wiki]
+  MERGE --> DOCS[cpn-doc]
 ```
 
 | Stage | Skills | What happens |
@@ -48,7 +48,7 @@ flowchart LR
 | Review | `cpn-review`, `cpn-converge` | PR verdict against ticket/Epic/docs impact; restack and reconcile threads on moved main. |
 | Land | `cpn-merge` | DoD ledger, CI, human approval, merge queue (rebase). |
 | Release | `cpn-release-notes`, `cpn-release-patch`, `cpn-pi-transition` | RC/stable notes, hotfix backports, PI iteration moves. |
-| Document | `cpn-docs`, `cpn-wiki` | Docs repos and ADRs; wiki pages. |
+| Document | `cpn-doc` | Docs repos, ADRs, and the wiki index. |
 
 Continuous org operations run alongside the loop: `cpn-audit` (fleet/org
 health), `cpn-maintenance` (renovate/runtime bumps), and `cpn-async` /
@@ -154,10 +154,9 @@ Operates on information about work: planning, board loops, reporting, context, d
 | Skill | Description |
 | --- | --- |
 | `cpn-context` | Use when working in a cloud-pi-native's repos or operating the agent harness (any harness — Hermes, Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references. |
-| `cpn-docs` | Use when editing cloud-pi-native docs repos or authoring ADRs. |
+| `cpn-doc` | Use when documenting a cloud-pi-native project: canonical docs/ and documentation repos (fiches, ADRs) under PR, and the repo wiki as index (enable it, keep Home.md current, direct push). |
 | `cpn-iterate` | Use when running a board-driven work loop across cards: pull the next card, run the unit lifecycle, stop on empty active column, BLOCKED parking, or exhausted budget. |
 | `cpn-plan` | Use when planning a milestone from a goal: converge the direction, decompose into dependency-ordered units, fill the milestone with triaged, boarded issues and delivery dependencies. |
-| `cpn-wiki` | Use when editing the repository wiki: Home stays the index, one owner per page, direct push without PR, clone the .wiki.git remote first. |
 
 ### Autonomous AI agents
 

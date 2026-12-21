@@ -41,16 +41,19 @@ hermes skills tap add cloud-pi-native/skills
 hermes skills list
 ```
 
-### Install via npm
+### Install by cloning the repo
+
+The package is not published to npm — install from the repo itself:
 
 ```bash
-npm install @cloud-pi-native/skills
-npx agents export --target claude
+git clone https://github.com/cloud-pi-native/skills.git
+# copy the skills you need into your agent's skill directory, e.g.
+cp -r skills/software-development/cpn-dev ~/.hermes/skills/cpn-dev
 ```
 
-The `agents` field in `package.json` and the `skills.json` manifest at the
-repo root enable discovery by npm-based skill managers. Both list the skills
-below.
+The `skills.json` manifest at the repo root lists every skill with its path
+and description; `package.json` carries the same list in its `agents.skills`
+field for tooling that reads the repo directly.
 
 ## What's Here
 

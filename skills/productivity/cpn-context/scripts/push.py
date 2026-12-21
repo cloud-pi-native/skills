@@ -2,35 +2,55 @@
 import argparse
 import subprocess
 import sys
+from typing import Any
 
 
-def capture(*cmd):
+def capture(*cmd: str) -> None:
     return subprocess.run(list(cmd), check=True, capture_output=True, text=True)
 
 
-def login():
+def login() -> None:
     return capture("gh", "api", "user", "--jq", ".login").stdout.strip()
 
 
-def commit_ids(revset):
+def commit_ids(revset: str) -> None:
     proc = capture("jj", "log", "-r", revset, "--no-graph", "-T", "commit_id")
     return proc.stdout.split()
 
 
-def push(repo, branch, change, base, push_as, pull=()):
+def push(
+    repo: str,
+    branch: str,
+    change: str,
+    base: str,
+    push_as: Any,
+    pull: tuple = (),
+) -> None:
     start = login()
     above = commit_ids(f"::({change}) ~::({base}@origin)")
     if len(above) != 1:
-        print(f"STOP: {len(above)} commits sit above {base}, and a landing pushes one")
+        print(
+            f"STOP: {len(above)} commits sit above {base}, and a landing pushes one"
+        )
         return None
     head = commit_ids(change)[0]
     created = ""
     try:
-        capture("gh", "auth", "switch", "--hostname", "github.com", "--user", push_as)
+        capture(
+            "gh",
+            "auth",
+            "switch",
+            "--hostname",
+            "github.com",
+            "--user",
+            push_as,
+        )
         if login() != push_as:
             print(f"STOP: gh runs as {login()}, not as {push_as}")
             return None
-        capture("jj", "bookmark", "set", branch, "--allow-backwards", "-r", change)
+        capture(
+            "jj", "bookmark", "set", branch, "--allow-backwards", "-r", change
+        )
         capture("jj", "git", "push", "-b", branch)
         if pull:
             opened = capture(
@@ -47,9 +67,15 @@ def push(repo, branch, change, base, push_as, pull=()):
             )
             created = opened.stdout.strip().splitlines()[-1]
     finally:
-        capture("gh", "auth", "switch", "--hostname", "github.com", "--user", start)
+        capture(
+            "gh", "auth", "switch", "--hostname", "github.com", "--user", start
+        )
     remote = capture(
-        "gh", "api", f"repos/{repo}/git/ref/heads/{branch}", "--jq", ".object.sha"
+        "gh",
+        "api",
+        f"repos/{repo}/git/ref/heads/{branch}",
+        "--jq",
+        ".object.sha",
     ).stdout.strip()
     if remote != head:
         print(
@@ -62,14 +88,16 @@ def push(repo, branch, change, base, push_as, pull=()):
     return head
 
 
-def main(argv=None):
+def main(argv: Any = None) -> None:
     parser = argparse.ArgumentParser(
         description="Push one commit as a branch under a chosen gh identity,"
         " then open its pull request under the same identity."
     )
     parser.add_argument("--repo", required=True, help="owner/name")
     parser.add_argument("--branch", required=True)
-    parser.add_argument("--push-as", required=True, help="gh account that pushes")
+    parser.add_argument(
+        "--push-as", required=True, help="gh account that pushes"
+    )
     parser.add_argument("--change", default="@")
     parser.add_argument("--base", default="main")
     parser.add_argument("--title", help="title of the pull request to open")

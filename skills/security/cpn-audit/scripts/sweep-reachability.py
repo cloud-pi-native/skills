@@ -7,17 +7,18 @@ import os
 import socket
 import ssl
 import subprocess
+import sys
 import tempfile
 import urllib.error
 import urllib.request
-import sys
+from typing import Any
 
 FILING_REPO = "cloud-pi-native/console"
 PROBE_TIMEOUT = 10
 BATCH_LIMIT = 10
 
 
-def run(command, check=True):
+def run(command: str, check: bool = True) -> None:
     result = subprocess.run(command, capture_output=True, check=check)
     stdout = result.stdout.decode("utf-8", errors="replace")
     stderr = result.stderr.decode("utf-8", errors="replace")
@@ -26,11 +27,11 @@ def run(command, check=True):
     return result.returncode, stdout, stderr
 
 
-def kubectl(*args):
+def kubectl(*args: str) -> None:
     return run(["kubectl", *args])[1]
 
 
-def parse_netmap(payload):
+def parse_netmap(payload: Any) -> None:
     peers = {}
     self_entry = payload.get("Self") or {}
     for ip in self_entry.get("TailscaleIPs") or []:
@@ -49,7 +50,7 @@ def parse_netmap(payload):
     return peers
 
 
-def load_netmap():
+def load_netmap() -> None:
     _, stdout, _ = run(["tailscale", "status", "--json"], check=False)
     try:
         payload = json.loads(stdout) if stdout.strip() else {}
@@ -58,9 +59,11 @@ def load_netmap():
     return parse_netmap(payload)
 
 
-def collect_surface():
+def collect_surface() -> None:
     routes = json.loads(
-        kubectl("get", "httproutes.gateway.networking.k8s.io", "-A", "-o", "json")
+        kubectl(
+            "get", "httproutes.gateway.networking.k8s.io", "-A", "-o", "json"
+        )
     )
     services = json.loads(
         kubectl("get", "svc", "-n", "envoy-gateway-system", "-o", "json")
@@ -76,11 +79,13 @@ def collect_surface():
         ) or []
         for entry in ingress:
             if entry.get("ip"):
-                lb_addresses[entry["ip"]] = item.get("metadata", {}).get("name", "")
+                lb_addresses[entry["ip"]] = item.get("metadata", {}).get(
+                    "name", ""
+                )
     return sorted(hostnames), lb_addresses
 
 
-def resolve(hostname):
+def resolve(hostname: str) -> None:
     try:
         infos = socket.getaddrinfo(hostname, 443, type=socket.SOCK_STREAM)
     except (socket.gaierror, UnicodeError, OSError):
@@ -89,13 +94,13 @@ def resolve(hostname):
     return (ips[0] if ips else None), ips
 
 
-def probe_https(hostname):
+def probe_https(hostname: str) -> None:
     context = (
-        ssl._create_unverified_context()
-    )  # probe parity with curl -k; reachability only
+        ssl._create_unverified_context()  # noqa: S323 — probe parity with curl -k; reachability only
+    )
     request = urllib.request.Request(f"https://{hostname}/", method="GET")
     try:
-        with urllib.request.urlopen(
+        with urllib.request.urlopen(  # noqa: S310 — host comes from cluster config
             request, timeout=PROBE_TIMEOUT, context=context
         ) as response:
             return response.status, ""
@@ -107,7 +112,15 @@ def probe_https(hostname):
         return 0, str(error)
 
 
-def classify(hostname, code, detail, resolved_ip, all_ips, lb_addresses, peers):
+def classify(
+    hostname: str,
+    code: Any,
+    detail: Any,
+    resolved_ip: Any,
+    all_ips: Any,
+    lb_addresses: Any,
+    peers: Any,
+) -> None:
     if code != 0:
         return "ok"
     if resolved_ip is None:
@@ -125,7 +138,7 @@ def classify(hostname, code, detail, resolved_ip, all_ips, lb_addresses, peers):
     return "timeout"
 
 
-def probe_one(hostname, lb_addresses, peers):
+def probe_one(hostname: str, lb_addresses: Any, peers: Any) -> None:
     resolved_ip, all_ips = resolve(hostname)
     if resolved_ip is None:
         return {
@@ -136,7 +149,9 @@ def probe_one(hostname, lb_addresses, peers):
             "detail": "hostname does not resolve",
         }
     code, detail = probe_https(hostname)
-    cls = classify(hostname, code, detail, resolved_ip, all_ips, lb_addresses, peers)
+    cls = classify(
+        hostname, code, detail, resolved_ip, all_ips, lb_addresses, peers
+    )
     if cls == "acl-blocked":
         lb_ip = next((ip for ip in all_ips if ip in lb_addresses), resolved_ip)
         detail = f"LB {lb_ip} ({lb_addresses.get(lb_ip, '?')}) absent from prober netmap: {detail}"
@@ -155,7 +170,7 @@ def probe_one(hostname, lb_addresses, peers):
     }
 
 
-def issue_exists(hostname):
+def issue_exists(hostname: str) -> None:
     _, stdout, _ = run(
         [
             "gh",
@@ -178,7 +193,7 @@ def issue_exists(hostname):
     return bool(text) and text != "0"
 
 
-def finding_body(result):
+def finding_body(result: Any) -> None:
     lines = [
         f"Reachability finding: {result['hostname']} classified {result['class']}.",
         "",
@@ -195,7 +210,7 @@ def finding_body(result):
     return "\n".join(lines) + "\n"
 
 
-def file_finding(result):
+def file_finding(result: Any) -> None:
     body = finding_body(result)
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as handle:
         handle.write(body)
@@ -218,7 +233,7 @@ def file_finding(result):
         os.unlink(body_path)
 
 
-def main(argv=None):
+def main(argv: Any = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--hostnames-json")
@@ -242,12 +257,14 @@ def main(argv=None):
             services = json.loads(fh.read())
         lb_addresses = {}
         for item in services.get("items", []):
-            ingress = (item.get("status", {}).get("loadBalancer", {}) or {}).get(
-                "ingress"
-            ) or []
+            ingress = (
+                item.get("status", {}).get("loadBalancer", {}) or {}
+            ).get("ingress") or []
             for entry in ingress:
                 if entry.get("ip"):
-                    lb_addresses[entry["ip"]] = item.get("metadata", {}).get("name", "")
+                    lb_addresses[entry["ip"]] = item.get("metadata", {}).get(
+                        "name", ""
+                    )
     else:
         lb_addresses = None
     if args.netmap_json:
@@ -277,11 +294,15 @@ def main(argv=None):
         )
     self_ips = {ip for ip, peer in peers.items() if peer.get("self")}
     findings = [
-        r for r in results if r["class"] == "timeout" and r["ip"] not in self_ips
+        r
+        for r in results
+        if r["class"] == "timeout" and r["ip"] not in self_ips
     ]
     for result in results:
         if result["class"] == "timeout" and result["ip"] in self_ips:
-            print(f"observation: self-probe timeout {result['hostname']} not filed")
+            print(
+                f"observation: self-probe timeout {result['hostname']} not filed"
+            )
     gaps = [r for r in results if r["class"] == "acl-blocked"]
     print(
         f"sweep: {len(results)} hostnames enumerated, "
@@ -297,7 +318,9 @@ def main(argv=None):
             file_finding(result)
             print(f"filed: {result['hostname']}")
     if gaps:
-        print(f"vantage gap: {len(gaps)} acl-blocked hosts reported, never filed")
+        print(
+            f"vantage gap: {len(gaps)} acl-blocked hosts reported, never filed"
+        )
     print(
         f"completion check: enumerated {len(results)} of {len(hostnames)} "
         f"hostnames, findings {len(findings)}, gaps {len(gaps)}"

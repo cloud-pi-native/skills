@@ -6,11 +6,12 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import urllib.error
 import urllib.parse
 import urllib.request
-import sys
+from typing import Any
 
 DEFAULT_STATE_PATH = os.path.join(
     os.environ.get("HERMES_TRIAGE_STATE_DIR")
@@ -58,7 +59,7 @@ PROBE_METRIC = "sks_audit_attribution_probe"
 PROBE_JOB_PREFIX = "pz-probe-"
 
 
-def run(command, check=True):
+def run(command: str, check: bool = True) -> None:
     result = subprocess.run(command, capture_output=True, check=check)
     stdout = result.stdout.decode("utf-8", errors="replace")
     stderr = result.stderr.decode("utf-8", errors="replace")
@@ -68,17 +69,17 @@ def run(command, check=True):
 
 
 class RunResult:
-    def __init__(self, returncode, stdout, stderr):
+    def __init__(self: Any, returncode: Any, stdout: Any, stderr: Any) -> None:
         self.returncode = returncode
         self.stdout = stdout
         self.stderr = stderr
 
 
-def kubectl(*args, check=True):
+def kubectl(*args: str, check: bool = True) -> None:
     return run(["kubectl", *args], check=check)
 
 
-def vmselect_base():
+def vmselect_base() -> None:
     payload = json.loads(
         kubectl("get", "pods", "-n", "monitoring-system", "-o", "json").stdout
     )
@@ -90,7 +91,9 @@ def vmselect_base():
     raise RuntimeError("no vmselect podIP found in monitoring-system")
 
 
-def fetch_series(base, match, start=None, end=None):
+def fetch_series(
+    base: str, match: Any, start: Any = None, end: Any = None
+) -> None:
     params = {"match[]": match}
     if start is not None:
         params["start"] = str(int(start))
@@ -98,14 +101,14 @@ def fetch_series(base, match, start=None, end=None):
         params["end"] = str(int(end))
     url = base + "/series?" + urllib.parse.urlencode(params)
     try:
-        with urllib.request.urlopen(url, timeout=30) as response:
+        with urllib.request.urlopen(url, timeout=30) as response:  # noqa: S310 — internal vmselect URL
             payload = json.load(response)
     except urllib.error.URLError as error:
-        raise RuntimeError(f"vmselect series read failed: {error}")
+        raise RuntimeError(f"vmselect series read failed: {error}") from error
     return payload.get("data", []) or []
 
 
-def live_remote_write():
+def live_remote_write() -> None:
     payload = json.loads(
         kubectl("get", "pods", "-n", "monitoring-system", "-o", "json").stdout
     )
@@ -121,11 +124,11 @@ def live_remote_write():
     return None
 
 
-def series_job(series):
+def series_job(series: Any) -> None:
     return series.get("job", "<no-job>")
 
 
-def evaluate_leg(expectation, series):
+def evaluate_leg(expectation: Any, series: Any) -> None:
     expected = expectation["expected_cluster"]
     leg_series = []
     for item in series:
@@ -154,7 +157,9 @@ def evaluate_leg(expectation, series):
     unattributed = 0
     unattributed_jobs = set()
     for item in leg_series:
-        if expected is not None and item.get("cluster") == expected or expected is None:
+        if (
+            expected is not None and item.get("cluster") == expected
+        ) or expected is None:
             attributed += 1
         else:
             unattributed += 1
@@ -177,7 +182,7 @@ def evaluate_leg(expectation, series):
     }
 
 
-def ghost_findings(series):
+def ghost_findings(series: Any) -> None:
     findings = {}
     for item in series:
         if item.get("__name__") == PROBE_METRIC:
@@ -189,13 +194,18 @@ def ghost_findings(series):
             continue
         findings.setdefault(
             f"ghost/{job}",
-            {"identity": f"ghost/{job}", "leg": "ghost", "job": job, "series": 0},
+            {
+                "identity": f"ghost/{job}",
+                "leg": "ghost",
+                "job": job,
+                "series": 0,
+            },
         )
         findings[f"ghost/{job}"]["series"] += 1
     return sorted(findings.values(), key=lambda finding: finding["identity"])
 
 
-def probe_expectation(probe_job):
+def probe_expectation(probe_job: Any) -> None:
     return {
         "leg": "probe",
         "source": f"synthetic {PROBE_METRIC}",
@@ -205,7 +215,7 @@ def probe_expectation(probe_job):
     }
 
 
-def probe_findings(series, probe_job):
+def probe_findings(series: Any, probe_job: Any) -> None:
     matched = [
         item
         for item in series
@@ -225,14 +235,14 @@ def probe_findings(series, probe_job):
     ]
 
 
-def census(series, extra_expectations=None):
+def census(series: Any, extra_expectations: Any = None) -> None:
     expectations = list(LEG_EXPECTATIONS)
     if extra_expectations:
         expectations.extend(extra_expectations)
     return [evaluate_leg(expectation, series) for expectation in expectations]
 
 
-def leg_findings(verdicts):
+def leg_findings(verdicts: Any) -> None:
     findings = []
     for verdict in verdicts:
         if verdict["verdict"] in ("unattributed", "partial"):
@@ -249,7 +259,9 @@ def leg_findings(verdicts):
     return findings
 
 
-def finding_body(finding, detected, include_issue_reference):
+def finding_body(
+    finding: str, detected: Any, include_issue_reference: bool
+) -> None:
     lines = [f"Remote-write attribution finding: {finding['identity']}.", ""]
     lines.append(f"- Leg: {finding['leg']}")
     if "expected_cluster" in finding:
@@ -259,17 +271,21 @@ def finding_body(finding, detected, include_issue_reference):
     if "job" in finding:
         lines.append(f"- Job: {finding['job']}")
     if finding.get("unattributed_jobs"):
-        lines.append(f"- Unattributed jobs: {', '.join(finding['unattributed_jobs'])}")
+        lines.append(
+            f"- Unattributed jobs: {', '.join(finding['unattributed_jobs'])}"
+        )
     lines.append(f"- Series: {finding.get('series', 0)}")
     lines.append(f"- Detected: {detected}")
     lines.append("")
-    lines.append("Tracked on the remote-write attribution surface for cloud-pi-native.")
+    lines.append(
+        "Tracked on the remote-write attribution surface for cloud-pi-native."
+    )
     if include_issue_reference:
         lines.append(f"Filed against #{FILING_ISSUE} after it closed.")
     return "\n".join(lines) + "\n"
 
 
-def issue_state():
+def issue_state() -> None:
     result = run(
         [
             "gh",
@@ -288,7 +304,7 @@ def issue_state():
     return result.stdout.strip() or "UNKNOWN"
 
 
-def file_finding(finding, detected):
+def file_finding(finding: str, detected: Any) -> None:
     include_issue_reference = issue_state() != "OPEN"
     body = finding_body(finding, detected, include_issue_reference)
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as handle:
@@ -326,7 +342,7 @@ def file_finding(finding, detected):
         os.unlink(body_path)
 
 
-def load_state(path):
+def load_state(path: str) -> None:
     try:
         with open(path, encoding="utf-8") as handle:
             state = json.load(handle)
@@ -337,7 +353,7 @@ def load_state(path):
     return state
 
 
-def save_state(path, state):
+def save_state(path: str, state: str) -> None:
     parent = os.path.dirname(path)
     if parent:
         os.makedirs(parent, exist_ok=True)
@@ -346,7 +362,7 @@ def save_state(path, state):
         handle.write("\n")
 
 
-def load_series_json(path):
+def load_series_json(path: str) -> None:
     with open(path, encoding="utf-8") as handle:
         payload = json.load(handle)
     if isinstance(payload, list):
@@ -354,7 +370,7 @@ def load_series_json(path):
     return payload.get("data", []) or []
 
 
-def main(argv=None):
+def main(argv: Any = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", default=DEFAULT_STATE_PATH)
     parser.add_argument("--dry-run", action="store_true")
@@ -391,7 +407,9 @@ def main(argv=None):
             and item.get("job") == args.probe_job
         ]
         for finding in probe_findings(probe_series, args.probe_job):
-            if finding["identity"] not in {item["identity"] for item in findings}:
+            if finding["identity"] not in {
+                item["identity"] for item in findings
+            }:
                 findings.append(finding)
     state = load_state(args.state)
     filed = set(state["filed_identities"])
@@ -408,7 +426,9 @@ def main(argv=None):
             f" series: {verdict['series']} jobs: {','.join(verdict['jobs']) or 'none'}"
         )
         if verdict.get("unattributed_jobs"):
-            print(f"  unattributed jobs: {', '.join(verdict['unattributed_jobs'])}")
+            print(
+                f"  unattributed jobs: {', '.join(verdict['unattributed_jobs'])}"
+            )
     for finding in findings:
         label = finding.get("verdict") or "ghost"
         print(
@@ -423,7 +443,9 @@ def main(argv=None):
             filed.add(finding["identity"])
             print(f"  filed: comment on {FILING_REPO}#{FILING_ISSUE}")
     state["filed_identities"] = sorted(filed)
-    state["leg_verdicts"] = {verdict["leg"]: verdict["verdict"] for verdict in verdicts}
+    state["leg_verdicts"] = {
+        verdict["leg"]: verdict["verdict"] for verdict in verdicts
+    }
     state["last_run"] = detected
     save_state(args.state, state)
     print(

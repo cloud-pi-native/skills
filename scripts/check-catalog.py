@@ -10,12 +10,12 @@ from typing import NoReturn
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def fail(msg) -> NoReturn:
+def fail(msg: str) -> NoReturn:
     print(f"FAIL: {msg}", file=sys.stderr)
     sys.exit(1)
 
 
-def frontmatter(skill_dir):
+def frontmatter(skill_dir: str) -> dict:
     """Minimal YAML-subset parse of the SKILL.md frontmatter (no PyYAML)."""
     with open(os.path.join(skill_dir, "SKILL.md"), encoding="utf-8") as f:
         text = f.read()
@@ -34,7 +34,9 @@ def frontmatter(skill_dir):
         if val == "" or val in (">", "|", ">-", "|-"):
             buf = []
             j = i + 1
-            while j < len(lines) and (lines[j].startswith((" ", "\t")) or not lines[j].strip()):
+            while j < len(lines) and (
+                lines[j].startswith((" ", "\t")) or not lines[j].strip()
+            ):
                 if lines[j].strip():
                     buf.append(lines[j].strip())
                 j += 1
@@ -45,7 +47,7 @@ def frontmatter(skill_dir):
     return fm
 
 
-def main():
+def main() -> None:
     with open(os.path.join(ROOT, "skills.json"), encoding="utf-8") as f:
         catalog = json.load(f)
     with open(os.path.join(ROOT, "package.json"), encoding="utf-8") as f:
@@ -69,14 +71,22 @@ def main():
         seen.add(name)
         fm = frontmatter(skill_dir)
         if fm.get("name") != name:
-            fail(f"{name}: frontmatter name {fm.get('name')!r} != directory {name!r}")
+            fail(
+                f"{name}: frontmatter name {fm.get('name')!r}"
+                f" != directory {name!r}"
+            )
         desc = fm.get("description", "")
         if not desc:
             fail(f"{name}: empty description")
         if len(desc) > 200:
-            print(f"WARN: {name}: description over 200 characters ({len(desc)})")
+            print(
+                f"WARN: {name}: description over 200 characters ({len(desc)})"
+            )
         if not desc.startswith(("Use when", "À utiliser quand")):
-            print(f"WARN: {name}: description does not start with 'Use when' ({desc[:40]!r})")
+            print(
+                f"WARN: {name}: description does not start with"
+                f" 'Use when' ({desc[:40]!r})"
+            )
         if entry.get("description") != desc:
             fail(f"{name}: manifest description differs from frontmatter")
 
@@ -87,8 +97,10 @@ def main():
             if os.path.isdir(os.path.join(skills_root, cat, name)):
                 on_disk.add(name)
     if on_disk != seen:
-        fail(f"manifest/tree mismatch: only on disk {sorted(on_disk - seen)}, "
-             f"only in manifest {sorted(seen - on_disk)}")
+        fail(
+            f"manifest/tree mismatch: only on disk {sorted(on_disk - seen)}, "
+            f"only in manifest {sorted(seen - on_disk)}"
+        )
 
     for root, dirs, files in os.walk(skills_root):
         dirs[:] = [d for d in dirs if d != "__pycache__"]
@@ -101,19 +113,28 @@ def main():
             except UnicodeDecodeError:
                 continue
             if re.search(r"(?<!~/)\.agents/skills/cpn-", text):
-                fail(f"{os.path.relpath(p, ROOT)}: stale .agents/skills/cpn-* path (migration leftover)")
+                rel = os.path.relpath(p, ROOT)
+                fail(f"{rel}: stale .agents/skills/cpn-* path (migration")
             if re.search(r"references/shikanime\.md", text) and os.path.exists(
-                os.path.join(ROOT, os.path.relpath(p, ROOT).split("/")[0],
-                             "references", "cloud-pi-native.md")):
-                fail(f"{os.path.relpath(p, ROOT)}: references/shikanime.md pointer in a skill "
-                     "that ships references/cloud-pi-native.md")
+                os.path.join(
+                    ROOT,
+                    os.path.relpath(p, ROOT).split("/")[0],
+                    "references",
+                    "cloud-pi-native.md",
+                )
+            ):
+                rel = os.path.relpath(p, ROOT)
+                fail(
+                    f"{rel}: references/shikanime.md pointer in a skill "
+                    "that ships references/cloud-pi-native.md"
+                )
 
     check_references_reachable(skills_root)
 
     print(f"OK: {len(seen)} skills, manifests consistent")
 
 
-def check_references_reachable(skills_root):
+def check_references_reachable(skills_root: str) -> None:
     """Every references/*.md must be reachable from SKILL.md through explicit
     pointers — directly or via a chained reference (a.md -> b.md)."""
     for cat in os.listdir(skills_root):
@@ -127,12 +148,21 @@ def check_references_reachable(skills_root):
             if not ref_files:
                 continue
 
-            def mentions(path, ref_files=ref_files):
+            def mentions(
+                path: str, ref_files: list[str] = ref_files
+            ) -> set[str]:
                 with open(path, encoding="utf-8") as f:
                     text = f.read()
-                return {r for r in ref_files
-                        if re.search(r"(?<![\w/.-])(?:references/)?" + re.escape(r) + r"(?![\w-])",
-                                     text)}
+                return {
+                    r
+                    for r in ref_files
+                    if re.search(
+                        r"(?<![\w/.-])(?:references/)?"
+                        + re.escape(r)
+                        + r"(?![\w-])",
+                        text,
+                    )
+                }
 
             graph = {"SKILL.md": mentions(skill_md)}
             for r in ref_files:
@@ -146,7 +176,8 @@ def check_references_reachable(skills_root):
                 stack.extend(graph.get(cur, ()))
             missing = [r for r in ref_files if r not in seen]
             if missing:
-                fail(f"{d}: references not reachable from SKILL.md: {sorted(missing)}")
+                fail(f"{d}: references not reachable from SKILL.md:")
+                fail(f"  {sorted(missing)}")
 
 
 if __name__ == "__main__":

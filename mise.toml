@@ -9,9 +9,13 @@ ty = "1.4"
 description = "Validate the skills catalog (manifests, frontmatter, stale paths, reference reachability)"
 run = "python3 scripts/check-catalog.py"
 
+[tasks.format]
+description = "Format the Python tooling (ruff format)"
+run = "ruff format ."
+
 [tasks.lint]
-description = "Lint the Python tooling (ruff, config in pyproject.toml)"
-run = "ruff check ."
+description = "Check formatting, then lint strictly (ruff, config in pyproject.toml)"
+run = ["ruff format --check .", "ruff check ."]
 
 [tasks.typecheck]
 description = "Type-check the Python tooling (ty, config in pyproject.toml)"

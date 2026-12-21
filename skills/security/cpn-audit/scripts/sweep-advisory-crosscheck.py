@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from typing import Any
 
 DEFAULT_STATE_PATH = os.path.join(
     os.environ.get("HERMES_TRIAGE_STATE_DIR")
@@ -41,7 +42,7 @@ class SweepError(Exception):
     pass
 
 
-def clean_env():
+def clean_env() -> None:
     env = dict(os.environ)
     for key in list(env):
         if key.lower() in ("http_proxy", "https_proxy"):
@@ -50,7 +51,7 @@ def clean_env():
     return env
 
 
-def run(command, cwd=None):
+def run(command: str, cwd: Any = None) -> None:
     return subprocess.run(
         command,
         check=False,
@@ -61,7 +62,7 @@ def run(command, cwd=None):
     )
 
 
-def run_checked(command, cwd=None):
+def run_checked(command: str, cwd: Any = None) -> None:
     result = run(command, cwd=cwd)
     if result.returncode != 0:
         detail = (result.stderr or result.stdout or "").strip().splitlines()
@@ -72,7 +73,7 @@ def run_checked(command, cwd=None):
     return result
 
 
-def decode_stream(text):
+def decode_stream(text: str) -> None:
     decoder = json.JSONDecoder()
     out = []
     idx = 0
@@ -90,7 +91,7 @@ def decode_stream(text):
     return out
 
 
-def version_key(version):
+def version_key(version: Any) -> None:
     text = str(version).strip().lstrip("v")
     text = text.split("+", 1)[0]
     main, dash, pre = text.partition("-")
@@ -113,13 +114,13 @@ def version_key(version):
     return (tuple(nums), 0, pre_key)
 
 
-def compare_versions(left, right):
+def compare_versions(left: Any, right: Any) -> None:
     a = version_key(left)
     b = version_key(right)
     return (a > b) - (a < b)
 
 
-def version_in_range(version, range_text):
+def version_in_range(version: Any, range_text: Any) -> None:
     if not range_text:
         return None
     clauses_ok = False
@@ -140,16 +141,11 @@ def version_in_range(version, range_text):
             op = match.group(1) or "="
             cmp_result = compare_versions(version, match.group(2))
             if (
-                op == ">="
-                and cmp_result < 0
-                or op == "<="
-                and cmp_result > 0
-                or op == ">"
-                and cmp_result <= 0
-                or op == "<"
-                and cmp_result >= 0
-                or op in ("=", "==")
-                and cmp_result != 0
+                (op == ">=" and cmp_result < 0)
+                or (op == "<=" and cmp_result > 0)
+                or (op == ">" and cmp_result <= 0)
+                or (op == "<" and cmp_result >= 0)
+                or (op in ("=", "==") and cmp_result != 0)
             ):
                 group_ok = False
         if group_ok:
@@ -157,14 +153,14 @@ def version_in_range(version, range_text):
     return clauses_ok if saw_clause else None
 
 
-def package_key(ecosystem, name):
+def package_key(ecosystem: Any, name: str) -> None:
     name = str(name).strip()
     if ecosystem == "pip":
         return re.sub(r"[-_.]+", "-", name).lower()
     return name.lower()
 
 
-def parse_package_lock(path):
+def parse_package_lock(path: str) -> None:
     pins = {}
     with open(path, encoding="utf-8", errors="replace") as handle:
         data = json.load(handle)
@@ -194,7 +190,7 @@ def parse_package_lock(path):
     return pins
 
 
-def parse_pnpm_lock(path):
+def parse_pnpm_lock(path: str) -> None:
     pins = {}
     pattern = re.compile(
         r"^  '?/?((?:@[^/'@\s]+/)?[^/@'(:\s]+)@"
@@ -208,7 +204,7 @@ def parse_pnpm_lock(path):
     return pins
 
 
-def parse_bun_lock(path):
+def parse_bun_lock(path: str) -> None:
     pins = {}
     pattern = re.compile(r'"((?:@[^"/]+/)?[^"/@]+)@([^"\s]+)"')
     with open(path, encoding="utf-8", errors="replace") as handle:
@@ -218,16 +214,28 @@ def parse_bun_lock(path):
     return pins
 
 
-def parse_go_mod(path):
+def parse_go_mod(path: str) -> None:
     pins = {}
-    skip = {"module", "go", "toolchain", "require", "replace", "exclude", "retract"}
+    skip = {
+        "module",
+        "go",
+        "toolchain",
+        "require",
+        "replace",
+        "exclude",
+        "retract",
+    }
     with open(path, encoding="utf-8", errors="replace") as handle:
         for raw in handle:
             line = raw.strip()
             if not line or line.startswith("//") or "=>" in line:
                 continue
             fields = line.split()
-            if len(fields) < 2 or fields[0] in skip or fields[0].startswith("("):
+            if (
+                len(fields) < 2
+                or fields[0] in skip
+                or fields[0].startswith("(")
+            ):
                 continue
             name, version = fields[0], fields[1]
             if re.match(r"^v[0-9]", version):
@@ -235,15 +243,19 @@ def parse_go_mod(path):
     return pins
 
 
-def parse_cargo_lock(path):
+def parse_cargo_lock(path: str) -> None:
     pins = {}
     with open(path, encoding="utf-8", errors="replace") as handle:
         text = handle.read()
     for block in text.split("[[package]]")[1:]:
         name_match = re.search(r'^name\s*=\s*"([^"]+)"', block, re.MULTILINE)
-        version_match = re.search(r'^version\s*=\s*"([^"]+)"', block, re.MULTILINE)
+        version_match = re.search(
+            r'^version\s*=\s*"([^"]+)"', block, re.MULTILINE
+        )
         if name_match and version_match:
-            pins.setdefault(name_match.group(1), set()).add(version_match.group(1))
+            pins.setdefault(name_match.group(1), set()).add(
+                version_match.group(1)
+            )
     return pins
 
 
@@ -256,7 +268,7 @@ PARSERS = {
 }
 
 
-def find_manifests(root):
+def find_manifests(root: Any) -> None:
     found = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
@@ -266,7 +278,7 @@ def find_manifests(root):
     return sorted(found)
 
 
-def parse_manifest(path):
+def parse_manifest(path: str) -> None:
     parser = PARSERS.get(os.path.basename(path))
     if parser is None:
         return {}
@@ -276,7 +288,7 @@ def parse_manifest(path):
         return {}
 
 
-def collect_pins(repo_root):
+def collect_pins(repo_root: Any) -> None:
     manifests = []
     pins = {}
     for path in find_manifests(repo_root):
@@ -295,7 +307,7 @@ def collect_pins(repo_root):
     return manifests, pins
 
 
-def index_advisories(advisories, fallback_ecosystem=None):
+def index_advisories(advisories: Any, fallback_ecosystem: Any = None) -> None:
     index = {}
     for advisory in advisories:
         for vuln in advisory.get("vulnerabilities") or []:
@@ -303,7 +315,9 @@ def index_advisories(advisories, fallback_ecosystem=None):
             name = package.get("name")
             if not name:
                 continue
-            ecosystem = (package.get("ecosystem") or fallback_ecosystem or "").lower()
+            ecosystem = (
+                package.get("ecosystem") or fallback_ecosystem or ""
+            ).lower()
             key = (ecosystem, package_key(ecosystem, name))
             index.setdefault(key, []).append(
                 {
@@ -318,7 +332,9 @@ def index_advisories(advisories, fallback_ecosystem=None):
     return index
 
 
-def pull_advisories(ecosystems, start, end, cache_dir=None):
+def pull_advisories(
+    ecosystems: Any, start: Any, end: Any, cache_dir: Any = None
+) -> None:
     index = {}
     counts = {}
     for ecosystem in ecosystems:
@@ -363,7 +379,7 @@ def pull_advisories(ecosystems, start, end, cache_dir=None):
     return index, counts
 
 
-def intersect_pins(repo_label, pins, advisory_index):
+def intersect_pins(repo_label: Any, pins: Any, advisory_index: Any) -> None:
     findings = {}
     unknown_ranges = 0
     for (ecosystem, key), slot in pins.items():
@@ -396,8 +412,8 @@ def intersect_pins(repo_label, pins, advisory_index):
     return list(findings.values()), unknown_ranges
 
 
-def sort_findings(findings):
-    def key(item):
+def sort_findings(findings: list) -> None:
+    def key(item: Any) -> None:
         return (
             SEVERITY_RANK.get(item["severity"], 9),
             item["repo"],
@@ -408,11 +424,11 @@ def sort_findings(findings):
     return sorted(findings, key=key)
 
 
-def finding_identity(finding):
+def finding_identity(finding: str) -> None:
     return f"{finding['repo']}+{finding['package'].lower()}+{finding['ghsa']}"
 
 
-def finding_line(finding):
+def finding_line(finding: str) -> None:
     versions = ",".join(sorted(finding["versions"], key=version_key))
     return (
         f"finding: advisory {finding['repo']} {finding['package']}@{versions} "
@@ -422,7 +438,7 @@ def finding_line(finding):
     )
 
 
-def open_issue_for(repo_label, finding):
+def open_issue_for(repo_label: Any, finding: str) -> None:
     result = run(
         [
             "gh",
@@ -452,17 +468,23 @@ def open_issue_for(repo_label, finding):
     return None
 
 
-def triage_permission(repo_label):
-    result = run(["gh", "api", f"repos/{repo_label}", "--jq", ".permissions.triage"])
+def triage_permission(repo_label: Any) -> None:
+    result = run(
+        ["gh", "api", f"repos/{repo_label}", "--jq", ".permissions.triage"]
+    )
     if result.returncode != 0:
-        return None, (result.stderr or "").strip().splitlines()[-1:] or ["unknown"]
+        return None, (result.stderr or "").strip().splitlines()[-1:] or [
+            "unknown"
+        ]
     return result.stdout.strip() == "true", []
 
 
-def file_finding(finding, state, dry_run):
+def file_finding(finding: str, state: str, dry_run: bool) -> None:
     identity = finding_identity(finding)
     versions = ",".join(sorted(finding["versions"], key=version_key))
-    short = f"{finding['repo']} {finding['package']}@{versions} {finding['ghsa']}"
+    short = (
+        f"{finding['repo']} {finding['package']}@{versions} {finding['ghsa']}"
+    )
     if identity in state.get("filed", {}):
         return ("already-filed", state["filed"][identity])
     existing = open_issue_for(finding["repo"], finding)
@@ -504,13 +526,17 @@ def file_finding(finding, state, dry_run):
         ]
     )
     if result.returncode == 0:
-        url = result.stdout.strip().splitlines()[-1] if result.stdout.strip() else ""
+        url = (
+            result.stdout.strip().splitlines()[-1]
+            if result.stdout.strip()
+            else ""
+        )
         return ("filed", url)
     detail = (result.stderr or result.stdout or "unknown error").strip()
     return ("unfiled", f"filing failed: {detail} [{short}]")
 
 
-def list_org_repos(org):
+def list_org_repos(org: Any) -> None:
     result = run(
         [
             "gh",
@@ -524,11 +550,13 @@ def list_org_repos(org):
     if result.returncode != 0:
         detail = (result.stderr or result.stdout or "").strip()
         raise SweepError(f"org repo enumeration failed for {org}: {detail}")
-    names = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    names = [
+        line.strip() for line in result.stdout.splitlines() if line.strip()
+    ]
     return sorted(set(names))
 
 
-def clone_repo(org, repo, dest):
+def clone_repo(org: Any, repo: str, dest: Any) -> None:
     url = f"https://github.com/{org}/{repo}.git"
     result = run(
         [
@@ -550,7 +578,7 @@ def clone_repo(org, repo, dest):
     return dest
 
 
-def load_state(path):
+def load_state(path: str) -> None:
     if path and os.path.exists(path):
         try:
             with open(path, encoding="utf-8") as handle:
@@ -563,7 +591,7 @@ def load_state(path):
     return {"filed": {}}
 
 
-def save_state(path, state):
+def save_state(path: str, state: str) -> None:
     if not path:
         return
     directory = os.path.dirname(path)
@@ -574,7 +602,7 @@ def save_state(path, state):
         handle.write("\n")
 
 
-def main(argv=None):
+def main(argv: Any = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--org", default="cloud-pi-native")
     parser.add_argument(
@@ -582,10 +610,13 @@ def main(argv=None):
     )
     parser.add_argument("--days", type=int, default=365)
     parser.add_argument("--end-date")
-    parser.add_argument("--ecosystems", help="comma-separated API ecosystems to pull")
+    parser.add_argument(
+        "--ecosystems", help="comma-separated API ecosystems to pull"
+    )
     parser.add_argument("--advisory-cache")
     parser.add_argument(
-        "--advisories-file", help="load advisories from a JSON file instead of pulling"
+        "--advisories-file",
+        help="load advisories from a JSON file instead of pulling",
     )
     parser.add_argument(
         "--local-root",
@@ -644,7 +675,9 @@ def main(argv=None):
                 shutil.rmtree(root, ignore_errors=True)
 
     if args.ecosystems:
-        pull_ecosystems = [e.strip() for e in args.ecosystems.split(",") if e.strip()]
+        pull_ecosystems = [
+            e.strip() for e in args.ecosystems.split(",") if e.strip()
+        ]
     else:
         pull_ecosystems = sorted(needed_ecosystems)
 
@@ -663,7 +696,8 @@ def main(argv=None):
         f"window={start_text}..{end_text} ({args.days}d)"
     )
     counts_text = " ".join(
-        f"{eco}={advisory_counts.get(eco, 0)}" for eco in sorted(advisory_counts)
+        f"{eco}={advisory_counts.get(eco, 0)}"
+        for eco in sorted(advisory_counts)
     )
     print(f"advisories: {counts_text or 'none pulled'} (published in window)")
 
@@ -675,7 +709,9 @@ def main(argv=None):
         if error:
             errors += 1
             print(f'verdict: {label} status=error reason="{error}"')
-            report_repos.append({"repo": label, "status": "error", "reason": error})
+            report_repos.append(
+                {"repo": label, "status": "error", "reason": error}
+            )
             continue
         if not manifests:
             print(f"verdict: {label} status=no-manifest")
@@ -699,9 +735,13 @@ def main(argv=None):
                 state["filed"][finding_identity(finding)] = detail
                 print(f"filed: {finding['repo']} {finding['ghsa']} -> {detail}")
             elif outcome == "already-filed":
-                print(f"already-filed: {finding['repo']} {finding['ghsa']} -> {detail}")
+                print(
+                    f"already-filed: {finding['repo']} {finding['ghsa']} -> {detail}"
+                )
             elif outcome == "tracked":
-                print(f"tracked: {finding['repo']} {finding['ghsa']} -> {detail}")
+                print(
+                    f"tracked: {finding['repo']} {finding['ghsa']} -> {detail}"
+                )
             elif outcome == "dry-run":
                 print(f"dry-run: not filed ({finding['ghsa']})")
             else:

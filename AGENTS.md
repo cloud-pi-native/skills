@@ -93,8 +93,10 @@ required check green.
 3. Add the skill to the catalog tables in `README.md` and to both manifests
    (`skills.json`, `package.json` `agents.skills`).
 4. Run `mise run check`, `mise run lint`, `mise run typecheck`, and
-   `mise run test` — CI runs the same checks. Skill `scripts/` follow the
-   tested contract in `docs/authoring-practices.md` ("Skill scripts").
+   `mise run test` — CI runs the same checks. Python is strict: ruff
+   format + full ruff rule set + ty, no blanket exemptions. Skill
+   `scripts/` follow the tested contract in `docs/authoring-practices.md`
+   ("Skill scripts").
 5. Commit with a conventional-commit message.
 
 ## Environment
@@ -105,7 +107,8 @@ pins the tools (python 3.14, ruff, ty). After cloning:
 ```bash
 mise install        # install the pinned tools (python, ruff, ty)
 mise run check      # validate the catalog (scripts/check-catalog.py)
-mise run lint       # ruff over the Python tooling (config in pyproject.toml)
+mise run format     # apply ruff format
+mise run lint       # ruff format --check + strict ruff check (pyproject.toml)
 mise run typecheck  # ty over the Python tooling
 mise run test       # run the catalog test suite (tests/)
 ```

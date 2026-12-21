@@ -4,13 +4,14 @@ import argparse
 import json
 import subprocess
 import sys
+from typing import Any
 from urllib.parse import parse_qs, urlparse
 
 MODEL_PARAM_KEYS = ("model",)
 HEADLESS_SUFFIX = "-headless"
 
 
-def run(command):
+def run(command: str) -> None:
     result = subprocess.run(command, capture_output=True, check=False)
     stdout = result.stdout.decode("utf-8", errors="replace")
     stderr = result.stderr.decode("utf-8", errors="replace")
@@ -19,16 +20,16 @@ def run(command):
     return stdout
 
 
-def kubectl_json(*args):
+def kubectl_json(*args: str) -> None:
     return json.loads(run(["kubectl", *args, "-A", "-o", "json"]))
 
 
-def load_json(path):
+def load_json(path: str) -> None:
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
 
 
-def collect_live():
+def collect_live() -> None:
     try:
         scrapes = kubectl_json("get", "vmservicescrape")
         routes = kubectl_json("get", "aigatewayroute")
@@ -45,13 +46,13 @@ def collect_live():
     return scrapes, routes, aiservices, backends, services
 
 
-def normalize_service(name):
+def normalize_service(name: str) -> None:
     if name.endswith(HEADLESS_SUFFIX):
         return name[: -len(HEADLESS_SUFFIX)]
     return name
 
 
-def selector_matches(selector, labels):
+def selector_matches(selector: Any, labels: list) -> None:
     labels = labels or {}
     for key, value in (selector.get("matchLabels") or {}).items():
         if labels.get(key) != value:
@@ -72,7 +73,7 @@ def selector_matches(selector, labels):
     return True
 
 
-def scrape_model_params(scrape):
+def scrape_model_params(scrape: Any) -> None:
     params = []
     for endpoint in scrape.get("spec", {}).get("endpoints", []) or []:
         for key, values in (endpoint.get("params") or {}).items():
@@ -88,11 +89,11 @@ def scrape_model_params(scrape):
     return params
 
 
-def service_value(param):
+def service_value(param: Any) -> None:
     return param.split("=", 1)[1]
 
 
-def backend_service(backend):
+def backend_service(backend: Any) -> None:
     spec = backend.get("spec", {})
     for ep in spec.get("endpoints", []) or []:
         host = (ep.get("fqdn") or {}).get("hostname", "")
@@ -102,13 +103,15 @@ def backend_service(backend):
     return None
 
 
-def route_service_index(routes, aiservices, backends, services):
+def route_service_index(
+    routes: Any, aiservices: Any, backends: Any, services: Any
+) -> None:
     # (ns, name) -> resolved in-cluster service (ns, normalized name) or None
     resolved = {}
     for backend in backends.get("items", []):
         meta = backend.get("metadata", {})
-        resolved[(meta.get("namespace", ""), meta.get("name", ""))] = backend_service(
-            backend
+        resolved[(meta.get("namespace", ""), meta.get("name", ""))] = (
+            backend_service(backend)
         )
     aiservice_target = {}
     for aiservice in aiservices.get("items", []):
@@ -154,7 +157,9 @@ def route_service_index(routes, aiservices, backends, services):
     return index
 
 
-def evaluate(scrapes, routes, aiservices, backends, services):
+def evaluate(
+    scrapes: Any, routes: Any, aiservices: Any, backends: Any, services: Any
+) -> None:
     index = route_service_index(routes, aiservices, backends, services)
     svc_by_selector = {}
     for svc in services.get("items", []):
@@ -223,7 +228,7 @@ def evaluate(scrapes, routes, aiservices, backends, services):
     return items, findings, lines
 
 
-def main(argv=None):
+def main(argv: Any = None) -> None:
     parser = argparse.ArgumentParser(
         description="Audit VMServiceScrape model params against AIGatewayRoute "
         "modelNameOverride declarations."
@@ -261,7 +266,9 @@ def main(argv=None):
     else:
         scrapes, routes, aiservices, backends, services = collect_live()
 
-    items, findings, lines = evaluate(scrapes, routes, aiservices, backends, services)
+    items, findings, lines = evaluate(
+        scrapes, routes, aiservices, backends, services
+    )
     model_scrapes = sum(1 for _ in lines) + len(findings)
     for line in lines:
         print(line)

@@ -6,8 +6,9 @@ import itertools
 import json
 import os
 import subprocess
-import tempfile
 import sys
+import tempfile
+from typing import Any
 
 DEFAULT_STATE_PATH = os.path.join(
     os.environ.get("HERMES_TRIAGE_STATE_DIR")
@@ -22,7 +23,9 @@ RECENT_WINDOW = datetime.timedelta(hours=24)
 
 
 class Cron:
-    def __init__(self, minute, hour, dom, month, dow):
+    def __init__(
+        self: Any, minute: Any, hour: Any, dom: Any, month: Any, dow: Any
+    ) -> None:
         self.minute = minute
         self.hour = hour
         self.dom = dom
@@ -32,7 +35,7 @@ class Cron:
         self.dow_wild = dow == list(range(7))
 
 
-def parse_field(field, lo, hi):
+def parse_field(field: Any, lo: Any, hi: Any) -> None:
     values = set()
     for part in field.split(","):
         step = 1
@@ -60,7 +63,7 @@ def parse_field(field, lo, hi):
     return sorted(values)
 
 
-def parse_schedule(schedule):
+def parse_schedule(schedule: Any) -> None:
     fields = schedule.split()
     if len(fields) != 5:
         return None
@@ -76,7 +79,7 @@ def parse_schedule(schedule):
     return Cron(minute, hour, dom, month, dow)
 
 
-def day_matches(cron, day):
+def day_matches(cron: Any, day: Any) -> None:
     if day.month not in cron.month:
         return False
     dom_ok = day.day in cron.dom
@@ -86,7 +89,7 @@ def day_matches(cron, day):
     return dom_ok and dow_ok
 
 
-def match_datetimes(cron, start, end):
+def match_datetimes(cron: Any, start: Any, end: Any) -> None:
     out = []
     day = (start - datetime.timedelta(days=1)).date()
     last_day = (end + datetime.timedelta(days=1)).date()
@@ -105,7 +108,7 @@ def match_datetimes(cron, start, end):
     return sorted(out)
 
 
-def parse_ts(text):
+def parse_ts(text: str) -> None:
     if not text:
         return None
     try:
@@ -114,7 +117,7 @@ def parse_ts(text):
         return None
 
 
-def fmt_delta(delta):
+def fmt_delta(delta: Any) -> None:
     total = int(delta.total_seconds())
     if total % 60 == 0 and total < 3600:
         return f"{total // 60}m"
@@ -125,7 +128,7 @@ def fmt_delta(delta):
     return f"{total // 60}m"
 
 
-def run(command, check=True):
+def run(command: str, check: bool = True) -> None:
     result = subprocess.run(command, capture_output=True, check=check)
     stdout = result.stdout.decode("utf-8", errors="replace")
     stderr = result.stderr.decode("utf-8", errors="replace")
@@ -135,22 +138,22 @@ def run(command, check=True):
 
 
 class RunResult:
-    def __init__(self, returncode, stdout, stderr):
+    def __init__(self: Any, returncode: Any, stdout: Any, stderr: Any) -> None:
         self.returncode = returncode
         self.stdout = stdout
         self.stderr = stderr
 
 
-def kubectl(*args, check=True):
+def kubectl(*args: str, check: bool = True) -> None:
     return run(["kubectl", *args], check=check)
 
 
-def load_json(path):
+def load_json(path: str) -> None:
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
 
 
-def collect_live():
+def collect_live() -> None:
     cronjobs = json.loads(kubectl("get", "cronjobs", "-A", "-o", "json").stdout)
     jobs = json.loads(kubectl("get", "jobs", "-A", "-o", "json").stdout)
     missed = run(
@@ -166,11 +169,13 @@ def collect_live():
         ],
         check=False,
     )
-    events = json.loads(missed.stdout) if missed.returncode == 0 else {"items": []}
+    events = (
+        json.loads(missed.stdout) if missed.returncode == 0 else {"items": []}
+    )
     return cronjobs, jobs, events
 
 
-def dedup_jobs(jobs_payload):
+def dedup_jobs(jobs_payload: Any) -> None:
     deduped = []
     seen = set()
     for job in jobs_payload.get("items", []):
@@ -183,7 +188,7 @@ def dedup_jobs(jobs_payload):
     return {"items": deduped}
 
 
-def owner_names(meta, kind):
+def owner_names(meta: Any, kind: Any) -> None:
     names = []
     for ref in meta.get("ownerReferences", []) or []:
         if ref.get("kind") == kind:
@@ -191,7 +196,7 @@ def owner_names(meta, kind):
     return names
 
 
-def group_jobs(jobs_payload):
+def group_jobs(jobs_payload: Any) -> None:
     grouped = {}
     for job in jobs_payload.get("items", []):
         meta = job.get("metadata", {})
@@ -200,7 +205,7 @@ def group_jobs(jobs_payload):
     return grouped
 
 
-def cronjob_owner_map(jobs_payload):
+def cronjob_owner_map(jobs_payload: Any) -> None:
     owned = {}
     for job in jobs_payload.get("items", []):
         meta = job.get("metadata", {})
@@ -210,7 +215,7 @@ def cronjob_owner_map(jobs_payload):
     return owned
 
 
-def job_conditions(job):
+def job_conditions(job: Any) -> None:
     conditions = {}
     for condition in job.get("status", {}).get("conditions", []) or []:
         if condition.get("status") == "True":
@@ -218,7 +223,9 @@ def job_conditions(job):
     return conditions
 
 
-def missed_event_line(events_payload, namespace, name, now):
+def missed_event_line(
+    events_payload: Any, namespace: str, name: str, now: Any
+) -> None:
     for event in events_payload.get("items", []):
         target = event.get("involvedObject", {}) or {}
         if (
@@ -226,14 +233,16 @@ def missed_event_line(events_payload, namespace, name, now):
             and target.get("namespace") == namespace
             and target.get("name") == name
         ):
-            stamp = parse_ts(event.get("lastTimestamp") or event.get("eventTime"))
+            stamp = parse_ts(
+                event.get("lastTimestamp") or event.get("eventTime")
+            )
             if stamp and now - stamp <= RECENT_WINDOW:
                 count = event.get("count", "?")
                 return f"TooManyMissedTimes warning event (count {count})"
     return None
 
 
-def schedule_report(cronjob, now, window_start):
+def schedule_report(cronjob: Any, now: Any, window_start: Any) -> None:
     spec = cronjob.get("spec", {})
     status = cronjob.get("status", {})
     schedule = spec.get("schedule", "")
@@ -248,7 +257,9 @@ def schedule_report(cronjob, now, window_start):
         return report
     report["parseable"] = True
     last = parse_ts(status.get("lastScheduleTime"))
-    matches = match_datetimes(cron, window_start, now + datetime.timedelta(days=2))
+    matches = match_datetimes(
+        cron, window_start, now + datetime.timedelta(days=2)
+    )
     if len(matches) >= 2:
         report["period"] = min(
             (b - a for a, b in itertools.pairwise(matches)), default=None
@@ -264,7 +275,13 @@ def schedule_report(cronjob, now, window_start):
     return report
 
 
-def evaluate_cronjob(cronjob, jobs_by_owner, jobs_by_name, events_payload, now):
+def evaluate_cronjob(
+    cronjob: Any,
+    jobs_by_owner: Any,
+    jobs_by_name: Any,
+    events_payload: Any,
+    now: Any,
+) -> None:
     meta = cronjob.get("metadata", {})
     namespace = meta.get("namespace", "")
     name = meta.get("name", "")
@@ -321,7 +338,11 @@ def evaluate_cronjob(cronjob, jobs_by_owner, jobs_by_name, events_payload, now):
         limit_ok = period is not None and age is not None and age > 2 * period
         if wedged or limit_ok:
             reasons.append("wedged-active-job")
-            label = "complete while still listed active" if wedged else "over age limit"
+            label = (
+                "complete while still listed active"
+                if wedged
+                else "over age limit"
+            )
             details.append(
                 f"active job {active_name} {label}: age"
                 f" {fmt_delta(age) if age else '?'} conditions"
@@ -339,7 +360,9 @@ def evaluate_cronjob(cronjob, jobs_by_owner, jobs_by_name, events_payload, now):
             exhausted.append(meta_job.get("name", ""))
     if exhausted:
         reasons.append("backoff-limit-exhausted")
-        details.append(f"recent jobs exhausted backoffLimit: {sorted(exhausted)}")
+        details.append(
+            f"recent jobs exhausted backoffLimit: {sorted(exhausted)}"
+        )
 
     event_line = missed_event_line(events_payload, namespace, name, now)
     if event_line:
@@ -363,11 +386,13 @@ def evaluate_cronjob(cronjob, jobs_by_owner, jobs_by_name, events_payload, now):
     return finding
 
 
-def finding_body(finding, include_issue_reference):
+def finding_body(finding: str, include_issue_reference: bool) -> None:
     lines = [f"CronJob health finding: {finding['identity']}.", ""]
     lines.append(f"- Reasons: {', '.join(finding['reasons'])}")
     lines.append(f"- Schedule: {finding['schedule']}")
-    lines.append(f"- Last schedule time: {finding['last_schedule_time'] or 'never'}")
+    lines.append(
+        f"- Last schedule time: {finding['last_schedule_time'] or 'never'}"
+    )
     if finding["owner"]:
         lines.append(f"- Owner: {finding['owner']}")
     for detail in finding.get("details", []):
@@ -380,7 +405,7 @@ def finding_body(finding, include_issue_reference):
     return "\n".join(lines) + "\n"
 
 
-def issue_state():
+def issue_state() -> None:
     result = run(
         [
             "gh",
@@ -399,7 +424,7 @@ def issue_state():
     return result.stdout.strip() or "UNKNOWN"
 
 
-def file_finding(finding):
+def file_finding(finding: str) -> None:
     state = issue_state()
     include_issue_reference = state != "OPEN"
     body = finding_body(finding, include_issue_reference)
@@ -438,7 +463,7 @@ def file_finding(finding):
         os.unlink(body_path)
 
 
-def load_state(path):
+def load_state(path: str) -> None:
     try:
         with open(path, encoding="utf-8") as handle:
             state = json.load(handle)
@@ -449,7 +474,7 @@ def load_state(path):
     return state
 
 
-def save_state(path, state):
+def save_state(path: str, state: str) -> None:
     parent = os.path.dirname(path)
     if parent:
         os.makedirs(parent, exist_ok=True)
@@ -458,7 +483,7 @@ def save_state(path, state):
         handle.write("\n")
 
 
-def main(argv=None):
+def main(argv: Any = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", default=DEFAULT_STATE_PATH)
     parser.add_argument("--dry-run", action="store_true")
@@ -468,7 +493,9 @@ def main(argv=None):
     now = datetime.datetime.now(datetime.UTC)
     if args.cronjobs_json:
         cronjobs = load_json(args.cronjobs_json)
-        jobs_payload = load_json(args.jobs_json) if args.jobs_json else {"items": []}
+        jobs_payload = (
+            load_json(args.jobs_json) if args.jobs_json else {"items": []}
+        )
         jobs = dedup_jobs(jobs_payload)
         events = {"items": []}
     else:
@@ -481,7 +508,9 @@ def main(argv=None):
     findings = []
     observations = 0
     for cronjob in items:
-        finding = evaluate_cronjob(cronjob, jobs_by_owner, jobs_by_name, events, now)
+        finding = evaluate_cronjob(
+            cronjob, jobs_by_owner, jobs_by_name, events, now
+        )
         if finding["observations"]:
             observations += 1
             for line in finding["observations"]:
@@ -496,7 +525,9 @@ def main(argv=None):
             f"finding: cronjob health {finding['identity']}"
             f" reasons: {', '.join(finding['reasons'])}"
         )
-        print(f"  schedule: {finding['schedule']} owner: {finding['owner'] or 'none'}")
+        print(
+            f"  schedule: {finding['schedule']} owner: {finding['owner'] or 'none'}"
+        )
         for detail in finding.get("details", []):
             print(f"  {detail}")
         if finding["identity"] in filed:
@@ -511,9 +542,9 @@ def main(argv=None):
     state["filed_identities"] = sorted(filed)
     state["last_schedule"] = {
         f"{item.get('metadata', {}).get('namespace', '')}"
-        f"/{item.get('metadata', {}).get('name', '')}": item.get("status", {}).get(
-            "lastScheduleTime"
-        )
+        f"/{item.get('metadata', {}).get('name', '')}": item.get(
+            "status", {}
+        ).get("lastScheduleTime")
         for item in items
     }
     state["last_run"] = now.isoformat(timespec="seconds")

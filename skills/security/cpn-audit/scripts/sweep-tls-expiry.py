@@ -8,8 +8,9 @@ import re
 import socket
 import ssl
 import subprocess
-import tempfile
 import sys
+import tempfile
+from typing import Any
 
 DEFAULT_STATE_PATH = os.path.join(
     os.environ.get("HERMES_TRIAGE_STATE_DIR")
@@ -33,7 +34,7 @@ MULTIPLIERS = {
 }
 
 
-def parse_duration(text):
+def parse_duration(text: str) -> None:
     if not text:
         return None
     total = 0.0
@@ -46,7 +47,7 @@ def parse_duration(text):
     return datetime.timedelta(seconds=total)
 
 
-def parse_ts(text):
+def parse_ts(text: str) -> None:
     if not text:
         return None
     try:
@@ -55,7 +56,7 @@ def parse_ts(text):
         return None
 
 
-def fmt_delta(delta):
+def fmt_delta(delta: Any) -> None:
     total = int(delta.total_seconds())
     if total < 0:
         return f"{total // 60}m"
@@ -66,7 +67,7 @@ def fmt_delta(delta):
     return f"{total // 86400}d"
 
 
-def run(command, check=True):
+def run(command: str, check: bool = True) -> None:
     result = subprocess.run(command, capture_output=True, check=check)
     stdout = result.stdout.decode("utf-8", errors="replace")
     stderr = result.stderr.decode("utf-8", errors="replace")
@@ -76,24 +77,26 @@ def run(command, check=True):
 
 
 class RunResult:
-    def __init__(self, returncode, stdout, stderr):
+    def __init__(self: Any, returncode: Any, stdout: Any, stderr: Any) -> None:
         self.returncode = returncode
         self.stdout = stdout
         self.stderr = stderr
 
 
-def kubectl(*args, check=True):
+def kubectl(*args: str, check: bool = True) -> None:
     return run(["kubectl", *args], check=check)
 
 
-def load_json(path):
+def load_json(path: str) -> None:
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
 
 
-def collect_live():
+def collect_live() -> None:
     certificates = json.loads(
-        kubectl("get", "certificates.cert-manager.io", "-A", "-o", "json").stdout
+        kubectl(
+            "get", "certificates.cert-manager.io", "-A", "-o", "json"
+        ).stdout
     )
     httproutes = json.loads(
         kubectl(
@@ -103,21 +106,23 @@ def collect_live():
     return certificates, httproutes
 
 
-def ready_condition(certificate):
+def ready_condition(certificate: Any) -> None:
     for condition in certificate.get("status", {}).get("conditions", []) or []:
         if condition.get("type") == "Ready":
             return condition
     return {}
 
 
-def expiry_window(certificate):
-    renew_before = parse_duration(certificate.get("spec", {}).get("renewBefore"))
+def expiry_window(certificate: Any) -> None:
+    renew_before = parse_duration(
+        certificate.get("spec", {}).get("renewBefore")
+    )
     if renew_before is None:
         return MIN_WINDOW
     return max(MIN_WINDOW, RENEW_BEFORE_FACTOR * renew_before)
 
 
-def evaluate_certificate(certificate, now):
+def evaluate_certificate(certificate: Any, now: Any) -> None:
     meta = certificate.get("metadata", {})
     spec = certificate.get("spec", {})
     status = certificate.get("status", {})
@@ -151,7 +156,7 @@ def evaluate_certificate(certificate, now):
     }
 
 
-def declared_hostnames(httproutes):
+def declared_hostnames(httproutes: Any) -> None:
     hostnames = set()
     for route in httproutes.get("items", []) or []:
         for host in route.get("spec", {}).get("hostnames", []) or []:
@@ -160,12 +165,12 @@ def declared_hostnames(httproutes):
     return sorted(hostnames)
 
 
-def in_scope(hostname):
+def in_scope(hostname: str) -> None:
     return not hostname.endswith(OUT_OF_SCOPE_SUFFIXES)
 
 
-def probe_leaf(hostname, timeout=8):
-    context = ssl._create_unverified_context()
+def probe_leaf(hostname: str, timeout: int = 8) -> None:
+    context = ssl._create_unverified_context()  # noqa: S323 — expiry probe, cert content is the payload
     with (
         socket.create_connection((hostname, 443), timeout=timeout) as sock,
         context.wrap_socket(sock, server_hostname=hostname) as tls_sock,
@@ -180,9 +185,15 @@ def probe_leaf(hostname, timeout=8):
         decoded = ssl._ssl._test_decode_cert(path)
     finally:
         os.unlink(path)
-    ends = datetime.datetime.strptime(decoded["notAfter"], "%b %d %H:%M:%S %Y %Z")
+    ends = datetime.datetime.strptime(
+        decoded["notAfter"], "%b %d %H:%M:%S %Y %Z"
+    )
     ends = ends.replace(tzinfo=datetime.UTC)
-    san = [value for kind, value in decoded.get("subjectAltName", ()) if kind == "DNS"]
+    san = [
+        value
+        for kind, value in decoded.get("subjectAltName", ())
+        if kind == "DNS"
+    ]
     return {
         "hostname": hostname,
         "not_after": ends.isoformat(timespec="seconds"),
@@ -190,7 +201,7 @@ def probe_leaf(hostname, timeout=8):
     }
 
 
-def certs_by_dns(certificates):
+def certs_by_dns(certificates: Any) -> None:
     mapped = {}
     for certificate in certificates.get("items", []) or []:
         dns_names = certificate.get("spec", {}).get("dnsNames", []) or []
@@ -199,7 +210,7 @@ def certs_by_dns(certificates):
     return mapped
 
 
-def served_findings(hostname, leaf, owned_certificates):
+def served_findings(hostname: str, leaf: Any, owned_certificates: Any) -> None:
     findings = []
     for certificate in owned_certificates:
         identity = f"{certificate.get('metadata', {}).get('namespace', '')}/{certificate.get('metadata', {}).get('name', '')}"
@@ -221,7 +232,9 @@ def served_findings(hostname, leaf, owned_certificates):
     return findings
 
 
-def finding_body(finding, detected, include_issue_reference):
+def finding_body(
+    finding: str, detected: Any, include_issue_reference: bool
+) -> None:
     lines = [f"TLS cert expiry finding: {finding['identity']}.", ""]
     lines.append(f"- Reasons: {', '.join(finding['reasons'])}")
     if finding.get("not_after"):
@@ -244,7 +257,7 @@ def finding_body(finding, detected, include_issue_reference):
     return "\n".join(lines) + "\n"
 
 
-def issue_state():
+def issue_state() -> None:
     result = run(
         [
             "gh",
@@ -263,7 +276,7 @@ def issue_state():
     return result.stdout.strip() or "UNKNOWN"
 
 
-def file_finding(finding, detected):
+def file_finding(finding: str, detected: Any) -> None:
     include_issue_reference = issue_state() != "OPEN"
     body = finding_body(finding, detected, include_issue_reference)
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as handle:
@@ -301,7 +314,7 @@ def file_finding(finding, detected):
         os.unlink(body_path)
 
 
-def load_state(path):
+def load_state(path: str) -> None:
     try:
         with open(path, encoding="utf-8") as handle:
             state = json.load(handle)
@@ -312,7 +325,7 @@ def load_state(path):
     return state
 
 
-def save_state(path, state):
+def save_state(path: str, state: str) -> None:
     parent = os.path.dirname(path)
     if parent:
         os.makedirs(parent, exist_ok=True)
@@ -321,7 +334,7 @@ def save_state(path, state):
         handle.write("\n")
 
 
-def main(argv=None):
+def main(argv: Any = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", default=DEFAULT_STATE_PATH)
     parser.add_argument("--dry-run", action="store_true")
@@ -334,7 +347,9 @@ def main(argv=None):
     if args.certificates_json:
         certificates = load_json(args.certificates_json)
         httproutes = (
-            load_json(args.httproutes_json) if args.httproutes_json else {"items": []}
+            load_json(args.httproutes_json)
+            if args.httproutes_json
+            else {"items": []}
         )
     else:
         certificates, httproutes = collect_live()
@@ -366,7 +381,9 @@ def main(argv=None):
                 continue
             probed += 1
             print(f"hostname: {hostname} served notAfter: {leaf['not_after']}")
-            findings.extend(served_findings(hostname, leaf, owned.get(hostname, [])))
+            findings.extend(
+                served_findings(hostname, leaf, owned.get(hostname, []))
+            )
     state = load_state(args.state)
     filed = set(state["filed_identities"])
     findings.sort(key=lambda finding: finding["identity"])
@@ -388,7 +405,9 @@ def main(argv=None):
             filed.add(finding["identity"])
             print(f"  filed: comment on {FILING_REPO}#{FILING_ISSUE}")
     state["filed_identities"] = sorted(filed)
-    state["not_after"] = {item["identity"]: item["not_after"] for item in evaluations}
+    state["not_after"] = {
+        item["identity"]: item["not_after"] for item in evaluations
+    }
     state["last_run"] = detected
     save_state(args.state, state)
     print(

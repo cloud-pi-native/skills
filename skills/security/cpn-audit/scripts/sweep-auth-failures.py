@@ -6,8 +6,9 @@ import json
 import os
 import re
 import subprocess
-import tempfile
 import sys
+import tempfile
+from typing import Any
 
 DEFAULT_STATE_PATH = os.path.join(
     os.environ.get("HERMES_TRIAGE_STATE_DIR")
@@ -24,7 +25,7 @@ MARKER_PATTERN = re.compile(
 HASH_SUFFIX = re.compile(r"^[a-z0-9]{1,10}$")
 
 
-def run(command, check=True):
+def run(command: str, check: bool = True) -> None:
     result = subprocess.run(command, capture_output=True, check=check)
     stdout = result.stdout.decode("utf-8", errors="replace")
     stderr = result.stderr.decode("utf-8", errors="replace")
@@ -34,17 +35,17 @@ def run(command, check=True):
 
 
 class RunResult:
-    def __init__(self, returncode, stdout, stderr):
+    def __init__(self: Any, returncode: Any, stdout: Any, stderr: Any) -> None:
         self.returncode = returncode
         self.stdout = stdout
         self.stderr = stderr
 
 
-def kubectl(*args, check=True):
+def kubectl(*args: str, check: bool = True) -> None:
     return run(["kubectl", *args], check=check)
 
 
-def collect_restart_counts():
+def collect_restart_counts() -> None:
     payload = json.loads(kubectl("get", "pods", "-A", "-o", "json").stdout)
     counts = {}
     reasons = {}
@@ -64,7 +65,7 @@ def collect_restart_counts():
     return counts, reasons
 
 
-def workload_identity(container_key):
+def workload_identity(container_key: Any) -> None:
     namespace, pod, _ = container_key.split("/", 2)
     tokens = pod.split("-")
     while (
@@ -76,7 +77,7 @@ def workload_identity(container_key):
     return f"{namespace}/{'-'.join(tokens)}"
 
 
-def previous_log_marker(namespace, pod, container):
+def previous_log_marker(namespace: str, pod: str, container: str) -> None:
     result = kubectl(
         "logs", pod, "-n", namespace, "-c", container, "--previous", check=False
     )
@@ -86,7 +87,7 @@ def previous_log_marker(namespace, pod, container):
     return None
 
 
-def load_state(path):
+def load_state(path: str) -> None:
     try:
         with open(path, encoding="utf-8") as handle:
             state = json.load(handle)
@@ -98,7 +99,7 @@ def load_state(path):
     return state
 
 
-def save_state(path, state):
+def save_state(path: str, state: str) -> None:
     parent = os.path.dirname(path)
     if parent:
         os.makedirs(parent, exist_ok=True)
@@ -107,7 +108,7 @@ def save_state(path, state):
         handle.write("\n")
 
 
-def finding_body(finding, include_issue_reference):
+def finding_body(finding: str, include_issue_reference: bool) -> None:
     lines = [
         f"Workload auth failure: {finding['identity']}.",
         "",
@@ -121,7 +122,7 @@ def finding_body(finding, include_issue_reference):
     return "\n".join(lines) + "\n"
 
 
-def issue_state():
+def issue_state() -> None:
     result = run(
         [
             "gh",
@@ -140,7 +141,7 @@ def issue_state():
     return result.stdout.strip() or "UNKNOWN"
 
 
-def file_finding(finding):
+def file_finding(finding: str) -> None:
     state = issue_state()
     include_issue_reference = state != "OPEN"
     body = finding_body(finding, include_issue_reference)
@@ -179,7 +180,7 @@ def file_finding(finding):
         os.unlink(body_path)
 
 
-def print_finding(finding):
+def print_finding(finding: str) -> None:
     print(f"finding: workload auth failure {finding['identity']}")
     print(f"  pod: {finding['pod']} container: {finding['container']}")
     print(
@@ -189,7 +190,7 @@ def print_finding(finding):
     print(f"  detected: {finding['detected']}")
 
 
-def main(argv=None):
+def main(argv: Any = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", default=DEFAULT_STATE_PATH)
     parser.add_argument("--dry-run", action="store_true")

@@ -130,19 +130,22 @@ mode, not the fix.
 
 ## Skill scripts
 
-A script under `scripts/` is executable tooling, not reference prose, and it
-ships with a tested contract (`tests/test_skill_scripts.py`, run by
-`mise run test`):
+A script under `scripts/` is executable tooling, not reference prose. All
+scripting is Python — no shell scripts remain. Every script ships with a
+tested contract (`tests/test_scripts_contract.py` plus per-skill
+`tests/test_<skill>.py`, run by `mise run test`):
 
-- **Python** — `def main(argv=None) -> int` with argparse (`--help` exits 0
-  and prints `usage:`), all external calls through `subprocess.run` only (so
-  tests can mock them), and an `if __name__ == "__main__": sys.exit(main())`
-  guard. Hyphenated file names are loaded in tests via `runpy.run_path`.
-- **Shell** — clean under `bash -n`, and `-h`/`--help` prints the header
-  usage comment and exits 0 without touching the network.
-- Lint and type-check come from the pinned toolchain: `mise run lint`
-  (ruff) and `mise run typecheck` (ty), configured in `pyproject.toml`;
-  skill scripts and tests carry the same per-file relaxations as upstream.
+- **Python only** — `def main(argv=None) -> int` with argparse (`--help`
+  exits 0 and prints `usage:`), all external calls through
+  `subprocess.run` only (so tests can mock them), and an
+  `if __name__ == "__main__": sys.exit(main())` guard. Hyphenated file names
+  are loaded in tests via `runpy.run_path` (`tests/helpers.py`).
+- **Strict static analysis and formatting** — `mise run lint` runs
+  `ruff format --check .` then `ruff check .` with the full rule set
+  (ANN/S/B/… included; annotations required, no blanket exemptions — only
+  load-bearing per-file ones, e.g. S603/S607 on gh/kubectl wrappers) and
+  `mise run typecheck` runs ty over `tests/` + `scripts/`. Config lives in
+  `pyproject.toml`; `mise run format` applies the formatter.
 
 ## Testing descriptions
 

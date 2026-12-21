@@ -42,7 +42,7 @@ gh api repos/cloud-pi-native/console/issues/N \
   incomplètes, calculé contre ce que le dépôt supporte réellement :
 
 ```bash
-bash skills/software-development/cpn-triage/scripts/scan-untriaged.sh cloud-pi-native/console
+python3 skills/software-development/cpn-triage/scripts/scan-untriaged.py cloud-pi-native/console
 ```
 
 Les scripts vivent dans ce skill : s'ils sont absents du dépôt courant, le
@@ -56,7 +56,7 @@ fausses, sweep tronqué ou vide).
 
 ## Découvrir d'abord
 
-`bash skills/software-development/cpn-triage/scripts/discover-metadata.sh
+`python3 skills/software-development/cpn-triage/scripts/discover-metadata.py
 cloud-pi-native/console` fait foi : une classe absente de sa sortie reste
 vide, aucune valeur inventée. Ne jamais poser une valeur qu'il ne liste pas.
 
@@ -260,7 +260,7 @@ gh api repos/cloud-pi-native/console/issues/N --jq '{type: (.type.name // "-"),
   labels: [.labels[].name], assignees: [.assignees[].login],
   fields: [.issue_field_values[] |
     "\(.issue_field_name)=\(.single_select_option.name // .value)"]}'
-bash skills/software-development/cpn-triage/scripts/scan-untriaged.sh cloud-pi-native/console
+python3 skills/software-development/cpn-triage/scripts/scan-untriaged.py cloud-pi-native/console
 # l'ensemble non trié a diminué
 ```
 

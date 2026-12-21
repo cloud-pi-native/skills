@@ -52,10 +52,11 @@ asserted: every landing claim is verified against real command output.
 
 ## Version Control
 
-Use jj (Jujutsu), not git, for local work, like `cloud-pi-native/console`:
-fetch first (`jj git fetch`), develop on bookmarks, push with
-`jj git push -b <branch>`. Fall back to plain git only for the signed
-annotated release tag (`git tag -s` + `git push origin vX.Y.Z`).
+Use plain git for local work in cloud-pi-native repos: fetch first
+(`git fetch origin`), develop on branches cut from `origin/main`, commit
+signed (`git commit -S`), push with `git push origin <branch>`. Signed
+annotated release tags are plain git too (`git tag -s` +
+`git push origin vX.Y.Z`).
 
 ## Commit Style
 

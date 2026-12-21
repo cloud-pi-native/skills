@@ -145,10 +145,10 @@ Every family skill assumes, without restating:
   `gh repo list <org> --json name,isArchived,defaultBranchRef`, and intersect
   `search/issues?q=org:` counts with that filtered set — the search API has
   no archived filter and counts archived repos.
-- Trunk is `main@origin` and may be protected by rulesets — the classic
+- Trunk is `origin/main` and may be protected by rulesets — the classic
   branch-protection endpoint reads ruleset-backed repos as unprotected.
-- Every implementation unit runs in a fresh jj workspace pinned to
-  `main@origin`; the cloned checkout is a read-only reference surface.
+- Every implementation unit runs in a fresh git worktree pinned to
+  `origin/main`; the cloned checkout is a read-only reference surface.
 - A push that must run as a given `gh` account goes through
   `scripts/push.py`: one commit as a branch, pushed without force, the
   remote head read back, and the starting account restored on every exit
@@ -243,7 +243,7 @@ The coordination ladder is one-way and takes the minimum rung that fits:
 ```bash
 gh api user --jq .login
 gh api repos/<org>/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'
-test -d .jj && jj log -r 'main@origin' -n 1 --no-graph -T 'commit_id.short()'
+test -d .git && git log -1 --format=%h origin/main
 ```
 
 ## See also

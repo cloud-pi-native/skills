@@ -13,9 +13,13 @@ def login() -> None:
     return capture("gh", "api", "user", "--jq", ".login").stdout.strip()
 
 
-def commit_ids(revset: str) -> None:
-    proc = capture("jj", "log", "-r", revset, "--no-graph", "-T", "commit_id")
-    return proc.stdout.split()
+def commit_count(base_ref: str, change: str) -> int:
+    proc = capture("git", "rev-list", "--count", f"{base_ref}..{change}")
+    return int(proc.stdout.strip())
+
+
+def head_sha(change: str) -> str:
+    return capture("git", "rev-parse", change).stdout.strip()
 
 
 def push(
@@ -27,13 +31,13 @@ def push(
     pull: tuple = (),
 ) -> None:
     start = login()
-    above = commit_ids(f"::({change}) ~::({base}@origin)")
-    if len(above) != 1:
+    above = commit_count(f"{base}@origin", change)
+    if above != 1:
         print(
-            f"STOP: {len(above)} commits sit above {base}, and a landing pushes one"
+            f"STOP: {above} commits sit above {base}, and a landing pushes one"
         )
         return None
-    head = commit_ids(change)[0]
+    head = head_sha(change)
     created = ""
     try:
         capture(
@@ -48,10 +52,8 @@ def push(
         if login() != push_as:
             print(f"STOP: gh runs as {login()}, not as {push_as}")
             return None
-        capture(
-            "jj", "bookmark", "set", branch, "--allow-backwards", "-r", change
-        )
-        capture("jj", "git", "push", "-b", branch)
+        capture("git", "branch", "-f", branch, change)
+        capture("git", "push", "origin", f"{branch}:{branch}")
         if pull:
             opened = capture(
                 "gh",

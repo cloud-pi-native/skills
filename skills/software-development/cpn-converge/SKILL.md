@@ -1,14 +1,14 @@
 ---
 name: cpn-converge
 description:
-  "Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing."
+  "Use when a branch stack needs  onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing."
 version: 0.6.1
 author: Automata
 license: Apache-2.0
 metadata:
   hermes:
     tags:
-      - jj
+      - git
       - rebase
       - conflicts
       - divergence
@@ -26,14 +26,14 @@ platforms:
   - windows
 ---
 
-# jj Convergence
+# Branch convergence
 
-Bring a jj repo of the cloud-pi-native back to pushable after its tree moves:
-**restack** the stack onto the moved trunk, then resolve the two states that
-block it — **conflicted revisions** and **divergent changes**. Reusable
-standalone — any skill may call this loop directly, with or without the
-restack. Exit condition: `conflicts()` and `divergent()` empty and bookmarks
-unconflicted.
+Bring a cloud-pi-native git repo back to pushable after its tree moves:
+**rebase** the branch stack onto the moved `origin/main`, then resolve the
+two states that block landing — **merge conflicts** and **divergent
+commits**. Reusable standalone — any skill may call this loop directly, with
+or without the rebase. Exit condition: `git status --porcelain` clean, no
+duplicate commits in the log, push accepted.
 
 Org specifics: `references/cloud-pi-native.md` (this catalog assumes the
 cloud-pi-native org).
@@ -41,273 +41,211 @@ cloud-pi-native org).
 ## When to Use
 
 - Trunk moved (squash-landed PR, cascading rebase) and your stack must
-  follow: "restack and resolve the conflicts".
-- "Rebase my jj stack onto main and fix the conflicts."
-- Any `jj log -r 'conflicts()'` output after moving revisions.
-- `jj log` shows a change ID twice (`ab12cdef/0`, `ab12cdef/1`, tagged
-  `(divergent)`), or a bookmark renders `feat??` / `(conflicted)` after a
-  fetch.
-- `jj git push` fails `Won't push commit ... since it has conflicts` or
-  `Error: Bookmark <name> is conflicted` — come here before improvising.
+  follow: "rebase and resolve the conflicts".
+- "Rebase my branch stack onto main and fix the conflicts."
+- `git rebase origin/main` stops on conflict markers.
+- `git log --oneline origin/main..HEAD` shows the same change twice (same
+  subject and patch on two commits) after a rebase, or `git push` is
+  rejected non-fast-forward because the remote branch was rewritten.
 - Another checkout rewrote a commit you also rewrote (stacked agents, two
   machines).
 
 ## Prerequisites
 
-- jj repo; the stack's bookmarks exist (`jj bookmark list`).
-- `jj git fetch --remote origin` FIRST — the trunk must be current or you
-  restack onto a stale `main@origin`, and divergence only becomes visible
-  after the fetch imports the remote rewrite.
+- git repo; the stack's branches exist (`git branch --list`).
+- `git fetch origin` FIRST — rebasing onto a stale `origin/main` wastes
+  resolution work, and remote rewrites only become visible after the fetch.
 
-## Procedure 0 — restack onto moved main
+## Procedure 0 — rebase onto moved main
 
-Skip the rebase when the revisions already sit on the current trunk; Procedures
-A and B work on any tree state. The layout sweep in step 4 applies whenever a
-trunk move relocated a directory, resolved conflicts or not.
+Skip the rebase when the branches already sit on the current `origin/main`;
+Procedures A and B work on any tree state. The layout sweep in step 3
+applies whenever an `origin/main` move relocated a directory, conflicts or
+not.
 
 1. Baseline.
 
    ```bash
    cd <local checkout>
-   jj bookmark list && jj log -r 'trunk()..mutable()' --limit 15
+   git fetch origin
+   git branch --list && git log --oneline origin/main..HEAD -15
    ```
 
-   Completion: bookmark set known; every stack rev visible.
+   Completion: branch set known; every stack commit visible.
 
-2. Restack. Alias when defined, else scoped per bookmark:
+2. Rebase bottom-up, one branch at a time.
 
    ```bash
-   jj config get aliases | grep -q restack \
-     && jj restack \
-     || jj rebase -b <branch> --onto main@origin
+   git rebase origin/main            # whole branch
+   git rebase --onto origin/main <base> <branch>   # only the top of a stack
    ```
 
-   The alias expands to `jj rebase --onto trunk() --source
-   "roots(trunk()..) & mutable()" --simplify-parents` — every mutable root
-   onto trunk. Rebase auto-moves bookmarks; confirm with `jj bookmark list`
-   after. Completion: no "skipped" lines for your revs.
+   The rebase stops at the first conflicted commit — resolve it (Procedure
+   A), then `git rebase --continue`. Completion: rebase finishes with no
+   skipped commits of yours.
 
-3. Converge. Continue with Procedure A, then B. Resolve bottom-up so each
-   fix's parent stays stable — the oldest conflicted revision first. Procedure
-   A ends with `@` restored, so every later edit below lands in the stack
-   revision it targets, never in a new working-copy child.
+3. Sweep the old layout when the `origin/main` move relocated a directory
+   your PR also touches. Unconditional on conflicts: `origin/main` commits
+   that ADD files under the old path merge cleanly, so no conflict appears
+   even though files landed at the wrong place. Fix as a commit on the
+   branch, then fold it into the owning commit with
+   `git rebase -i <owning-commit>~1` (mark the fix `fixup`), or redo the
+   move inside that commit with `git rebase -i` + `edit`.
 
-4. Sweep the old layout when the trunk move relocated a directory your PR
-   also touches. Unconditional on conflicts: trunk commits that ADD files
-   inside it merge cleanly at the old (flat) path, so `conflicts()` can be
-   empty and `jj resolve --list` never shows them. Edit the stack revision that
-   owns the directory (`jj edit <change-id>`), relocate the stragglers into the
-   layer and rewrite their internal relative imports (out-of-layer `../x`
-   becomes `../../x`; `eslint --fix` handles import order). Any move made after
-   `@` was restored snapshots into `@`, which no bookmark pushes — squash it
-   into the owning rev (`jj squash --from @ --into <change-id>`) or redo it
-   under `jj edit`. Restore `@` again before pushing.
-
-## Procedure A — conflicted revisions
+## Procedure A — merge conflicts (mid-rebase)
 
 1. Locate.
 
    ```bash
-   jj log -r 'conflicts()' --no-graph \
-     -T 'change_id.short() ++ " | " ++ description.first_line() ++ "\n"'
+   git status --porcelain                 # UU/AA/DD paths = conflicted files
+   git diff --name-only --diff-filter=U   # same list, files only
    ```
 
-   Empty output = no conflicts; go to Procedure B. `jj resolve --list` only
-   works on the working-copy commit — on other revs it errors
-   `No conflicts found at this revision`; use the revset.
+   Empty output = no conflicts; go to Procedure B.
 
-2. Resolve oldest-first, re-scanning between revisions (resolving a
-   parent re-materializes its children's conflicts — never trust the earlier
-   list).
+2. Resolve, oldest commit first (the rebase is already bottom-up; resolve
+   the current stop, `git rebase --continue`, repeat — resolving a parent
+   re-materializes conflicts in its children, never trust an earlier scan).
 
-   1. `jj edit <change-id>` — checks the rev out.
+   1. Read the conflict: git's standard `<<<<<<<` / `=======` / `>>>>>>>`
+      markers. During a rebase the sides flip versus a merge: **`--ours`
+      is the side you rebase ONTO (moved `origin/main`), `--theirs` is your
+      commit.**
 
-   2. Read the conflict. jj's own marker dialect, NOT git's:
-
-      ```text
-      <<<<<<< conflict 1 of 1
-      %%%%%%% diff from: <base> (parents of rebased revision)
-      \\\\\\\\\\\\\\        to: <dest> (rebase destination)
-      -old line
-      +dest line
-      +++++++ <rev> (rebased revision)
-      your line
-      >>>>>>> conflict 1 of 1 ends
-      ```
-
-      Side map: `%%%%%%% diff from:` block = the **destination** side (moved
-      trunk); `+++++++ <rev>` block = the **rebased revision** (your change).
-      Outside the markers = shared context.
-
-   3. Hand-merge (keep context, combine both intents, delete every marker
+   2. Hand-merge (keep context, combine both intents, delete every marker
       line) or whole-side pick:
 
       ```bash
-      jj resolve --tool :ours <file>    # destination side (moved trunk)
-      jj resolve --tool :theirs <file>  # your rebased change
+      git checkout --ours <file> && git add <file>    # moved origin/main side
+      git checkout --theirs <file> && git add <file>  # your rebased change
       ```
 
-   4. Port the trunk's post-fork deltas when a whole-file restructure makes
-      a whole-side pick drop them: files split, moved, or deleted on the
-      stack side resolve cleanly at hunk level but silently discard the
-      trunk's newer semantics that lived in the dropped region — rotated
-      keys, re-pinned IPs, new plugin wiring, changed defaults. Enumerate
-      per conflicted file with `jj diff --from <fork-point> --to main@origin
-      -- <file>`, port each semantic delta into the PR structure by hand,
-      then grep the resolved tree for the stale values to confirm none
-      survived.
+   3. Port `origin/main`'s post-fork deltas when a whole-side pick drops
+      them: files split, moved, or deleted on your side resolve at hunk
+      level but silently discard `origin/main`'s newer semantics that lived
+      in the dropped region — rotated keys, re-pinned IPs, new wiring,
+      changed defaults. Enumerate per conflicted file with
+      `git diff <fork-point>..origin/main -- <file>`, port each semantic
+      delta by hand, then grep the resolved tree for the stale values.
 
-   5. Saving the file auto-snapshots into the checked-out rev; the
-      `(conflict)` tag disappears. `jj squash` only if you resolved in a
-      child rev.
+   4. `git add <file> && git rebase --continue` (keep the commit message).
+      `--skip` only when the commit became empty.
 
-   6. Re-scan `conflicts()` → next rev.
-
-3. Restore `@`. `jj edit` moved the working copy —
-   `jj edit <original @ change-id>` before anything else snapshots into a
-   stack rev.
-
-## Procedure B — divergent changes
+## Procedure B — divergent commits
 
 1. Locate.
 
    ```bash
-   jj log -r 'divergent()' --no-graph \
-     -T 'change_id.short() ++ " | " ++ description.first_line() ++ "\n"'
+   git log --oneline origin/main..HEAD        # same subject/patch twice
+   # or: git push rejected (non-fast-forward) after someone rewrote the branch
    ```
 
-   A divergent change = one change ID on 2+ commits (`id/0`, `id/1`), shown
-   tagged `(divergent)` in `jj log`. Bookmark display turns `name??` and
-   `jj bookmark list` shows `(conflicted)` with `@origin (ahead by N, behind
-   by N)`.
+   A divergent change = one logical change present as two commits (your
+   local rewrite and the remote rewrite).
 
-2. Pick the surviving twin. Default = YOUR local rewrite (the remote twin
+2. Pick the surviving commit. Default = YOUR local rewrite (the remote one
    is usually a stale push or another agent's duplicate). Diff them first:
 
    ```bash
-   jj diff --from <id>/0 --to <id>/1
+   git diff <remote-sha> <local-sha>
    ```
 
-3. Converge — abandon the losing twin, then repoint the bookmark. Both
-   steps are required; abandoning alone leaves the bookmark conflicted and
-   push rejected:
+3. Converge — repoint the branch at the survivor and push safely. Both
+   steps are required; leaving the branch on the loser keeps the divergence:
 
    ```bash
-   jj abandon <id>/0                        # losing twin
-   jj bookmark set <branch> -r <id>/1       # winner — offset form REQUIRED
-   jj git push --remote origin -b <branch>  # reads [move sideways ...]
+   git branch -f <branch> <survivor>
+   git push origin <branch> --force-with-lease
    ```
 
-   Bare `<id>` (no `/N`) errors `Change ID ... is divergent` on a divergent
-   change — always address twins by offset.
+   `--force-with-lease` (never bare `--force`) fails if anyone moved the
+   branch since your fetch — exactly the guard you want.
 
 4. Verify.
 
    ```bash
-   jj log -r 'divergent()' --no-graph    # empty
-   jj bookmark list                       # no (conflicted), no name??
+   git log --oneline origin/main..HEAD    # no duplicate subjects
+   git push origin <branch> --force-with-lease   # accepted
    ```
 
 ## Push gate (all procedures)
 
 ```bash
-jj log -r 'conflicts()' --no-graph    # empty
-jj log -r 'divergent()' --no-graph    # empty
-jj bookmark list # bookmarks on the rewritten revs
-jj git push --remote origin -b <branch>
+git status --porcelain                       # clean
+git log --oneline origin/main..HEAD          # no duplicate commits
+git push origin <branch>                     # plain when fast-forward
+# after a rewrite of the branch: git push origin <branch> --force-with-lease
 ```
 
-A restacked bookmark already on origin is rewritten non-FF: the push output
-reads `[move sideways from <old> to <new>]` — expected shape, not an error.
-Where the org's host setup requires it, push with the org's push-signing
-overrides — read `references/cloud-pi-native.md` for the exact flags; the host re-signs server-side on squash-merge.
-After a successful push, run workspace GC: restacking rewrites commits, so the
-old revs turn up empty (`jj log -r 'empty()'`) and any isolation workspace
-whose unit is finished is now stale. Dry-run first, then forget the finished
-artifacts.
+A non-fast-forward rejection after a remote rewrite is expected — answer it
+with `--force-with-lease`, not `--force`. Where the org's host setup
+requires push-signing overrides, read `references/cloud-pi-native.md` for
+the exact flags. After a successful push, prune finished worktrees
+(`git worktree prune`) — a rewrite orphans the old commits.
 
 ## Pitfalls
 
-- **Push rejects conflicts.** `Won't push commit ... since it has conflicts`
-  and `Bookmark <name> is conflicted` are the gate doing its job — converge
-  more; resolve, never bypass, never force-push a stack branch.
-- **Stale trunk.** Restacking without `jj git fetch` rebases onto old
-  `main@origin` — wasted resolution work.
-- **Clean `conflicts()` ≠ correct tree.** Descendant patches replayed
-  against hand-resolved parents can silently revert a file to an older
-  shape — the merge succeeds against the wrong base and jj flags no
+- **Non-fast-forward push after a remote rewrite.** `git push` rejects with
+  `! [rejected] (non-fast-forward)` — that is the gate doing its job.
+  Converge more (Procedure B), then push with `--force-with-lease`; never
+  bare `--force` on a stack branch.
+- **Stale origin/main.** Rebasing without `git fetch origin` rebases onto old
+  `origin/main` — wasted resolution work.
+- **Clean rebase ≠ correct tree.** Later commits replayed against
+  hand-resolved earlier ones can silently revert a file to an older
+  shape — the rebase succeeds against the wrong base and git flags no
   conflict, so the branch pushes and fails only at eval time. Audit the
-  final tree against the pre-restack head before pushing (see
+  final tree against the pre-rebase head before pushing (see
   Verification). For Nix machines repos the concrete gate is the per-host
   eval sweep (`nix eval .#nixosConfigurations.<h>.config.system.build.toplevel.drvPath`
   — see `nixos-config-verification`); `nix-instantiate --parse` proves
   syntax only, never scope or option merges.
-- **Shared working copy.** The alias's `roots(trunk()..) & mutable()` restacks
-  every mutable root, including other sessions' WIP; with concurrent editors,
-  prefer the scoped `jj rebase -b <branch> --onto main@origin`.
-- **Immutable PR-internal history.** A long-lived PR stack can carry commits
-  older than `trunk()` that jj marks immutable (pushed via an earlier remote
-  bookmark position or covered by `tags()`/`untracked_remote_bookmarks()`);
-  `jj rebase -s <root> -d main` then fails `N immutable commits`. Rebasing
-  only the bookmark-visible top commits silently orphans the rest — the PR
-  push then lands a truncated stack missing schema/module commits. Diagnose
-  with `jj log -r '::@ & mutable()'` vs the original depth, then rebase the
-  true root with `jj rebase --ignore-immutable` (this repo's own PR branch —
-  never shared history).
-- **Resurrection by reference.** After abandoning a twin, ANY command that
-  references it (`jj new <a> <b>` merge of both twins, `jj show <id>/0`)
-  makes it reachable again and re-diverges the change. Abandon, then never
-  name it again.
-- **Offset is mandatory.** `jj bookmark set <name> -r <id>` on a divergent
-  change fails; use `<id>/1`. This also bites `jj describe -r <id>`.
-- **Hidden ≠ gone.** `jj abandon` hides the twin; `jj bookmark list` may keep
-  showing it `(hidden)` under the conflicted entry until the bookmark is
-  repointed and pushed.
-- **`jj resolve --list` on non-head revs errors** — the `conflicts()` revset
-  is the locator.
-- **Marker dialect.** Parsing git-style `<<<<<<<` only mangles the file; the
-  real sides live under `%%%%%%%` / `+++++++`.
-- **Twin churn is the failure mode of hand-resolving on the wrong rev.**
-  Resolving in a non-child `@` (or a merge of the twins) makes `jj squash`
-  fork parallel resolved copies — change ids end up divergent with CONFLICT
-  twins, and every `jj abandon` of the working copy re-seeds a new merge
-  child. Guard rails: (1) always `jj edit` INTO the conflicted change before
-  editing files; (2) `jj squash --from @ --into <rev>` only when `<rev>` is
-  `@-` (the parent) or `@` itself — the exception is folding a deliberate
-  working-copy fixup into the owning ancestor commit, which jj replays
-  cleanly onto the descendants; (3) after any abandon, never reference the
-  abandoned id again — find survivors via description search
-  (`jj log -r 'description("...")'`), not by old ids. `jj new <hidden-twin>
-  -d <other>` creates a MERGE, not a revival — use `jj rebase -s` instead.
+- **Shared worktrees.** Rebase in ONE worktree only — another worktree on
+  the same branch goes stale mid-rebase (`git worktree list` to see them).
+  Concurrent editors on the same branch: scope with
+  `git rebase --onto origin/main <base> <branch>`, never rebase the same
+  branch from two places.
+- **Protected history.** Rebase only your own feature branch. `main`,
+  release branches, and tags are protected — rewriting them is rejected at
+  push. If a rebase looks like it drops commits from the middle of a stack,
+  compare `git log --oneline origin/main..<branch>` before and after: a
+  truncated range means the base was wrong; redo with
+  `git rebase --onto origin/main <true-base> <branch>`.
+- **Resurrection by reference.** After discarding a divergent commit,
+  cherry-picking or merging the loser reintroduces it and re-diverges the
+  branch. Pick the survivor, repoint the branch, and never reference the
+  loser again.
+- **Resolve at the rebase stop, not around it.** Hand-editing files in a
+  detached HEAD or a scratch branch during a rebase forks parallel resolved
+  copies when you later continue — resolve in the rebase's own stop
+  (`git add` + `git rebase --continue`), or fold a fix into the owning
+  commit afterwards with `git rebase -i <commit>~1` + `fixup`.
+- **Whole-side picks flip during rebase.** `--ours`/`--theirs` mean the
+  opposite of a merge: during `git rebase`, `--ours` is `origin/main`
+  (the side you rebase onto) and `--theirs` is your commit. Check
+  `git diff --name-only --diff-filter=U` and read the markers before
+  picking a side.
 - **tsc parity needs built workspace deps.** Diffing `tsc --noEmit` error sets
   against the old head is meaningless until workspace packages
   (`@cpn-console/shared`, `hooks`, …) are built: unbuilt deps resolve as
   TS2307 and silently suppress downstream errors, faking a cleaner baseline.
   Build them in BOTH trees before comparing; accept an error as pre-existing
-  only after a counterfactual run on pristine trunk shows it.
+  only after a counterfactual run on pristine origin/main shows it.
 
 ## Verification
 
 ```bash
-jj log -r 'conflicts()' --no-graph   # empty
-jj log -r 'divergent()' --no-graph   # empty
-jj status                            # @ restored, no stray M files
-jj bookmark list # bookmarks on the rewritten revs, unconflicted
-jj git push --remote origin -b <branch>      # accepted, no conflict rejection
+git status --porcelain                        # empty
+git log --oneline origin/main..HEAD           # no duplicate subjects
+git push origin <branch> [--force-with-lease] # accepted
 ```
 
-After a multi-commit restack, audit the final tree, not just the conflict
+After a multi-commit rebase, audit the final tree, not just the conflict
 state:
 
 ```bash
-jj diff --from <pre-restack-head> --to <new-head> --stat
+git diff <pre-rebase-head>..<new-head> --stat
 ```
-
-Account for EVERY entry as trunk content or a deliberate port — anything
-else is a silent regression. The pre-restack head stays reachable after
-the rebase: `jj log -r '::<orig-head>'` maps change-ids to the original
-commits, and `jj file show -r <orig-sha> -- <path>` recovers the intended
-content of any file.
 
 ## See also
 

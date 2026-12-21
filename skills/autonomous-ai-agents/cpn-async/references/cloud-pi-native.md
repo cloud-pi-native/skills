@@ -27,7 +27,7 @@ delegate_task(
             "goal": "Implémenter <repo>.<unit>: <contrat>. Workspace: "
             "../<repo>.<unit>. Gates: <N>. Commit conventionnel + "
             "trailer Automata.",
-            "context": "dépôt cloud-pi-native/<repo> ; racine trunk ; "
+            "context": "dépôt cloud-pi-native/<repo> ; racine origin/main ; "
             "un workspace "
             "par unité.",
             "toolsets": ["terminal", "file"],
@@ -37,4 +37,4 @@ delegate_task(
 ```
 
 - The parent re-verifies each leaf's gate via `terminal` in its workspace
-  before declaring done; retire with `jj workspace forget`.
+  before declaring done; retire with `git worktree forget`.

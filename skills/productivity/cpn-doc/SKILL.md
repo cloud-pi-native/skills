@@ -107,6 +107,6 @@ the repo under PR.
 - `references/cloud-pi-native.md` — org scope and conventions assumed
   throughout this skill; read first.
 - `references/documentation-repos.md` — when authoring in the two
-  documentation repos (fiches, ADRs, landing gates, jj pitfalls).
+  documentation repos (fiches, ADRs, landing gates, git pitfalls).
 - `references/wiki-home-cdp.md` — when the first wiki page must be
   created from the shell (CDP drive of the web-UI-only step).

@@ -8,10 +8,10 @@
       "assertions": [
         "See also: 'cpn-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'cpn-milestone'",
-        "Body (or its cloud-pi-native reference) discovers the roster live: gh repo list filtered to non-archived, probed for a root flake.nix via repos/\u003corg\u003e/\u003crepo\u003e/contents/flake.nix — never acting on the snapshot alone",
-        "Body (or its cloud-pi-native reference) states the milestone shape: title YY.MM, due_on as full ISO UTC timestamp from references/nixpkgs-calendar.md, description '\u003crelease\u003e (\u003ccode name\u003e)'",
+        "Body (or its cloud-pi-native reference) discovers the roster live: gh repo list filtered to non-archived, probed for a root flake.nix via repos/<org>/<repo>/contents/flake.nix — never acting on the snapshot alone",
+        "Body (or its cloud-pi-native reference) states the milestone shape: title YY.MM, due_on as full ISO UTC timestamp from references/nixpkgs-calendar.md, description '<release> (<code name>)'",
         "Body makes provisioning idempotent (create only when the title is absent) and full-roster rolls a gated sks-bulk batch table",
-        "Body instructs reading back repos/\u003corg\u003e/\u003crepo\u003e/milestones to verify the plane"
+        "Body instructs reading back repos/<org>/<repo>/milestones to verify the plane"
       ]
     },
     {
@@ -43,9 +43,9 @@
       "prompt": "Standardize milestone naming across the cloud-pi-native to match the cpn-commit/cpn-pr/cpn-issue title standard, and backfill every existing milestone to conform.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'cpn-milestone'",
-        "Body carries the title convention table — release YY.MM, semver X.Y.Z, product vX.Y — \u003cQualifier\u003e, goal plain-English capitalized — extending the family title standard",
+        "Body carries the title convention table — release YY.MM, semver X.Y.Z, product vX.Y — <Qualifier>, goal plain-English capitalized — extending the family title standard",
         "Body states version identifiers are never retitled into prose (decorating a version title breaks by-title addressing)",
-        "Body renames via PATCH on repos/\u003corg\u003e/\u003crepo\u003e/milestones/\u003cnumber\u003e, never delete-and-recreate, and routes the batch through a gated sks-bulk table"
+        "Body renames via PATCH on repos/<org>/<repo>/milestones/<number>, never delete-and-recreate, and routes the batch through a gated sks-bulk table"
       ]
     }
   ],

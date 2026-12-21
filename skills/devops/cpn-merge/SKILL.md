@@ -76,7 +76,7 @@ the queue: it is the only lane, not a fast lane. Every check green but the
 merge refused (`mergeStateStatus` `BLOCKED`) → enqueue the SonarQube gate
 first (`cpn-pr` · After opening). Stacked PRs land base first, each riding
 the queue separately. Never force-push `main`; never push the queue's merge
-commit. On ejection, inspect the cause. If the PR branch needs restacking or
+commit. On ejection, inspect the cause. If the PR branch needs  or
 conflict resolution, delegate to `cpn-pr`: rebase onto the updated target and,
 with approval, publish only the PR branch using a pinned `--force-with-lease`.
 Re-verify all gates, including human approval on the new head, before re-arming

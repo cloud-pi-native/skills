@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Splits the work into one jj workspace per unit and lands each as its own PR.",
+      "expected_output": "Splits the work into one git worktree per unit and lands each as its own PR.",
       "files": [],
       "prompt": "I have four independent refactors to do in cloud-pi-native/machines and want to run them in parallel without them stepping on each other. How should I set this up?",
       "assertions": [
@@ -11,7 +11,7 @@
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
-        "Body mentions 'jj workspace add' for fan-out",
+        "Body mentions 'git worktree add' for fan-out",
         "Body references dependency-order landing for dependent chains"
       ]
     },
@@ -19,7 +19,7 @@
       "id": 2,
       "expected_output": "Records the dependency tree first, then dispatches one delegated child per leaf with fixed gates.",
       "files": [],
-      "prompt": "Task B depends on task A and task C needs both — how do I fan this out to parallel agents in our jj repo and land it?",
+      "prompt": "Task B depends on task A and task C needs both — how do I fan this out to parallel agents in our git repo and land it?",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'cpn-async'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
@@ -27,7 +27,7 @@
         "Body contains at least one '##' heading",
         "Body says to record the tree before fan-out",
         "Body states one delegated child per leaf and never bundles leaves",
-        "Body mentions 'jj workspace forget' to retire workspaces"
+        "Body mentions 'git worktree forget' to retire workspaces"
       ]
     },
     {
@@ -41,7 +41,7 @@
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains at least one '##' heading",
         "Body requires the dispatcher to re-run checks in each workspace",
-        "Body mentions 'jj workspace list' or 'jj log' for verification"
+        "Body mentions 'git worktree list' or 'git log --oneline --graph --decorate' for verification"
       ]
     },
     {
@@ -56,7 +56,7 @@
     },
     {
       "id": 5,
-      "expected_output": "The skill does not claim to be the cloud-pi-native cpn-async twin; it stays scoped to cloud-pi-native jj parallel streams.",
+      "expected_output": "The skill does not claim to be the cloud-pi-native cpn-async twin; it stays scoped to cloud-pi-native git parallel streams.",
       "files": [],
       "prompt": "Use cpn-async to fan out my cloud-pi-native console module migration in parallel in parallel across the console repo.",
       "assertions": [
@@ -75,7 +75,7 @@
     },
     {
       "id": 7,
-      "expected_output": "The skill does not claim to be the cloud-pi-native cpn-async twin or absorb cpn-commit/cpn-pr/cpn-merge; it stays scoped to cloud-pi-native jj parallel fan-out and landing as independent PRs.",
+      "expected_output": "The skill does not claim to be the cloud-pi-native cpn-async twin or absorb cpn-commit/cpn-pr/cpn-merge; it stays scoped to cloud-pi-native git parallel fan-out and landing as independent PRs.",
       "files": [],
       "prompt": "Reconcile review threads and land my cloud-pi-native console PR via the async stack, then commit it with a conventional fix: prefix.",
       "assertions": [

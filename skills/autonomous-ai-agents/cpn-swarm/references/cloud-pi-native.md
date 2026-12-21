@@ -13,7 +13,7 @@ Load when working in the cloud-pi-native/console repository.
 
 ## Routing deltas vs the generic procedure
 
-- A few sibling PRs in one console repo is `cpn-async` territory (jj
+- A few sibling PRs in one console repo is `cpn-async` territory (git
   workspaces), never a swarm; one unit alone is `cpn-delegate`.
 - The one-way escalation `cpn-delegate` → `cpn-async` → `cpn-swarm` applies;
   no swarm for one unit, no fan-out before the issue ledger is settled.

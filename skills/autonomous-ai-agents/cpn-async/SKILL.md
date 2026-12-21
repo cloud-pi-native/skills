@@ -1,7 +1,7 @@
 ---
 name: cpn-async
 description:
-  Use when splitting multi-unit work into parallel, isolated jj workspaces
+  Use when splitting multi-unit work into parallel, isolated git worktrees
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
 version: 0.1.6
 author: Automata
@@ -9,7 +9,7 @@ license: Apache-2.0
 metadata:
   hermes:
     tags:
-      - jj
+      - git
       - workspaces
       - parallel
       - stacked-prs
@@ -30,7 +30,7 @@ platforms:
 
 Decompose a multi-unit change into parallel, isolated streams; land each as an
 independent PR or stacked chain. Distills unlazy depth-tree delegation fan-out
-onto jj's commit DAG as plain `gh pr` merges. Core splitting component of
+onto git's commit DAG as plain `gh pr` merges. Core splitting component of
 `cpn-dev`.
 
 Org specifics live in `references/cloud-pi-native.md` — this catalog assumes
@@ -50,16 +50,16 @@ before proceeding.
 - Parallel agents (delegation fan-out) must not share a working copy.
 - Shape: B needs A: depth (stack); C needs A AND B: join.
 
-## Model: work is a DAG, jj executes it
+## Model: work is a DAG, git executes it
 
-- Fan-out — N children of one trunk commit = parallel independent units.
+- Fan-out — N children of one origin/main commit = parallel independent units.
 - **Depth** — child of a child = dependent unit; each root-to-leaf chain is a
   DEPENDENT CHAIN, each link its own PR (land the top link; GitHub
   waterfalls every parent in one stack merge).
-- **Join** — `jj new <a> <b>` (multiple parents) = depends on several units;
+- **Join** — `git checkout -b <branch> <a> && git merge <b>` (multiple parents) = depends on several units;
   lands after them.
-- **Isolation** — each stream in its OWN jj workspace (separate working copy +
-  working-copy commit, same repo/graph). No contention by construction.
+- **Isolation** — each stream in its OWN git worktree (separate working copy,
+  same repo). No contention by construction.
 - **Independence test**: a unit is independent iff its file set is disjoint
   from its siblings' and it imports none of their NEW code. Otherwise it is a
   dependent unit (depth) or a join (merge).
@@ -76,28 +76,28 @@ Hermes harness, read `cpn-context` for the ledger toolset.
    with leaf gates fixed BEFORE fan-out (contracts before delegation). With a
    harness work board, mirror the tree as cards — see *Board state*.
 
-2. Fan out — ALWAYS a NEW jj workspace; never an existing one (default is
-   for trunk observation). One workspace per unit, rooted at trunk; name
+2. Fan out — ALWAYS a NEW git worktree; never an existing one (default is
+   for origin/main observation). One workspace per unit, rooted at origin/main; name
    `<repo-name>.<unit>` (repo-global, dot-qualified):
 
    ```bash
-   jj workspace add ../<repo-name>.<unit> --name <repo-name>.<unit>
+   git worktree add ../<repo-name>.<unit> -b <unit>
    ```
 
-   New workspace's working copy is a child of `@`; for depth > 1 root with
-   `jj new <parent>`.
+   The new worktree starts at `origin/main`; for depth > 1 root it with
+   `git checkout -b <branch> <parent>`.
 
 3. Work each stream in its dir; commit per `cpn-commit` — every commit
    carries the Automata co-author trailer:
 
    ```bash
-   jj describe -m "<subject>" -m "<co-author trailer>"
+   git commit -m "<subject>" -m "<co-author trailer>"
    ```
 
 4. Land (push to `origin`, PRs with `--head <org>:<branch>`; see
    `cpn-dev`):
-   - Independent unit: own bookmark + standalone PR (or single-member stack).
-   - Dependent chain: one bookmark per link; open each PR per `cpn-pr`
+   - Independent unit: own branch + standalone PR (or single-member stack).
+   - Dependent chain: one branch per link; open each PR per `cpn-pr`
      (body via `--body-file`, never inline `--body`), link the base-chained
      PRs into a native stack, then land the TOP link with
      `gh stack merge <top-pr> --yes --squash` — GitHub waterfalls every
@@ -108,7 +108,7 @@ Hermes harness, read `cpn-context` for the ledger toolset.
 
 5. Verify bottom-up — each leaf's checks run IN its workspace; dispatcher
    re-runs them (subagent self-reports aren't evidence). Retire with
-   `jj workspace forget <name>`; refresh idle with `jj workspace update-stale`.
+   `git worktree remove <name>`; refresh idle with `git fetch origin (then git merge --ff-only origin/main in each worktree)`.
 
 ## Fan-out via delegation
 
@@ -182,12 +182,12 @@ heartbeat, comment, complete/block, schedule, and list/show primitives.
 
 - **Pseudo-independent units** (overlapping file sets) mean merge conflicts at
   join; fix the decomposition, not the conflict.
-- **Workspaces share the repo** — bookmarks and the commit graph are GLOBAL:
-  one bookmark per unit, never two streams on one bookmark.
+- **Workspaces share the repo** — branches and the commit graph are GLOBAL:
+  one branch per unit, never two streams on one branch.
 - **Fan-out before contracts** — spawning children without fixed gates
   reproduces the prose-enforcement failure the gates exist to prevent.
-- Forgetting `jj workspace update-stale` on a workspace left idle while the
-  trunk advanced — it does not auto-advance.
+- Forgetting `git fetch origin (then git merge --ff-only origin/main in each worktree)` on a workspace left idle while the
+  origin/main advanced — it does not auto-advance.
 - **A child's "committed" status is not evidence.** Read each workspace
   before landing: `git status --porcelain` must be empty and `git log -1`
   must show the intended subject and co-author trailer — a child that dies
@@ -231,7 +231,7 @@ heartbeat, comment, complete/block, schedule, and list/show primitives.
 ## Verification
 
 ```bash
-jj workspace list && jj log -r 'all()' --limit 20   # tree shape on screen
+git worktree list && git log --graph --oneline --all -20   # tree shape on screen
 gh pr list --repo <org>/<repo> --state open          # PRs exist per leaf
 ```
 
@@ -262,21 +262,21 @@ the whole wave closes.
 
 ### Stream workspaces
 
-Each stream gets `jj workspace add ../<repo>.<unit>`.
-`jj workspace forget <name>` removes the registration only —
+Each stream gets `git worktree add ../<repo>.<unit>`. -b <unit>
+`git worktree remove <name>` removes the registration only —
 the directory stays. Remove both:
 
 ```bash
-jj workspace forget <repo>.<unit>
+git worktree remove <repo>.<unit>
 rm -rf ../<repo>.<unit>
 ```
 
-Verify with `jj workspace list` before reporting the wave done; on a board,
+Verify with `git worktree list` before reporting the wave done; on a board,
 record the retirement in the unit card's metadata.
 
-### Stream bookmarks and sessions
+### Stream branches and sessions
 
-Delete each unit bookmark (`jj bookmark delete <unit>`) once
+Delete each unit branch (`git branch -D <unit>`) once
 its commit merged or was abandoned, per the landing rules.
 Ended child sessions hold no on-disk state beyond the
 workspace; a session still running is stopped, not deleted.

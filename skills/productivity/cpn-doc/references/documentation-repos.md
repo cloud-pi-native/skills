@@ -5,7 +5,7 @@ Load when authoring in the two cloud-pi-native documentation repos —
 `cloud-pi-native/documentation-interne-socle` (flat French markdown,
 ADRs). Console-specific mechanics live here: content branches, fiche
 authoring, ADR authoring, identity/API visibility, commit + PR flow,
-landing gates, jj push pitfalls.
+landing gates, git push pitfalls.
 
 ## The two repos
 
@@ -21,8 +21,8 @@ landing gates, jj push pitfalls.
   renvois in seconds. No markdown line-length linter (eslint only).
 - `cloud-pi-native/documentation-interne-socle` — flat French markdown,
   NO VitePress, NO sidebar, NO build gate: a new file needs no
-  registration anywhere. Plain git (jj is NOT initialized here;
-  `jj git fetch` only offers to init), default branch `main`, origin
+  registration anywhere. Plain git (git is NOT initialized here;
+  `git fetch origin` only offers to init), default branch `main`, origin
   `git@github.com:cloud-pi-native/documentation-interne-socle.git`
   (SSH lane — pushes land as the contributor's configured SSH identity). ADRs sit in
   `architectural-decision-record/` as `NNN-slug.md` (zero-padded; next
@@ -34,17 +34,17 @@ landing gates, jj push pitfalls.
 ## Before forking a workspace — locate the content branch
 
 The cloned checkout's working copy may sit on an OPEN PR branch, not
-`main@origin` — target directories can exist ONLY there, and forking a
-workspace at `main@origin` yields "no such file" for files you just
+`origin/main` — target directories can exist ONLY there, and forking a
+workspace at `origin/main` yields "no such file" for files you just
 read.
 
 1. `gh pr list -R cloud-pi-native/documentation --state open --json
    number,headRefName` — where the target content lives.
-2. `jj log -r 'all()' -n 10` — which bookmark holds the checkout's
+2. `git log -1 'all()' -n 10` — which branch holds the checkout's
    parent.
 3. If the target dir is on an open PR branch: pin the workspace to that
-   bookmark (`jj workspace add ../<repo>.<unit> -r <pr-branch>`),
-   commit on top, move the bookmark forward — a fast-forward ride on
+   branch (`git worktree add ../<repo>.<unit> -b <unit>
+   commit on top, move the branch forward — a fast-forward ride on
    the existing PR; never open a duplicate PR.
 
 ## Fiche authoring (guide/rbac, service pages)
@@ -160,7 +160,7 @@ Observed channel matrix (2026-10, PR #126 merged with zero reviews):
   if a call answers `Could not resolve to a Repository`, fall back to REST
   (open `gh api repos/.../pulls --method POST`, merge `PUT /pulls/<N>/merge
   --method PUT -f merge_method=squash -f sha=<head>`).
-- jj clone's `origin` may be HTTPS without creds: `git remote set-url
+- git clone's `origin` may be HTTPS without creds: `git remote set-url
   origin git@github.com:...` once.
 - Never `export GH_TOKEN=<keychain dump>` in a persistent session — a
   bad token there makes every later gh call 401; plain `gh` (keyring)
@@ -263,33 +263,33 @@ Observed configurations, newest first:
   approver is needed — surface it, do not retry with more flags.
 - Gate note: commit subject `doc:` prefix is accepted by the check.
 
-## jj push pitfalls (documentation)
+## git push pitfalls (documentation)
 
-- Fresh-clone divergence: a plain-git clone of this repo (when the jj
+- Fresh-clone divergence: a plain-git clone of this repo (when the git
   checkout is absent) reports `HEAD -> main, origin/main` — harmless;
-  `git push -u origin <branch>` lands. Probe the jj checkout path
+  `git push -u origin <branch>` lands. Probe the git checkout path
   first; clone when missing.
-- `jj bookmark set <branch> -r @` fails when `@` is an empty
-  undescribed child of the real commit — set the bookmark on the
+- `git branch -f <branch>` fails when `@` is an empty
+  undescribed child of the real commit — set the branch on the
   DESCRIBED commit (`--allow-backwards`).
-- A SIDEWAYS/BACKWARDS bookmark move onto a commit that does not
+- A SIDEWAYS/BACKWARDS branch move onto a commit that does not
   descend from the branch tip silently drops intermediate commits from
   the PR (push says `[move sideways from X to Y]`, the PR file list
-  shrinks, no error). After any bookmark move, diff the PR file list
+  shrinks, no error). After any branch move, diff the PR file list
   (`gh pr view --json files`) against the union of intended commits'
-  `jj diff -r <rev> --stat`; a missing file = an orphaned commit —
-  `jj rebase -r <orphan> -d <parent>` restores it.
+  `git show --stat <rev>`; a missing file = an orphaned commit —
+  `git rebase -r <orphan> -d <parent>` restores it.
 - A commit in conflict because it wholly rewrites a file the
   destination also touched (two generations of the same authored file):
   abandon and recreate it fresh on the correct parent with the final
-  content (`jj abandon <rev>; jj new <parent> -m ...; cp <final>
+  content (`git reset --hard <rev>;^ git checkout -b <branch> <parent> && git merge -m ...; cp <final>
   <path>`) — resolving self-vs-self via markers/split is unrecoverable
   churn.
 - Verify push with
   `git ls-remote git@github.com:cloud-pi-native/documentation.git
   refs/heads/<branch>` and
   `gh pr view <n> --json headRefOid` equal to the local commit id.
-  Right after a bookmark force-move, prefer the compare API
+  Right after a branch force-move, prefer the compare API
   (`gh api repos/.../compare/<base>...<head> --jq '.files[].filename'`)
   over `gh pr diff --name-only`, which can serve a stale file list.
 

@@ -128,7 +128,7 @@ ledger toolset.
    with no named rollback is not ready. Post it as an issue comment
    per `cpn-issue-refine`, never in the body.
 
-5. Apply in isolation. A `cpn-delegate` workspace off `main@origin`, the
+5. Apply in isolation. A `cpn-delegate` workspace off `origin/main`, the
    bump, then the repo's own gate: `nix fmt` plus the eval/build of the
    affected outputs on NixOS, tests and lint on code, a render diff on
    manifests. Commit per `cpn-commit`.

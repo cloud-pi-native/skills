@@ -161,7 +161,7 @@ Every `references/*.md` in the catalog obeys:
    corrections become the `## Pitfalls` section.
 
 2. **Isolate.** Open a fresh workspace per `cpn-delegate`, pinned to
-   `main@origin`; never author in a dirty checkout.
+   `origin/main`; never author in a dirty checkout.
 
 3. **Write `SKILL.md`.**
    - Section order: `## When to Use`, `## Procedure` (numbered, each step
@@ -174,7 +174,7 @@ Every `references/*.md` in the catalog obeys:
      sibling heading; a restated title adds noise and MD024 duplicates.
    - The body H1 is a Title Case noun phrase of at most three words, with no
      punctuation, no em dash and no repeat of the slug: `# Issue Creation`,
-     `# jj Restack`, `# Fused Authoring`. Qualifiers the body already carries
+     `# git Restack`, `# Fused Authoring`. Qualifiers the body already carries
      stay out of the H1.
    - Reference files follow the same H1 rule: a Title Case phrase naming the
      content, never `slug — description`; a per-surface target file is named

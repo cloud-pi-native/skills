@@ -112,7 +112,7 @@ Then, in order:
    --prefer-offline`, then `env -u PRISMA_QUERY_ENGINE_LIBRARY pnpm run
    db:generate`. **The `env -u` is mandatory**: an outer direnv exports
    a `PRISMA_QUERY_ENGINE_LIBRARY` pointing at a nix-store path that
-   does not resolve from a fresh jj workspace; every prisma command
+   does not resolve from a fresh git worktree; every prisma command
    fails with "Env var PRISMA_QUERY_ENGINE_LIBRARY is provided but
    provided path … can't be resolved" until it is unset.
 2. `DB_URL=postgresql://<user>:<pw>@<host>:<port>/<db>?schema=public`
@@ -145,19 +145,19 @@ Then, in order:
   absent from the REST payload for this org/token) — a silent empty
   result is not "no access". Probe `--jq .permissions.push` instead
   (`true` = can push).
-- **First push of a NEW bookmark can silently no-op.** Pushing a
-  non-existent local bookmark prints "Warning: No matching bookmarks" +
-  "Nothing changed." and exits 0 — confirm the bookmark exists
-  (`jj bookmark create <name> -r @`) before blaming the push. After a
+- **First push of a NEW branch can silently no-op.** Pushing a
+  non-existent local branch prints "Warning: No matching branches" +
+  "Nothing changed." and exits 0 — confirm the branch exists
+  (`git branch create <name> -r @`) before blaming the push. After a
   real push do NOT verify with `git ls-remote`: it can return EMPTY
   (rc=0) for a ref that EXISTS — "empty = not landed" is unreliable in
   both directions. Authoritative check:
   `gh api repos/<org>/<repo>/branches/<branch> --jq .commit.sha`.
-- **`jj squash` with no `-m` launches `hx`** (hardcoded editor). Folding
+- **`git rebase -i` with no `-m` launches `hx`** (hardcoded editor). Folding
   a WC fix into its already-described migration commit: `touch` the file
-  first (jj snapshot lag), then `jj squash -u`
+  first (git snapshot lag), then `git rebase -i -u`
   (`--use-destination-message`) — keeps the parent description, never
-  opens an editor. Description corrections: `jj describe -r <rev> -m`.
+  opens an editor. Description corrections: `git describe -r <rev> -m`.
 - **Comment review is blind to `*.sql`.** A zero-comment pass that scans
   `.ts`/`.vue` leaves SQL comments standing, and a reviewer reads them
   as claims about behaviour. Put `.sql` in the pass's path list and

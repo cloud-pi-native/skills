@@ -119,7 +119,7 @@ load condition.
    label set with `includeTemplates: true`, and image `version` stays
    synced to the base image tag — bump it in the same PR as any `newTag`
    change. Then commit per `cpn-commit`. Completion check: renders succeed
-   and `jj diff -r @ --stat` shows only the intended files.
+   and `git diff --stat HEAD` shows only the intended files.
 
 ## Pitfalls
 
@@ -211,7 +211,7 @@ kustomize build apps/<app>/overlays/<cluster> > /dev/null && echo render-ok
 kustomize cfg cat apps/<app>/overlays/<cluster> > /dev/null 2>&1 || true
 
 # diff is exactly the intended files (isolation workspace, per cpn-delegate)
-jj diff -r @ --stat
+git diff --stat HEAD
 ```
 
 Done when renders succeed, the diff is scoped, and — for changes that

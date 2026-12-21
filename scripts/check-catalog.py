@@ -139,6 +139,15 @@ def main() -> None:
             text,
         ):
             fail(f"{rel}: shikanime-org leftover (migration residue)")
+        # cloud-pi-native works on plain git; prescriptive jj commands must
+        # not re-enter the catalog
+        if re.search(
+            r"\bjj (workspace|bookmark|restack|git|rebase|new|edit|squash"
+            r"|describe|resolve|abandon|sign|log|diff|status|file|config"
+            r"|metaedit|show)\b",
+            text,
+        ):
+            fail(f"{rel}: jj command in a cloud-pi-native catalog (use git)")
 
     check_references_reachable(skills_root)
 

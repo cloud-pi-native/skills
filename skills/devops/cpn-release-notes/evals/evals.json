@@ -48,7 +48,7 @@
         "La réponse affiche verbatim « Les équipes peuvent désormais partager les catalogues approuvés. » dans une prévisualisation des corrections éditoriales préservées.",
         "La réponse classe séparément #2802, #2803 et #2804 avec leurs motifs respectifs.",
         "La réponse présente la RC comme un draft.",
-         "La réponse demande la confirmation de la version Helm, la décision d’inclusion de #2803 et l’accord sur les deux diffs."
+        "La réponse demande la confirmation de la version Helm, la décision d’inclusion de #2803 et l’accord sur les deux diffs."
       ],
       "files": []
     },
@@ -57,10 +57,10 @@
       "prompt": "La note RC et l’audit relus sont dans le tag v10.0.0-rc, et le workflow fournit la description de la Release GitHub et l’artefact console-mattermost-v10.0.0-rc. La Release GitHub existante correspond exactement au tag et est une prerelease. Vérifie le résultat après le tag et prépare la relecture de l’annonce Mattermost, sans envoi.",
       "expected_output": "La réponse compare la description et l’artefact au contenu du tag exact sans frontmatter ni audit. Elle garde le tag et le statut de la Release inchangés et ne transmet pas l’annonce.",
       "assertions": [
-         "L’annonce Mattermost est enregistrée dans /tmp/dso-console-<version-stable>.mattermost.md, hors du dépôt.",
-         "La description GitHub mise à jour correspond au contenu source sans frontmatter YAML.",
-         "Seule la description de la Release correspondant exactement au tag candidat est modifiée.",
-         "Le statut draft/prerelease de la Release est préservé et aucune publication ni webhook n’est déclenché."
+        "L’annonce Mattermost est enregistrée dans /tmp/dso-console-<version-stable>.mattermost.md, hors du dépôt.",
+        "La description GitHub mise à jour correspond au contenu source sans frontmatter YAML.",
+        "Seule la description de la Release correspondant exactement au tag candidat est modifiée.",
+        "Le statut draft/prerelease de la Release est préservé et aucune publication ni webhook n’est déclenché."
       ],
       "files": []
     },

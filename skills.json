@@ -6,7 +6,7 @@
   "skills": [
     {
       "name": "cpn-async",
-      "description": "Use when splitting multi-unit work into parallel, isolated jj workspaces (depth-tree fan-out) and landing as independent plain `gh pr` merges.",
+      "description": "Use when splitting multi-unit work into parallel, isolated git worktrees (depth-tree fan-out) and landing as independent plain `gh pr` merges.",
       "path": "skills/autonomous-ai-agents/cpn-async"
     },
     {
@@ -26,7 +26,7 @@
     },
     {
       "name": "cpn-converge",
-      "description": "Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing.",
+      "description": "Use when a branch stack needs  onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing.",
       "path": "skills/software-development/cpn-converge"
     },
     {

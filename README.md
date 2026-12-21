@@ -45,7 +45,7 @@ flowchart LR
 | Isolate | `cpn-delegate` | One fresh worktree per unit so concurrent WIP never folds in. |
 | Implement | `cpn-dev`, `cpn-edit`, `cpn-commit`, `cpn-test` | Local loop, authoring conventions, conventional commits, unit/e2e test stack. |
 | Open PR | `cpn-pr` | Draft with `Refs #N`, isolation gate, duplicate/stack check. |
-| Review | `cpn-review`, `cpn-converge` | PR verdict against ticket/Epic/docs impact; restack and reconcile threads on moved main. |
+| Review | `cpn-review`, `cpn-converge` | PR verdict against ticket/Epic/docs impact; rebase and reconcile threads on moved main. |
 | Land | `cpn-merge` | DoD ledger, CI, human approval, merge queue (rebase). |
 | Release | `cpn-release-notes`, `cpn-release-patch`, `cpn-pi-transition` | RC/stable notes, hotfix backports, PI iteration moves. |
 | Document | `cpn-doc` | Docs repos, ADRs, and the wiki index. |
@@ -125,7 +125,7 @@ Operates on code: the authoring family, the local code loop, and the GitHub revi
 | Skill | Description |
 | --- | --- |
 | `cpn-commit` | Use when committing in this repo: conventional commit shape enforced by commitlint. |
-| `cpn-converge` | Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing. |
+| `cpn-converge` | Use when a branch stack needs  onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing. |
 | `cpn-create-skill` | Use when creating, changing, evaluating, or standardizing a skill in cloud-pi-native/console, especially when its scope, Agent Skills structure, triggering, or comparative evidence must be defined. |
 | `cpn-dev` | Use when contributing to this repo: issue-first lifecycle, workspace isolation, quality gates, PR workflow, or local Playwright E2E testing. |
 | `cpn-discussion` | Use when opening, answering, converting, or closing a GitHub discussion in this repo: RFC framing, French prose, category by purpose, conversion to issue when converged. |
@@ -164,7 +164,7 @@ Agent orchestration and substrate: workspaces, fan-out, swarm, identity switchin
 
 | Skill | Description |
 | --- | --- |
-| `cpn-async` | Use when splitting multi-unit work into parallel, isolated jj workspaces (depth-tree fan-out) and landing as independent plain `gh pr` merges. |
+| `cpn-async` | Use when splitting multi-unit work into parallel, isolated git worktrees (depth-tree fan-out) and landing as independent plain `gh pr` merges. |
 | `cpn-delegate` | Use when isolating one unit of work in a fresh git worktree — the default working surface for every implementation unit. |
 | `cpn-swarm` | Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sandbox. |
 

@@ -34,7 +34,9 @@ class PushScript(unittest.TestCase):
             if cmd[:5] == ["gh", "auth", "switch", "--hostname", "github.com"]:
                 state["login"] = cmd[-1]
                 return subprocess.CompletedProcess(cmd, 0, stdout="")
-            if cmd[:2] == ["jj", "log"]:
+            if cmd[:2] == ["git", "rev-list"]:
+                return subprocess.CompletedProcess(cmd, 0, stdout="1\n")
+            if cmd[:2] == ["git", "rev-parse"]:
                 return subprocess.CompletedProcess(cmd, 0, stdout="c1\n")
             if cmd[:2] == ["gh", "pr"]:
                 return subprocess.CompletedProcess(

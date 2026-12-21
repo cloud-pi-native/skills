@@ -22,7 +22,7 @@ delegate_task(
             "goal": "Implement <repo>.<unit>: <contract>. Workspace: "
             "../<repo>.<unit>. Gates: <N>. Commit plain-English + "
             "'Co-authored-by: Automata <automata@shikanime.studio>'.",
-            "context": "repo <org>/<repo>; rooted at trunk; "
+            "context": "repo <org>/<repo>; rooted at origin/main; "
             "one workspace per unit per cpn-async.",
             "toolsets": ["terminal", "file"],
         },

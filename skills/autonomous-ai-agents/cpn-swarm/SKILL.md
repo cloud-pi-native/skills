@@ -59,7 +59,7 @@ before proceeding.
 
 ## When NOT to Use
 
-- A few sibling PRs in one repo: use `cpn-async` (jj workspaces, no
+- A few sibling PRs in one repo: use `cpn-async` (git worktrees, no
   cluster).
 - One unit, one machine: use `cpn-delegate`; do not spin up a swarm.
 - Root cause only: use root-cause research; this skill executes, not

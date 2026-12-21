@@ -104,6 +104,15 @@ class CheckerFixtures(unittest.TestCase):
             self.assertEqual(r.returncode, 1)
             self.assertIn("not reachable", r.stderr)
 
+    def test_jj_command_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            write_fixture(
+                tmp, body="# Demo\n\nRun `jj workspace add ../x` first.\n"
+            )
+            r = run_checker(tmp)
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("use git", r.stderr)
+
     def test_shikanime_org_leftover_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             write_fixture(

@@ -101,7 +101,7 @@ cd /clone && git pull --ff-only
 for d in skills/*/*/; do cp -R "$d" ~/.vibe/skills/; done
 ```
 
-With jj: `jj git fetch` then `jj rebase -d main@origin` in the clone
+With git: `git fetch origin` then `git rebase origin/origin/main` in the clone
 before the copy loop.
 
 These flat homes drift independently of the catalog and hold skills the

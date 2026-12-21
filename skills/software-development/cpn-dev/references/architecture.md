@@ -53,7 +53,7 @@ Pitfalls:
   the admin OIDC group) silently breaks downstream access (SonarQube,
   Vault). When one service's owner attribution is wrong, sweep all seven
   (gitlab/nexus/registry/sonarqube/vault suffix-list + argocd
-  single-value; sweep bookmark precedent `fix/owner-group-binding`).
+  single-value; sweep branch precedent `fix/owner-group-binding`).
 - Owner and member are **mutually exclusive states** throughout the code:
   `project-members.service.ts` `add()` rejects the owner with
   `BadRequestException`; on ownership transfer `project.service.ts`
@@ -79,7 +79,7 @@ Pitfalls:
   runs. Helm template edits: the `patch` tool refuses Helm template YAML
   (its linter cannot parse `{{ }}` blocks) — edit via python one-liners,
   then verify with `helm template` renders (default value, override,
-  empty opt-out). `pnpm vitest` in a jj workspace needs `CI=true` (else
+  empty opt-out). `pnpm vitest` in a git worktree needs `CI=true` (else
   it prompts to purge node_modules).
 
 ## Registry (Harbor) reconciliation — idempotent create
@@ -200,10 +200,10 @@ wraps them in `unlessNotFound`.
   unfixed; review diffs against PR head, never session-start HEAD.
 - Dead constants signal an unfinished permission tier: grep for usages
   before assuming a role mapping is honored (Harbor maintainer case).
-- `jj git push` on a PR branch fetched from outside this clone errors
-  `Non-tracking remote bookmark <name>@origin exists`: run
-  `jj bookmark track <name>@origin` first, then
-  `jj bookmark move <name> --to @` if the local bookmark predates
+- `git push origin HEAD` on a PR branch fetched from outside this clone errors
+  `Non-tracking remote branch <name>@origin exists`: run
+  `git branch track <name>@origin` first, then
+  `git branch move <name> --to @` if the local branch predates
   tracking, then push. Verify with `git ls-remote` +
   `gh pr view --json headRefOid` (both must equal the local commit id).
 

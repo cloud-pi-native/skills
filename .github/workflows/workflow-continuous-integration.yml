@@ -17,8 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Set up mise tools
+        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
         with:
-          python-version: "3.x"
+          version: 2026.5.15
+          install: true
       - name: Validate the skills catalog
-        run: python3 scripts/check-catalog.py
+        run: mise run check

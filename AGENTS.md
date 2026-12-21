@@ -80,9 +80,15 @@ required check green.
    "Single file versus references/" in `docs/authoring-practices.md`).
 3. Add the skill to the catalog tables in `README.md` and to both manifests
    (`skills.json`, `package.json` `agents.skills`).
-4. Run `python3 scripts/check-catalog.py` — CI runs the same check.
+4. Run `mise run check` — CI runs the same check.
 5. Commit with a conventional-commit message.
 
 ## Environment
 
-No dev shell is required: the validation script runs on plain `python3`.
+Dependencies are managed with [mise](https://mise.jdx.dev/) — `mise.toml`
+pins the tools (python 3.14). After cloning:
+
+```bash
+mise install     # install the pinned tools
+mise run check   # validate the catalog (scripts/check-catalog.py)
+```

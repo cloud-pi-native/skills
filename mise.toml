@@ -1,0 +1,8 @@
+min_version = "2026.5.15"
+
+[tools]
+python = "3.14"
+
+[tasks.check]
+description = "Validate the skills catalog (manifests, frontmatter, stale paths)"
+run = "python3 scripts/check-catalog.py"

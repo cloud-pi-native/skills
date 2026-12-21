@@ -127,14 +127,15 @@ Agent orchestration and substrate: workspaces, fan-out, swarm, identity switchin
 
 ## Development
 
-Validate the catalog (manifests, frontmatter, no stale `.agents/skills`
-paths) before committing:
+Dependencies are managed with [mise](https://mise.jdx.dev/) (`mise.toml`):
 
 ```bash
-python3 scripts/check-catalog.py
+mise install        # install the pinned tools (python)
+mise run check      # validate the catalog: manifests, frontmatter, stale paths
 ```
 
-The same check runs in CI on every pull request.
+The same check runs in CI (via mise) on every pull request and merge-queue
+batch.
 
 ### Evals
 

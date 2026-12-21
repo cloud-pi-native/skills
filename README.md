@@ -96,7 +96,7 @@ Operates on code: the authoring family, the local code loop, and the GitHub revi
 
 ### Security
 
-Audit surfaces around the sks-audit umbrella.
+Audit surfaces around the cpn-audit umbrella.
 
 | Skill | Description |
 | --- | --- |

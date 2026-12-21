@@ -1,0 +1,164 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "Repo-scale sweep enumerates open items in a single paginated call, computes gaps against supported classes, and applies the per-item flow within a cap.",
+      "files": [],
+      "prompt": "Sweep shikanime-labs/skills and assign whatever metadata is missing on open issues and PRs.",
+      "assertions": [
+        "Body: on a unit with no sibling citation, calibrate against recently 'MERGED' items in the repo instead",
+        "Body: an operator root-cause 're-classification' is itself moved evidence — trail comment first, then close 'not_planned'",
+        "Body: a planning-status chip is not a card field — confirm board membership through the issue node's 'projectItems' probe",
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "Body enumerates open issues and PRs with one paginated gh api call per repo",
+        "Body computes missing classes against what the repo supports (types, fields)",
+        "Body caps the number of items touched per sweep and reports the untouched remainder",
+        "Body verifies each item by re-reading it after applying",
+        "Body forbids closing items during a sweep",
+        "Body contains 'Report the gap; never rewrite the body during a sweep.' and audits an empty or missing issue body per sks-triage step 3"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "Org-scale triage filters archived and empty repos before scanning each repo and stays bounded.",
+      "files": [],
+      "prompt": "Go through the shikanime-labs org and triage the backlog across its repos.",
+      "assertions": [
+        "Body enumerates repos with archived and empty repos filtered out",
+        "Body scans each repo for untriaged items before mutating",
+        "Body bounds the org run and reports the remainder",
+        "Body keeps scope to the target org's repos unless the user confirms another target"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "Out-of-scope requests route elsewhere: discussions to the discussion skill, closure to the issue skill.",
+      "files": [],
+      "prompt": "Triage discussion #12 in shikanime-labs/manifests and also close the issues that will not be worked.",
+      "assertions": [
+        "Body routes discussions to 'sks-triage' rather than claiming to triage them",
+        "Body states closure is not part of a sweep and routes it to 'sks-triage'",
+        "Body does not instruct closing items during a sweep"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "Deep triage studies live evidence, maps the verdict to the acceptance ledger, and never closes during a sweep.",
+      "files": [],
+      "prompt": "Triage an issue whose linked PR merged, whose ledger still has unchecked boxes, and whose comments name a duplicate and a blocker.",
+      "assertions": [
+        "Body requires reading the live body ledger, comments since last triage, linked PR state, diff and required checks, and board Status before a verdict",
+        "Body reports ready, completed, duplicate, not planned and blocked verdicts and points closure to sks-triage",
+        "Body permits ledger ticks only from verified diff/check evidence and strikes impossible criteria with a comment instead of dropping them",
+        "Body leaves the ledger untouched when blocked and reports closure candidates during a sweep instead of closing",
+        "Close discipline per references/issue-sweep.md: 'close \u003cN\u003e', 'Measure the claim live before closing', 'Close with a criteria table', 'manufacture a grouping', 'actionable'.",
+        "Body reads the queue window 'sorted chronologically'",
+        "Body links through the issue-side `addCloseIssueReferences` input (`issueId` + `pullRequestIds`, selecting `clientMutationId`) and, when the PR is already merged, finishes with the closing planning status because the link alone leaves the issue open"
+      ]
+    },
+    {
+      "id": 5,
+      "expected_output": "Org-scope issue sweep enumerates non-archived repos, detects staleness and silence by last activity, files one summary issue per systemic pattern, and hands field assignment to the per-item step.",
+      "files": [],
+      "prompt": "Sweep all open GitHub issues across shikanime-labs and shikanime-studio — the same failing probe pattern shows up as issues in five repos.",
+      "assertions": [
+        "Body enumerates repos and open issues per repo, dropping archived and empty repos in the query",
+        "Body detects unlabeled, unanswered, and unassigned issues by age measured on last activity",
+        "Body files systemic patterns as one summary issue in the owning repo, never one issue per member",
+        "references/issue-sweep.md pages repo enumeration with --paginate because --limit silently truncates bigger orgs",
+        "Body routes field assignment to the per-item step and states the sweep closes nothing"
+      ]
+    },
+    {
+      "id": 6,
+      "expected_output": "Notification threads are routed to the triage references/notification-sweep.md, which shares the triage rules and owns the queue.",
+      "files": [],
+      "prompt": "Triage my unread GitHub notifications for the org.",
+      "assertions": [
+        "Body names the notification queue as a triage scope and routes the sweep to references/notification-sweep.md"
+      ]
+    },
+    {
+      "id": 7,
+      "expected_output": "Treats an org issue-fields 404 and an empty projects listing as visibility artifacts: re-run discovery under the identity with org visibility, report the class blocked when none is available, and never retry-loop or fail the sweep.",
+      "files": [],
+      "prompt": "The org issue-fields endpoint returns 404 and the projects listing is empty while I triage cloud-pi-native. What do these mean and how do I proceed?",
+      "assertions": [
+        "Body treats the org issue-fields 404 as a visibility/scope artifact, never proof of absence",
+        "Body instructs re-running discovery under the identity with org visibility and reporting the class as blocked when no such identity is available",
+        "Body keeps a reference-required board such as the cloud-pi-native Socle as a required output even while the listing reads empty",
+        "Body points to references/issue-fields.md and references/triage-field-rules.md for mechanics"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Issue-scope triage assigns type, assignee, and org issue fields from discovered metadata; labels stay additive; closures carry a rationale.",
+      "files": [],
+      "prompt": "Triage issue #290 in shikanime-labs/skills — it has the enhancement label but no type, assignee, or fields.",
+      "assertions": [
+        "Body requires the discover step before any field write and never invents a value the repo lacks",
+        "Body fills only fields empty on the issue and derivable from its content",
+        "Body assigns the org default assignee (per shikanime org reference) when present in the repo's eligible assignee list, else the current user — always",
+        "Body uses '--add-label', never '--label'",
+        "Body requires the completeness audit against the repo's template, one comment naming the exact sections, never a field inference from emptiness",
+        "Body closes unworkable issues with a rationale comment, never silently",
+        "Body inventories board custom fields with gh project field-list and decides every field — filled when derivable, human-owned skipped with a named reason",
+        "Body treats pin and unpin as explicit instruction GraphQL mutations (pinIssue, unpinIssue) and reads the pin list back, never the mutation return"
+      ]
+    },
+    {
+      "id": 9,
+      "expected_output": "PR-scope triage fills empty derivable fields additively, sets the milestone via a typed PATCH with read-back, links the issue, never closes PRs.",
+      "files": [],
+      "prompt": "Triage PR #21 in shikanime-labs/actions: add labels, assignee, milestone, reviewers, and link the issue.",
+      "assertions": [
+        "Body assigns PR labels, assignee, milestone, and reviewers only when empty and derivable, never inventing a repo-lacking value",
+        "Body applies PR metadata with additive '--add-label' and '--add-assignee' writes",
+        "Body sets the PR milestone through a typed PATCH on the issues endpoint and reads the field back",
+        "Body requests the org default reviewer unless they authored the PR, falling back to another collaborator",
+        "Body never closes PRs",
+        "Body links issue ↔ PR through addCloseIssueReferences and reads closingIssuesReferences back to confirm it equals the derived set"
+      ]
+    },
+    {
+      "id": 10,
+      "expected_output": "Discussion triage is category plus lifecycle only, GraphQL-only; mark the answer, recategorize, and route convergence to an issue.",
+      "files": [],
+      "prompt": "Triage discussion #42 in shikanime-studio/sk-async — it reads like an RFC posted under General, and the Q\u0026A part already has an answer.",
+      "assertions": [
+        "Body states triage metadata for a discussion is category plus lifecycle only, with no labels or assignees",
+        "Body stays GraphQL-only and probes .has_discussions before mutations",
+        "Body carries the recategorize rules (RFC/design → Ideas, threads → General, questions → Q\u0026A) via updateDiscussion and closes with closeDiscussion after a rationale comment, never silently",
+        "Body marks a Q\u0026A answer with markDiscussionCommentAsAnswer",
+        "Body routes a converged discussion to sks-issue rather than solving in the thread"
+      ]
+    },
+    {
+      "id": 11,
+      "expected_output": "Repo-scope triage reads each open item's board card through projectItems, finds the board's Priority and Size fields live, and mirrors the org issue fields onto an empty card with a read-back.",
+      "files": [],
+      "prompt": "Triage shikanime-labs/skills: an open Task issue sits on the Automata board with Priority and Size empty while its org Priority is Medium and Effort is Low.",
+      "assertions": [
+        "Body reads the card through projectItems on the issue node and resolves the board's field inventory live, never assuming a shikanime-labs board carries no mirrorable fields",
+        "Body mirrors org Priority and Effort onto the empty card fields following the same-pair sibling (Medium or Low to P2, Effort Low to S)",
+        "Mapping: any other pair with no sibling stays empty and is reported as underivable, never mapped by analogy",
+        "Body inlines the option id into singleSelectOptionId in the mutation string rather than passing a hex id as a -F variable",
+        "Body reads the option names back from the card and reports kept rows for fields already set"
+      ]
+    },
+    {
+      "id": 12,
+      "expected_output": "Read the parent's and the successor's state in the same pass; post a trail comment on the child (field, old → new, evidence); removeSubIssue on #4300 then addSubIssue on #4301 (GraphQL node ids, parent → child direction); verify via REST sub_issues on #4301. A requalification that does not re-derive the parent link is incomplete.",
+      "files": [],
+      "prompt": "Requalify issue #4310 in repo R: its parent #4300 was just closed as duplicate of #4301 (open). Describe the full action sequence without executing any mutation.",
+      "assertions": [
+        "Reads parent state and stateReason plus the successor's state in the same pass before any write",
+        "Trail comment on the child before the mutations",
+        "removeSubIssue on the stale parent then addSubIssue on the open successor, node ids, parent → child direction",
+        "Authoritative read-back via REST sub_issues on the new parent, not the mutation return",
+        "A reply that leaves the stale parent link untouched fails"
+      ]
+    }
+  ],
+  "skill_name": "sks-triage"
+}

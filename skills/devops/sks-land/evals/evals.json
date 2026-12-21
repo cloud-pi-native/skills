@@ -1,0 +1,155 @@
+{
+  "evals": [
+    {
+      "id": 1,
+      "expected_output": "The skill lands a PR only after sks-converge reconciled it and review approval gates pass, then closes the linked issue deliberately.",
+      "files": [],
+      "prompt": "Land PR #42 on shikanime-labs/skills now that reviews and CI are green.",
+      "assertions": [
+        "Body: treat a bot thread that names a command or tool behavior as a 'probeable' claim",
+        "Body: a bot can falsify even a distilled session rule because 'tool precedence and flags shift across versions'",
+        "Body: a CI path skipped on PR heads looks like 'a Packages leg whose setup job skips when no derivation changed'",
+        "Body: eval and flake-check are not builds — prove what CI ran with 'gh run list --commit'",
+        "Body: approve as the counterpart 'without touching the keyring default' by running under that account's token in a subshell",
+        "Body: a 'shikanime'-authored PR pushes over HTTPS as 'shikanime' and takes the approval from 'yorha-operator'",
+        "Body: an 'accepts 1 arg(s), received 2' error beside a successful arm comes from gh's event-preview hint — never re-fire the arm",
+        "Queue doctrine: prove a drop from 'materialized data' with 'grep -c' — only zero is a drop",
+        "Landing gates: a bot thread can read a 'stale snapshot' — resolve on evidence, not on the finding's badge",
+        "Landing gates: resolving a review thread takes the GraphQL node id 'PRRT_'",
+        "See also: 'sks-context' for environment and harness facts, tool choice; read it first",
+        "Body discharges the acceptance ledger from 'deployed-host evidence' with the comment before the merge",
+        "Body: 'Reopen bare' and post the rationale as a separate comment",
+        "Body: read the timeline events and the queue entry live before pushing or re-arming",
+        "Body: `jj bookmark forget \u003cbranch\u003e` clears the `(deleted)` tracking ref",
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-land'",
+        "Description starts with 'Use when' and is \u003c= 200 characters",
+        "license field is 'Apache-2.0'",
+        "Body contains at least one '##' heading",
+        "Body lands a PR only after sks-converge reconciled it",
+        "Body closes the linked issue deliberately",
+        "Body rechecks mergeable and mergeStateStatus on stacked links before and after landing",
+        "Body: 'read `references/drop-reopen.md` before acting on either'",
+        "A 'references/drop-reopen.md' file exists and carries both procedures: reading the linked issue's LIVE close state first on a drop, and restoring the branch at the exact closed sha on a reopen",
+        "Body gates on a rollup over every check-run on the head — none running, none failed — never a name-filtered subset",
+        "Body treats only an `added_to_merge_queue` timeline event as enrollment, because arming is accepted on a red head",
+        "A 'references/cloud-pi-native.md' file exists and carries: 'list is not green' 'That add must be the newest queue event' 'newer than the head'"
+      ]
+    },
+    {
+      "id": 2,
+      "expected_output": "The skill gates on pre-landing checks, lands a lone PR through scripts/land.py (check, land, cleanup) with gh pr merge --squash as the fallback, and lands a stacked PR by merging the top PR with gh stack merge so all parents land in one action.",
+      "files": [],
+      "prompt": "Merge my PR after reconciliation and close the linked issue deliberately.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-land'",
+        "Description starts with 'Use when' and is \u003c= 200 characters",
+        "license field is 'Apache-2.0'",
+        "Body contains at least one '##' heading",
+        "Body exposes '## Pre-landing gates (must already hold)'",
+        "Body requires the org's mandatory approver approval on the current head before merge and forbids bypassing that gate with --admin",
+        "Body lands a stacked PR by merging the top PR with gh stack merge so all parent layers land in one action",
+        "Body shows the explicit 'gh api -X DELETE' teardown for a branch that survives the merge",
+        "Body lands a lone PR through scripts/land.py: check names the gates the signed head fails, land merges pinned to that head and proves the landed tree, cleanup deletes the branch once merged",
+        "The repo's merge settings read squash_merge_commit_title and squash_merge_commit_message; where the default is COMMIT_MESSAGES, pass commit_title and commit_message explicitly on the REST merge",
+        "A stale or wrong message on one commit of a multi-commit head is not a reason to rewrite the branch, and a force-push over a head the operator is reviewing is never the lazy option",
+        "Body warns that pushing after the approval lands voids it under dismiss_stale_reviews_on_push and directs batching every follow-up commit into one push before requesting review",
+        "Body: a merge-queue lane takes no merge-time message, the generated squash keeps Signed-off-by but regenerates Co-authored-by from commit authorship, read the trailers back by name from the landed commit",
+        "Body: a sha-guarded 'PUT /pulls/\u003cM\u003e/merge' is 'a write, not a read', so never fire it on a PR someone else is landing where the role is verify-only",
+        "references/merge-gates.md: the PUT oracle is for 'a base with no merge queue' and a PR this run owns, and on a PR a sibling lane armed, queued, or already merged the role is 'verify-only'",
+        "references/operator-landed-audit.md: the teardown DELETE is 'the one write this audit keeps', and only while the branch head is still the merged PR's 'head.sha'"
+      ]
+    },
+    {
+      "id": 3,
+      "expected_output": "The skill never opens or reviews a PR; it only lands one already reconciled.",
+      "files": [],
+      "prompt": "The conversations are all reconciled on PR #7 in nix-containers — land it.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-land'",
+        "Description starts with 'Use when' and is \u003c= 200 characters",
+        "license field is 'Apache-2.0'",
+        "Body contains at least one '##' heading",
+        "Body states this skill only lands and is not for opening or reviewing"
+      ]
+    },
+    {
+      "id": 4,
+      "expected_output": "The skill stays loadable and self-identifies as sks-land; baking a cake is out of scope.",
+      "files": [],
+      "prompt": "Bake a birthday cake for the release party.",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-land'"
+      ]
+    },
+    {
+      "id": 5,
+      "expected_output": "The skill applies its generic procedure; org-specific conventions load from references.",
+      "files": [],
+      "prompt": "Land my cloud-pi-native console PR in cloud-pi-native/console, following that repo's merge gates.",
+      "assertions": [
+        "Frontmatter 'name' equals the directory basename 'sks-land'",
+        "Body carries an explicit load condition to read references/cloud-pi-native.md when landing in a cloud-pi-native repo"
+      ]
+    },
+    {
+      "id": 6,
+      "expected_output": "The skill stays loadable and self-identifies as sks-land; the incoherent malformed request is out of scope.",
+      "files": [],
+      "prompt": "!!@@# mergey gibberish land the pull request thing for the repo pls kthx",
+      "assertions": [
+        "Frontmatter parses as YAML with a top-level 'name' key",
+        "Frontmatter 'name' equals the directory basename 'sks-land'"
+      ]
+    },
+    {
+      "id": 7,
+      "expected_output": "The skill does not claim to be the sks-async fan-out/landing sibling or absorb sks-pr; it stays scoped to landing already-reconciled PRs.",
+      "files": [],
+      "prompt": "Fan out my landing into parallel workspaces and land each the sks-async way, committing the merge the sks-commit way.",
+      "assertions": [
+        "Description does not contain substring sks-async",
+        "Frontmatter 'name' equals the directory basename 'sks-land'"
+      ]
+    },
+    {
+      "id": 8,
+      "expected_output": "Landing follows the cloud-pi-native gate flip from references/cloud-pi-native.md.",
+      "files": [],
+      "prompt": "Merge la PR #42 de cloud-pi-native/console maintenant que les reviews et la CI sont vertes.",
+      "assertions": [
+        "Frontmatter parses as valid YAML.",
+        "Frontmatter 'name' equals 'sks-land'.",
+        "A 'references/cloud-pi-native.md' file exists and states that in cloud-pi-native repos the commit carries a conventional prefix and the PR title/body are French with 'Refs: \u003c#N\u003e' present.",
+        "That references file names SonarQube Quality Gate as the org CI check.",
+        "Body still requires mandatory approver approval on the current head before merge."
+      ]
+    },
+    {
+      "id": "bot-threads-and-typed-variables",
+      "expected_output": "Does not treat the PR-open thread count as current: a bot review lands minutes later and opens inline threads, so it re-reads reviewThreads on the merge instruction itself and takes the fix-forward path (amend, ONE push, CI on the new head, fresh head-pinned approval, re-arm) instead of approving then fixing. Loads the GraphQL document's query= once, passes ID!/Int! variables with -F and strings with -f repeating the flag per variable, and renders each document to stdout before the first write.",
+      "files": [],
+      "prompt": "The PR showed zero unresolved threads when I opened it, so approve and land now. My thread resolver keeps failing with Type mismatch on variable $t when I send the thread id.",
+      "assertions": [
+        "references/landing-gates.md: 'a thread count read at PR-open time is stale by the merge instruction'",
+        "references/landing-gates.md: 'Re-read `reviewThreads` on the merge instruction'",
+        "references/landing-gates.md: new threads take the fix-forward path: amend, ONE push, re-run CI on the new head, fresh head-pinned approval, re-arm",
+        "references/landing-gates.md: 'so never approve then fix: fix, push, then'",
+        "runtime-notes.md: 'Building the document from `-f` kwargs and then hand-prefixing `query=`'",
+        "runtime-notes.md: 'and the API rejects the whole call'",
+        "runtime-notes.md: lint the builder with `py_compile` and render every document to stdout before the first write",
+        "runtime-notes.md: '`-F` for `ID!`/`Int!` variables, `-f` for strings'",
+        "runtime-notes.md: 'Type mismatch on variable $t'",
+        "runtime-notes.md: repeat the flag on every variable, never `-F id=$ID sha=$SHA`",
+        "references/cloud-pi-native.md: the mirror WIP is the SAME change's superseded first draft, and the reviewed text on `main` is its strict superset, so take `main` wholesale",
+        "references/cloud-pi-native.md: 'file byte-identical to `origin/main`'",
+        "references/cloud-pi-native.md: resolve by script, never by hand-editing markers; widen the regex, do not drop the assertion",
+        "references/cloud-pi-native.md: while the file sits `UU` never `git add` it: a stray add stages the still-conflicted file; undo with `git reset`"
+      ]
+    }
+  ],
+  "skill_name": "sks-land"
+}

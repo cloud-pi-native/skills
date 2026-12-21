@@ -102,15 +102,17 @@ required check green.
 
 ## Environment
 
-Dependencies are managed with [mise](https://mise.jdx.dev/) — `mise.toml`
-pins the tools as **exact versions** (python 3.14.11, ruff 0.17.8, ty 1.4.0),
-tracked in VCS like `cloud-pi-native/console` does; bump them deliberately.
-The Python code itself is stdlib-only — no pip dependencies to track.
-After cloning:
+The Python toolchain comes from [uv](https://docs.astral.sh/uv/): the
+interpreter is pinned in `.python-version` (3.14.10, installed by uv itself)
+and the tools (ruff 0.17.8, ty 1.4.0) are pinned in `pyproject.toml`
+`[dependency-groups]` and locked in `uv.lock` — `uv run --locked` fails on a
+stale lock, so CI proves the lock is fresh. The Python code itself is
+stdlib-only. [mise](https://mise.jdx.dev/) remains as the task runner
+(`mise.toml` pins only uv). After cloning:
 
 ```bash
-mise install        # install the pinned tools (python, ruff, ty)
-mise run check      # validate the catalog (scripts/check-catalog.py)
+mise install        # install uv (the only mise-managed tool)
+mise run check      # uv run --locked python3 scripts/check-catalog.py
 mise run format     # apply ruff format
 mise run lint       # ruff format --check + strict ruff check (pyproject.toml)
 mise run typecheck  # ty over the Python tooling

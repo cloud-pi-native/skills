@@ -1,28 +1,28 @@
 min_version = "2026.5.15"
 
-# Dependencies are tracked as exact pins in VCS (the console convention;
-# no lockfile) — bump deliberately, never by accident.
+# mise is the task runner only. The Python toolchain (interpreter + tools)
+# comes from uv: interpreter pinned in .python-version, tools pinned in
+# pyproject.toml [dependency-groups] and locked in uv.lock. Tasks run
+# through `uv run --locked` so CI fails on a stale lock.
 [tools]
-python = "3.14.11"
-ruff = "0.17.8"
-ty = "1.4.0"
+uv = "0.13.10"
 
 [tasks.check]
 description = "Validate the skills catalog (manifests, frontmatter, stale paths, reference reachability)"
-run = "python3 scripts/check-catalog.py"
+run = "uv run --locked python3 scripts/check-catalog.py"
 
 [tasks.format]
 description = "Format the Python tooling (ruff format)"
-run = "ruff format ."
+run = "uv run --locked ruff format ."
 
 [tasks.lint]
 description = "Check formatting, then lint strictly (ruff, config in pyproject.toml)"
-run = ["ruff format --check .", "ruff check ."]
+run = ["uv run --locked ruff format --check .", "uv run --locked ruff check ."]
 
 [tasks.typecheck]
 description = "Type-check the Python tooling (ty, config in pyproject.toml)"
-run = "ty check"
+run = "uv run --locked ty check"
 
 [tasks.test]
 description = "Run the catalog test suite (tests/)"
-run = "python3 -m unittest discover -s tests -v"
+run = "uv run --locked python3 -m unittest discover -s tests -v"

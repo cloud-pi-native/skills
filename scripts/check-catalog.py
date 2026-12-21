@@ -15,14 +15,33 @@ def fail(msg):
 
 
 def frontmatter(skill_dir):
+    """Minimal YAML-subset parse of the SKILL.md frontmatter (no PyYAML)."""
     with open(os.path.join(skill_dir, "SKILL.md"), encoding="utf-8") as f:
         text = f.read()
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if not m:
         fail(f"{skill_dir}: SKILL.md has no YAML frontmatter")
-    import yaml
-
-    return yaml.safe_load(m.group(1))
+    fm = {}
+    lines = m.group(1).split("\n")
+    i = 0
+    while i < len(lines):
+        km = re.match(r"^([A-Za-z_]+):\s*(.*)$", lines[i])
+        if not km:
+            i += 1
+            continue
+        key, val = km.group(1), km.group(2).strip()
+        if val == "" or val in (">", "|", ">-", "|-"):
+            buf = []
+            j = i + 1
+            while j < len(lines) and (lines[j].startswith((" ", "\t")) or not lines[j].strip()):
+                if lines[j].strip():
+                    buf.append(lines[j].strip())
+                j += 1
+            val = " ".join(buf)
+            i = j
+        fm[key] = val.strip('"').strip("'")
+        i += 1
+    return fm
 
 
 def main():

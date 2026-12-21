@@ -21,7 +21,7 @@
     "skills": [
       {
         "name": "cpn-code-authoring",
-        "description": "Use when writing or reviewing domain code in cloud-pi-native/console: naming consensus, client-service verb vocabulary, layer discipline, fixture shape, and migration parity rules for apps/backend and nginx routing (references/migration-parity.md).",
+        "description": "Use when writing or reviewing domain code in cloud-pi-native/console: naming consensus, client-service verbs, layer discipline, fixture shape, migration parity for apps/backend and nginx routing.",
         "path": "skills/software-development/cpn-code-authoring"
       },
       {
@@ -50,6 +50,11 @@
         "path": "skills/software-development/cpn-discussion"
       },
       {
+        "name": "cpn-docs",
+        "description": "Use when editing cloud-pi-native docs repos or authoring ADRs.",
+        "path": "skills/productivity/cpn-docs"
+      },
+      {
         "name": "cpn-issue",
         "description": "Use when drafting or revising issue titles and descriptions, opening, triaging, or closing an issue in this repo, including epics and their GitHub sub-issues.",
         "path": "skills/software-development/cpn-issue"
@@ -66,7 +71,7 @@
       },
       {
         "name": "cpn-pi-transition",
-        "description": "Use when auditing or moving GitHub Project issues between Product Increment iterations, reconciling PI and release milestones, or preparing an end-of-PI release-management review in cloud-pi-native/console.",
+        "description": "Use when auditing or moving GitHub Project issues between Product Increment iterations, reconciling PI and release milestones, or preparing an end-of-PI release review.",
         "path": "skills/devops/cpn-pi-transition"
       },
       {
@@ -100,8 +105,13 @@
         "path": "skills/software-development/cpn-review"
       },
       {
+        "name": "cpn-test",
+        "description": "Use when running or interpreting the console test stack — unit, e2e, migration validation or the SonarQube gate — before pushing or on red CI.",
+        "path": "skills/software-development/cpn-test"
+      },
+      {
         "name": "cpn-triage",
-        "description": "Use when triaging issues or PRs in this repo, one item or the whole backlog: sweep untriaged items, assign every empty derivable field (type, labels, assignee, milestone, org fields), and requalify items whose evidence moved after triage.",
+        "description": "Use when triaging issues or PRs in this repo, one item or the whole backlog: sweep untriaged items, fill every empty derivable field, and requalify items whose evidence moved after triage.",
         "path": "skills/software-development/cpn-triage"
       },
       {

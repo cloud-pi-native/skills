@@ -68,7 +68,7 @@ Operates a running system: landing, release management, maintenance.
 | Skill | Description |
 | --- | --- |
 | `cpn-merge` | Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and human approval gates, then land through the merge queue (rebase). |
-| `cpn-pi-transition` | Use when auditing or moving GitHub Project issues between Product Increment iterations, reconciling PI and release milestones, or preparing an end-of-PI release-management review in cloud-pi-native/console. |
+| `cpn-pi-transition` | Use when auditing or moving GitHub Project issues between Product Increment iterations, reconciling PI and release milestones, or preparing an end-of-PI release review. |
 | `cpn-release-notes` | Use when preparing, updating, or reviewing a human-readable dso-console release note for an RC or stable release. |
 | `cpn-release-patch` | Use when cutting a patch hotfix in this repo: the milestone's merged PRs are the backport set, duplicated onto the base tag with plain git. |
 | `sks-land` | Use when landing a target-org PR after reconciliation by sks-converge and review approval gates pass; closes the linked issue deliberately. |
@@ -80,7 +80,7 @@ Operates on code: the authoring family, the local code loop, and the GitHub revi
 
 | Skill | Description |
 | --- | --- |
-| `cpn-code-authoring` | Use when writing or reviewing domain code in cloud-pi-native/console: naming consensus, client-service verb vocabulary, layer discipline, fixture shape, and migration parity rules for apps/backend and nginx routing (references/migration-parity.md). |
+| `cpn-code-authoring` | Use when writing or reviewing domain code in cloud-pi-native/console: naming consensus, client-service verbs, layer discipline, fixture shape, migration parity for apps/backend and nginx routing. |
 | `cpn-commit` | Use when committing in this repo: conventional commit shape enforced by commitlint. |
 | `cpn-create-skill` | Use when creating, changing, evaluating, or standardizing a skill in cloud-pi-native/console, especially when its scope, Agent Skills structure, triggering, or comparative evidence must be defined. |
 | `cpn-dev` | Use when contributing to this repo: issue-first lifecycle, workspace isolation, quality gates, PR workflow, or local Playwright E2E testing. |
@@ -89,7 +89,8 @@ Operates on code: the authoring family, the local code loop, and the GitHub revi
 | `cpn-pr` | Use when drafting or revising pull request titles and descriptions, opening, updating or triaging a PR, rebasing its branch, or resolving pull request conflicts in this repo. |
 | `cpn-project` | Use when boarding an issue or PR on the Socle project or setting its Status to the real phase: runtime resolution of the board and field ids, onboarding, transitions, drift audit. |
 | `cpn-review` | Use when reviewing a PR or reconciling its review threads in this repo: ticket/Epic scope, documentation and downstream impact, French findings, DoD ledger, never merge. |
-| `cpn-triage` | Use when triaging issues or PRs in this repo, one item or the whole backlog: sweep untriaged items, assign every empty derivable field (type, labels, assignee, milestone, org fields), and requalify items whose evidence moved after triage. |
+| `cpn-test` | Use when running or interpreting the console test stack — unit, e2e, migration validation or the SonarQube gate — before pushing or on red CI. |
+| `cpn-triage` | Use when triaging issues or PRs in this repo, one item or the whole backlog: sweep untriaged items, fill every empty derivable field, and requalify items whose evidence moved after triage. |
 | `sks-commit` | Use when committing in a target-org repo: plain-English imperative titles and repo-enforced hooks such as gitlint or DCO win. |
 | `sks-converge` | Use when a jj stack needs restacking onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing. |
 | `sks-dev` | Use when running the local dev loop in a target org's repos: branching in a fresh jj workspace, push-to-origin, jj bookmark tracking, and landing via plain gh pr merge or direct push. |
@@ -116,6 +117,7 @@ Operates on information about work: planning, board loops, reporting, context, d
 
 | Skill | Description |
 | --- | --- |
+| `cpn-docs` | Use when editing cloud-pi-native docs repos or authoring ADRs. |
 | `cpn-iterate` | Use when running a board-driven work loop across cards: pull the next card, run the unit lifecycle, stop on empty active column, BLOCKED parking, or exhausted budget. |
 | `cpn-plan` | Use when planning a milestone from a goal: converge the direction, decompose into dependency-ordered units, fill the milestone with triaged, boarded issues and delivery dependencies. |
 | `cpn-wiki` | Use when editing the repository wiki: Home stays the index, one owner per page, direct push without PR, clone the .wiki.git remote first. |

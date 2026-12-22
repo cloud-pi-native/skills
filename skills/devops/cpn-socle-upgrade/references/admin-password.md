@@ -1,6 +1,6 @@
 # Mot de passe admin, scripts admin-tools et écritures Vault (§13-§16, §18)
 
-> Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `SKILL.md` indique le fichier qui porte chaque section.
+> Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `keycloak-bitnami.md` indique le fichier qui porte chaque section.
 
 À lire avant tout reset ou déblocage d'un compte admin, avant de lancer un script `admin-tools/*.yaml` qui écrit dans Vault, ou sur un `invalid_grant` / `403` du job de post-configuration.
 

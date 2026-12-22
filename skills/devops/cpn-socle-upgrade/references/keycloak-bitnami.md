@@ -1,11 +1,3 @@
----
-name: cpn-keycloak-bitnami-migration
-description: Use when migrating a socle Keycloak off the frozen Bitnami chart onto codecentric/keycloakx: chart port, 26.6→26.7 step, CNPG ownership handover, cutover, cleanup.
-license: Apache-2.0
-metadata:
-  version: '1.0.0'
----
-
 # Migration Keycloak — Bitnami (`keycloak`) → `keycloakx`
 
 Runbook adapté aux mécanismes réels de `socle` : rendu Ansible/Jinja, ApplicationSet
@@ -32,15 +24,15 @@ dans le values.yaml rendu de l'app `keycloak`), ce runbook ne s'applique pas tel
 
 ## Sections détaillées
 
-Les numéros de section (§N) sont communs au skill. Les sections conditionnelles vivent dans `references/` :
+Les numéros de section (§N) sont communs au runbook. Les sections conditionnelles vivent dans les fichiers voisins de `references/` :
 
 | Sections | Fichier | À lire quand |
 | --- | --- | --- |
-| §7 (récupération) | `references/cnpg-recovery.md` | le `Cluster` CNPG a été pruné malgré la règle du §7 |
-| §10-§12 | `references/post-cutover-cleanup.md` | pendant le nettoyage de la checklist du §9 : découplage `dsc.keycloak.*`, chemin Vault figé, RBAC du job |
-| §13-§16, §18 | `references/admin-password.md` | avant un reset de mot de passe admin, un script `admin-tools/*.yaml` qui écrit dans Vault, ou sur `invalid_grant` / `403` |
-| §17, §19 | `references/new-environment.md` | avant de démarrer sur un environnement sans aucune trace de keycloakx, ou sur une variable `dsc.*` indéfinie |
-| §20, §22 | `references/render-pipeline.md` | avant le phasage du §21 ou avant de lancer `install-gitops.yaml` en production |
+| §7 (récupération) | `cnpg-recovery.md` | le `Cluster` CNPG a été pruné malgré la règle du §7 |
+| §10-§12 | `post-cutover-cleanup.md` | pendant le nettoyage de la checklist du §9 : découplage `dsc.keycloak.*`, chemin Vault figé, RBAC du job |
+| §13-§16, §18 | `admin-password.md` | avant un reset de mot de passe admin, un script `admin-tools/*.yaml` qui écrit dans Vault, ou sur `invalid_grant` / `403` |
+| §17, §19 | `new-environment.md` | avant de démarrer sur un environnement sans aucune trace de keycloakx, ou sur une variable `dsc.*` indéfinie |
+| §20, §22 | `render-pipeline.md` | avant le phasage du §21 ou avant de lancer `install-gitops.yaml` en production |
 
 ## 1. Pré-requis avant de commencer sur un nouvel environnement
 
@@ -254,7 +246,7 @@ deuxième occurrence de se produire : un avertissement explicite de l'utilisateu
 
 ### Récupération
 
-Si l'incident se reproduit malgré tout : lire `references/cnpg-recovery.md` (restauration `mode: recovery`, chemins barman distincts, resynchronisation du mot de passe applicatif) avant toute autre action.
+Si l'incident se reproduit malgré tout : lire `cnpg-recovery.md` (restauration `mode: recovery`, chemins barman distincts, resynchronisation du mot de passe applicatif) avant toute autre action.
 
 ## 8. Le pont temporaire dans `template.yml`
 
@@ -320,8 +312,7 @@ sélectif** dans le clone local du repo GitOps rendu :
    `GITOPS_REPO_PATH` pointé sur le clone local du dépôt GitOps de l’environnement — le
    retrouver via `kubectl get dsc <name> -o jsonpath='{.spec.global.gitOps.repo.url}'` si
    pas déjà cloné). **Le rendu est lancé par l'utilisateur** : il exige `VAULT_INFRA_TOKEN`,
-   ne jamais le demander ni l'afficher — même règle que `cpn-gitlab-upgrade` et
-   `cpn-sonarqube-upgrade`. Rien n'est encore vivant, tout est dans le clone local.
+   ne jamais le demander ni l'afficher — règle commune du skill, corps de `SKILL.md`. Rien n'est encore vivant, tout est dans le clone local.
 2. **Phase 1** : committer/pousser uniquement les fichiers du chart
    (`envs/<dsc_name>/apps/keycloakx/*`) — **sans** le fichier `{{ dsc_name }}.json`
    (celui que le générateur `matrix` surveille, voir §20). Le chart atterrit dans le
@@ -344,14 +335,10 @@ sélectif** dans le clone local du repo GitOps rendu :
 - **Clés `extra*` du chart keycloakx en string brute** : un second fichier de values écrase le premier au lieu de s'y ajouter. Ne pas créer `10-proxy.j2` (§2).
 - **`mode`/`recovery` sous `cluster.cluster`** : ignorés silencieusement, le cluster repart en `initdb`. Ils sont au niveau du chart CNPG (§6), vérifier par `helm template`.
 - **Service renommé `<fullname>-http`** et certificat cert-manager orphelin à la bascule du nom (§5).
-- **Le mot de passe admin bootstrap se régénère à chaque déploiement complet** tant que le lookup n'est pas idempotent : le bug qui a coûté le plus de temps (§14, `references/admin-password.md`).
+- **Le mot de passe admin bootstrap se régénère à chaque déploiement complet** tant que le lookup n'est pas idempotent : le bug qui a coûté le plus de temps (§14, `admin-password.md`).
 - **Un avertissement de risque de l'utilisateur sur l'étape d'adoption** n'est levé que par lui, jamais par une analyse technique du moment (§7).
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed
-  throughout this skill; read first.
 - `cpn-maintenance` — the generic upgrade train (issue, rollback target,
   post-merge validation) this runbook plugs into.
-- `cpn-gitlab-upgrade`, `cpn-sonarqube-upgrade` — the other socle component
-  runbooks, same render → GitOps commit → Argo sync loop.

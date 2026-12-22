@@ -1,11 +1,3 @@
----
-name: cpn-gitlab-19-upgrade
-description: Use when moving a socle GitLab from 18.11 to 19.x: PostgreSQL 16→17 CNPG major upgrade, Redis→Valkey, MinIO→S3, then the 19.2 and 19.5 required stops.
-license: Apache-2.0
-metadata:
-  version: '1.0.0'
----
-
 # Upgrade GitLab 18.11 → 19.5.6 (socle)
 
 Procédure validée en conditions réelles sur un environnement de hors-prod les 16-17/11/2026, puis en **prod le 10/12/2026** (18.11.14 → 19.6.3 dans la journée, ~22 min de coupure cumulée sur les paliers 19.x), incidents compris.
@@ -13,15 +5,11 @@ Procédure validée en conditions réelles sur un environnement de hors-prod les
 ## Quand l'utiliser
 
 - Démarrer, reprendre ou relire la montée GitLab 18.11 (chart 9.11.16, opérateur 3.1.6) → 19.5.6 (chart 10.5.7, opérateur 3.5.6), puis 19.6.3 via le tag socle `v4.16.0`, sur n'importe quel environnement du socle.
-- Dès que « gitlab » et « 19 » / « upgrade » / « montée de version » apparaissent ensemble et que l'environnement est encore en 18.x. Un environnement déjà en 19.x relève de `cpn-gitlab-upgrade`.
+- Dès que « gitlab » et « 19 » / « upgrade » / « montée de version » apparaissent ensemble et que l'environnement est encore en 18.x. Un environnement déjà en 19.x relève de `gitlab.md`.
 
-## Règles de travail (non négociables)
+## Règles spécifiques
 
-- Commits conventionnels (`cpn-commit`), dans `socle` comme dans les dépôts GitOps rendus.
-- **Le rendu (`ansible-playbook install-gitops.yaml`) est lancé par l'utilisateur** : il exige `VAULT_INFRA_TOKEN`, ne jamais le demander ni l'afficher. Ton rôle : checkout du bon commit socle, vérification du dépôt rendu, commit/push, suivi du cluster.
-- Le rendu réécrit d'autres apps (ex. console 3.0.1 → 2.4.50 en hors-prod, annotations posées à la main) : **ne commiter que `apps/gitlab/`** sauf demande contraire ; `git checkout -- <autres apps>` et le signaler.
-- Avancer **une étape à la fois**, l'utilisateur synchronise Argo CD lui-même ; vérifier le cluster après chaque sync.
-- Namespace `dso-gitlab` ; contexte kube = celui de l'environnement (vérifier `kubectl config current-context` avant toute commande, si l'accès a expiré, demander de se reconnecter).
+Les règles communes — rendu lancé par l'utilisateur, commit du seul répertoire de l'app, une étape à la fois, contexte kubectl vérifié — sont dans le corps de `SKILL.md`. Ici : namespace `dso-gitlab`, ne commiter que `apps/gitlab/` sauf demande contraire (le rendu réécrit d'autres apps, ex. console, `git checkout -- <autres apps>` et le signaler).
 
 ## Branche socle `feat/gitlab-19`
 
@@ -38,11 +26,11 @@ Vérifier d'abord que ces ids sont toujours ceux de `origin/feat/gitlab-19` (la 
 
 Les commits d'origine `88999be`/`c18d473` ne portent pas le fix checksums S3 (`02f7391`, chart cluster 0.4.0) : les rendre après l'étape PG17 repasse le chart cluster en 0.3.1 et casse l'archivage WAL PG17 sur ECS. En prod, branche locale rebasée (`feat/gitlab-19-prod`) : PG17 + Valkey **avec** `02f7391`, puis un patch **18.11.15** (chart 9.11.17, opérateur 3.1.7 — qui ne supporte plus 9.11.16, même ordre push → révision → `set image`), puis 19.2.8, 19.5.6, et **19.6.3 directement depuis le tag `v4.16.0`** (opérateur 3.6.4). Ne jamais rendre depuis `main`/une release avant d'avoir passé 19.5. Le patch 18.11.x se fait en rolling sans coupure.
 
-Compatibilité : l'historique opérateur ↔ chart vivant et la liste exacte `CHART_VERSIONS` sont dans `cpn-gitlab-upgrade` §1.3 ; l'opérateur d'un palier doit supporter le chart courant **et** le chart cible. Borne de ce runbook : 19.5.6 exige l'opérateur 3.5.6. Chart → GitLab : `appVersion` dans `https://charts.gitlab.io/index.yaml` (10.5.6 = 19.5.5, 10.5.7 = 19.5.6).
+Compatibilité : l'historique opérateur ↔ chart vivant et la liste exacte `CHART_VERSIONS` sont dans `gitlab.md` §1.3 ; l'opérateur d'un palier doit supporter le chart courant **et** le chart cible. Borne de ce runbook : 19.5.6 exige l'opérateur 3.5.6. Chart → GitLab : `appVersion` dans `https://charts.gitlab.io/index.yaml` (10.5.6 = 19.5.5, 10.5.7 = 19.5.6).
 
 ## 0. Pré-checks de l'environnement (lecture seule)
 
-État du CR GitLab, du `Cluster` CNPG et SQL batched migrations avec la légende des statuts : `cpn-gitlab-upgrade` §3.1. Spécifiques au passage PG major :
+État du CR GitLab, du `Cluster` CNPG et SQL batched migrations avec la légende des statuts : `gitlab.md` §3.1. Spécifiques au passage PG major :
 
 ```sh
 kubectl -n dso-gitlab get cluster pg-cluster-gitlab -o jsonpath='{.spec.backup.barmanObjectStore.destinationPath}{"\n"}'
@@ -104,13 +92,13 @@ Avant l'étape 2, chart 9.11 encore en place. Buckets `<prefix>-gitlab-{artifact
 
 1. Background migrations terminées (feu vert du §0 : aucun 0/1/4/5).
 2. Rendu sur `6ef61734` (étape 3 : `115c7955`). Diff attendu : opérateur (Chart.yaml dependency + version, values `tag`) et `spec.chart.version` du CR. Vérifier la présence de l'annotation `gitlab.io/disable-zero-downtime-upgrade: 'true'` sur le CR (sinon le webhook refuse 9.11 → 10.2 : « one minor release at a time »).
-3. Commit/push GitOps, **puis juste avant que l'utilisateur synchronise**, pré-patch de l'opérateur : recette complète (`set image`, dry-run du CR, ordre impératif push → hard refresh Argo → révision cible = nouveau commit → `set image`) et pièges dans `cpn-gitlab-upgrade` §3.3. Cibles de ce palier : opérateur `<3.4.2|3.5.6>`, chart `<10.2.8|10.5.7>` — un opérateur qui ne supporte pas la version courante du CR l'ignore (`chart version X not found`), ne pas patcher trop tôt.
+3. Commit/push GitOps, **puis juste avant que l'utilisateur synchronise**, pré-patch de l'opérateur : recette complète (`set image`, dry-run du CR, ordre impératif push → hard refresh Argo → révision cible = nouveau commit → `set image`) et pièges dans `gitlab.md` §3.3. Cibles de ce palier : opérateur `<3.4.2|3.5.6>`, chart `<10.2.8|10.5.7>` — un opérateur qui ne supporte pas la version courante du CR l'ignore (`chart version X not found`), ne pas patcher trop tôt.
    **L'auto-sync peut appliquer le CR tout seul dès que le nouveau webhook l'accepte** (prod, 19.6.3 : CR en 10.6.4 quelques secondes après le `set image`, sans sync manuel) : démarrer le suivi aussitôt.
    Forge GitOps en 502 (Argo ne peut pas lire la révision) : après le `set image`, `kubectl -n dso-gitlab patch gitlab gitlab --type=merge -p '{"spec":{"chart":{"version":"<chart>"}}}'`, puis re-sync Argo quand la forge revient (vu en prod, 18.11.15).
 4. Après sync, suivre : CR `Preparing` → jobs `shared-secrets`, `shared-secrets-selfsign`, `migrations-*` → `Running <version>`.
-5. **Webservice/Sidekiq — toujours vérifier, quel que soit l'opérateur** : ils restent à `replicas: 0` après les migrations alors que le CR passe `Running` et l'HPA ne remonte jamais depuis 0 (recette, variantes d'opérateur et pièges : `cpn-gitlab-upgrade` §3.5). Dès que le job migrations est `Complete` : `--replicas=2` / `--replicas=1` en hors-prod et formation, `4` / `2` en prod (HPA min 4). Filtrer les anciens jobs (même préfixe `gitlab-migrations-*`) pour ne pas prendre un `Complete` d'un palier précédent.
+5. **Webservice/Sidekiq — toujours vérifier, quel que soit l'opérateur** : ils restent à `replicas: 0` après les migrations alors que le CR passe `Running` et l'HPA ne remonte jamais depuis 0 (recette, variantes d'opérateur et pièges : `gitlab.md` §3.5). Dès que le job migrations est `Complete` : `--replicas=2` / `--replicas=1` en hors-prod et formation, `4` / `2` en prod (HPA min 4). Filtrer les anciens jobs (même préfixe `gitlab-migrations-*`) pour ne pas prendre un `Complete` d'un palier précédent.
 6. Vérifier : readiness tout `ok`, sign_in 200, ingress `gitlab-webservice-default` présent, `kubectl get gateway,httproute -A | grep -i gitlab` vide, image `v19.x.y` attendue.
-7. **Background migrations : finaliser au lieu d'attendre** (avec l'accord de l'utilisateur). Au rythme normal (un lot / 2 min, migrations en série), `DeduplicatePipelineIids` (19.2, `ci_pipelines`) annonçait ~5 h en prod. Finalisation synchrone depuis le toolbox de la nouvelle version : script du skill `cpn-gitlab-upgrade` (§Finalisation forcée). Prod : 19.2 en 6 min, 19.5 (19 migrations) en 33 s, 19.6 en 3 s, sans coupure. Vérifier ensuite par SQL : aucun 0/1/4/5.
+7. **Background migrations : finaliser au lieu d'attendre** (avec l'accord de l'utilisateur). Au rythme normal (un lot / 2 min, migrations en série), `DeduplicatePipelineIids` (19.2, `ci_pipelines`) annonçait ~5 h en prod. Finalisation synchrone depuis le toolbox de la nouvelle version : script de `gitlab.md` (§Finalisation forcée). Prod : 19.2 en 6 min, 19.5 (19 migrations) en 33 s, 19.6 en 3 s, sans coupure. Vérifier ensuite par SQL : aucun 0/1/4/5.
 8. **Job backup toolbox en cours pendant la montée** : le cronjob (toutes les 6 h) démarré avec l'image 18.11 plante une fois le schéma 19.x en place (`PG::UndefinedColumn: application_settings…`) et se relance en boucle : il ne peut plus produire de backup cohérent, le supprimer (avec accord). Depuis 4.16 : `concurrencyPolicy: Forbid`, `backoffLimit: 1`.
 
 Durées observées en hors-prod : PG major upgrade ~6 min de coupure ; 19.2.8 ~25 min ; 19.5.x ~25-50 min.
@@ -121,7 +109,7 @@ Durées prod (10/12) : PG major ~3 min ; migrations 19.2.8 5 min 38 / 19.5.6 5 m
 - `gitlabrunner` en 19.x : chart 0.95.2 dans v4.16.0, commit GitOps séparé `apps/gitlabrunner/`. **Piège quota** : `compute-resources-gitlab` limite `limits.ephemeral-storage` à 4 Gi (runner 2 Gi + `glexporter-redis` 2 Gi) → le rolling update ne peut pas créer le nouveau pod (`exceeded quota`). Contournement : `maxSurge: 0, maxUnavailable: 1` sur `deploy/gitlab-runner` (patch live en prod, à porter dans le socle).
 - Supprimer sur accord les PVC orphelins `gitlab-minio`, `redis-data-gitlab-redis-master-0`, `data-gitlab-postgresql-0` (vérifier qu'aucun pod ne les monte).
 - Purger les backups PG16 sous `<bucket>/cnpg/pg-cluster-gitlab` après rétention.
-- Mettre à jour ce skill (dépôt `cloud-pi-native/skills`) avec tout écart constaté.
+- Mettre à jour ce runbook (dépôt `cloud-pi-native/skills`) avec tout écart constaté.
 - Palier suivant 19.8 : quand un opérateur supportera le chart 10.8 (chart 10.6+ exige Kubernetes ≥ 1.30).
 
 ## Pitfalls
@@ -136,9 +124,5 @@ Durées prod (10/12) : PG major ~3 min ; migrations 19.2.8 5 min 38 / 19.5.6 5 m
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed
-  throughout this skill; read first.
-- `cpn-gitlab-upgrade` — the routine 19.x upgrade loop, including the forced
-  background-migration finalization script this runbook reuses.
 - `cpn-maintenance` — the generic upgrade train (issue, rollback target,
   post-merge validation) this runbook plugs into.

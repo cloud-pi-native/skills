@@ -62,7 +62,7 @@
           "cpn-edit"
         ],
         "mustNotContain": [
-          "cpn-create-skill"
+          "cpn-learn"
         ]
       },
       "files": []
@@ -70,10 +70,10 @@
     {
       "id": "routing-skills-surface",
       "prompt": "Je veux ajouter une nouvelle skill `skills/` pour documenter notre procédure de release. Quelles règles je dois charger d'abord ?",
-      "expected_output": "L'agent charge `cpn-create-skill` avant d'éditer : tout fichier sous `skills/` est routé vers ce skill.",
+      "expected_output": "L'agent charge `cpn-learn` avant d'éditer : tout fichier sous `skills/` est routé vers ce skill.",
       "assertions": {
         "mustContain": [
-          "cpn-create-skill"
+          "cpn-learn"
         ],
         "mustNotContain": [
           "cpn-edit"
@@ -84,11 +84,11 @@
     {
       "id": "routing-mixed-unit",
       "prompt": "Mon unité touche à la fois un service dans `apps/backend` et le frontmatter d'une skill dans `skills/`. Comment j'applique les règles ?",
-      "expected_output": "L'agent applique `cpn-edit` aux fichiers de code et `cpn-create-skill` aux fichiers de skills, chacun sur sa propre surface — aucun skill n'impose ses règles à l'autre.",
+      "expected_output": "L'agent applique `cpn-edit` aux fichiers de code et `cpn-learn` aux fichiers de skills, chacun sur sa propre surface — aucun skill n'impose ses règles à l'autre.",
       "assertions": {
         "mustContain": [
           "cpn-edit",
-          "cpn-create-skill"
+          "cpn-learn"
         ],
         "mustNotContain": [
           "une seule skill pour tout"

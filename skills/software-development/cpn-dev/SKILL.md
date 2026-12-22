@@ -79,7 +79,7 @@ being edited and load it before editing:
 | Edited surface                                              | Skill              |
 | ----------------------------------------------------------- | ------------------ |
 | `apps/backend`, `packages/shared`, nginx routing      | `cpn-edit` |
-| Any file under `skills/`                            | `cpn-create-skill` |
+| Any file under `skills/`                            | `cpn-learn` |
 
 A unit that mixes both surfaces (code and skills) applies the two rule sets
 on their own files — no skill applies another's rules.

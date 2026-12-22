@@ -1,6 +1,6 @@
 # Ce que le rendu déclenche vraiment (§20, §22)
 
-> Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `SKILL.md` indique le fichier qui porte chaque section.
+> Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `keycloak-bitnami.md` indique le fichier qui porte chaque section.
 
 À lire avant le phasage du §21, ou avant de lancer `install-gitops.yaml` (même partiellement via `--tags`) sur un environnement de production.
 

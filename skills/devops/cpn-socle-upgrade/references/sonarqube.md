@@ -1,11 +1,3 @@
----
-name: cpn-sonarqube-upgrade
-description: Use when upgrading a socle SonarQube Community Build via sonarqube.chartVersion, one step at a time, or when its pod crashloops after a restart (JMX agent download).
-license: Apache-2.0
-metadata:
-  version: '1.0.0'
----
-
 # Upgrade SonarQube Community Build (socle)
 
 Référence fonctionnelle : `docs/sonarqube.md` du dépôt `cloud-pi-native/socle`
@@ -21,22 +13,9 @@ le déroulé opérationnel et les incidents vus lors des montées 24.12 → 26.1
 - Diagnostiquer un pod SonarQube qui ne démarre plus, notamment en
   CrashLoopBackOff après un simple redémarrage.
 
-## Règles de travail (non négociables)
+## Règles spécifiques
 
-- Commits conventionnels (`cpn-commit`), dans `socle` comme dans les dépôts
-  GitOps rendus.
-- **Le rendu (`ansible-playbook install-gitops.yaml -t apps-files`) est lancé
-  par l'utilisateur** (exige `VAULT_INFRA_TOKEN`, ne jamais le demander ni
-  l'afficher).
-- **Ne jamais éditer à la main les fichiers rendus**
-  (`apps/sonarqube/values.yaml`, `Chart.yaml`) : toute modification passe par
-  la DSC ou les templates du socle, puis un rendu.
-- Le rendu réécrit d'autres apps : **ne commiter que `apps/sonarqube/`**
-  (+ `apps/global/templates/dsc.yaml` si modifié), `git checkout -- <autres
-  apps>` et le signaler.
-- Une étape du chemin à la fois ; l'utilisateur synchronise Argo CD, vérifier
-  le cluster après chaque sync. Namespace `dso-sonarqube`, vérifier
-  `kubectl config current-context` avant toute commande.
+Les règles communes — rendu lancé par l'utilisateur, commit du seul répertoire de l'app, une étape à la fois, contexte kubectl vérifié — sont dans le corps de `SKILL.md`. Ici : rendu avec `-t apps-files` ; ne jamais éditer à la main les fichiers rendus (`apps/sonarqube/values.yaml`, `Chart.yaml`) — toute modification passe par la DSC ou les templates du socle puis un rendu ; commit de `apps/sonarqube/` (+ `apps/global/templates/dsc.yaml` si modifié) ; namespace `dso-sonarqube`.
 
 ## 1. Chemin et versions
 
@@ -146,14 +125,10 @@ Elasticsearch (`emptyDir`) sont reconstruites au redémarrage.
 
 ## Après
 
-- Mettre à jour `docs/sonarqube.md` (socle) et ce skill (dépôt
+- Mettre à jour `docs/sonarqube.md` (socle) et ce runbook (dépôt
   `cloud-pi-native/skills`) avec toute nouvelle série de chart ou incident.
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed
-  throughout this skill; read first.
 - `cpn-maintenance` — the generic upgrade train (issue, rollback target,
   post-merge validation) this runbook plugs into.
-- `cpn-gitlab-upgrade`, `cpn-keycloak-bitnami-migration` — the other socle
-  component runbooks, same render → GitOps commit → Argo sync loop.

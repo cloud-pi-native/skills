@@ -55,16 +55,6 @@
       "path": "skills/software-development/cpn-edit"
     },
     {
-      "name": "cpn-gitlab-19-upgrade",
-      "description": "Use when moving a socle GitLab from 18.11 to 19.x: PostgreSQL 16→17 CNPG major upgrade, Redis→Valkey, MinIO→S3, then the 19.2 and 19.5 required stops.",
-      "path": "skills/devops/cpn-gitlab-19-upgrade"
-    },
-    {
-      "name": "cpn-gitlab-upgrade",
-      "description": "Use when bumping or rolling out a routine socle GitLab upgrade within 19.x: chart/operator pair, releases.yaml, operator pre-patch, migrations, webservice/sidekiq scale-up.",
-      "path": "skills/devops/cpn-gitlab-upgrade"
-    },
-    {
       "name": "cpn-issue",
       "description": "Use when drafting or revising issue titles and descriptions, opening, triaging, or closing an issue in this repo, including epics and their GitHub sub-issues.",
       "path": "skills/software-development/cpn-issue"
@@ -78,11 +68,6 @@
       "name": "cpn-iterate",
       "description": "Use when running a board-driven work loop across cards: pull the next card, run the unit lifecycle, stop on empty active column, BLOCKED parking, or exhausted budget.",
       "path": "skills/productivity/cpn-iterate"
-    },
-    {
-      "name": "cpn-keycloak-bitnami-migration",
-      "description": "Use when migrating a socle Keycloak off the frozen Bitnami chart onto codecentric/keycloakx: chart port, 26.6→26.7 step, CNPG ownership handover, cutover, cleanup.",
-      "path": "skills/devops/cpn-keycloak-bitnami-migration"
     },
     {
       "name": "cpn-learn",
@@ -140,9 +125,9 @@
       "path": "skills/software-development/cpn-review"
     },
     {
-      "name": "cpn-sonarqube-upgrade",
-      "description": "Use when upgrading a socle SonarQube Community Build via sonarqube.chartVersion, one step at a time, or when its pod crashloops after a restart (JMX agent download).",
-      "path": "skills/devops/cpn-sonarqube-upgrade"
+      "name": "cpn-socle-upgrade",
+      "description": "Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x bumps, Keycloak Bitnami→keycloakx migration, SonarQube Community Build, through the socle render → GitOps → Argo CD loop.",
+      "path": "skills/devops/cpn-socle-upgrade"
     },
     {
       "name": "cpn-swarm",

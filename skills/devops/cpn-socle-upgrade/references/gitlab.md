@@ -1,16 +1,8 @@
----
-name: cpn-gitlab-upgrade
-description: Use when bumping or rolling out a routine socle GitLab upgrade within 19.x: chart/operator pair, releases.yaml, operator pre-patch, migrations, webservice/sidekiq scale-up.
-license: Apache-2.0
-metadata:
-  version: '1.0.0'
----
-
 # Upgrade GitLab (socle, palier courant)
 
 Extrait des montées 19.2.8 → 19.5.6 → 19.6.x (branches `feat/gitlab-19`,
 `feat/gitlab-19.6`). Un environnement encore en 18.x passe d'abord par le
-skill `cpn-gitlab-19-upgrade` (PG17, Valkey, MinIO→S3).
+runbook `gitlab-19.md` (PG17, Valkey, MinIO→S3).
 
 ## Quand l'utiliser
 
@@ -22,20 +14,9 @@ skill `cpn-gitlab-19-upgrade` (PG17, Valkey, MinIO→S3).
 - Dérouler la montée sur un environnement : migrations, pré-patch de
   l'opérateur, remontée de webservice/sidekiq.
 
-## Règles de travail (non négociables)
+## Règles spécifiques
 
-- Commits conventionnels (`cpn-commit`). Style :
-  `feat(gitlab): upgrade to GitLab X.Y.Z (chart A.B.C, operator D.E.F)` +
-  corps expliquant contraintes de compatibilité et renommages.
-- Une branche `feat/gitlab-X.Y` depuis `main`.
-- **Le rendu (`ansible-playbook install-gitops.yaml`) est lancé par
-  l'utilisateur** (exige `VAULT_INFRA_TOKEN`, ne jamais le demander ni
-  l'afficher).
-- Le rendu réécrit d'autres apps : **ne commiter que `apps/gitlab/`** dans le
-  dépôt GitOps, `git checkout -- <autres apps>` et le signaler.
-- L'utilisateur synchronise Argo CD ; vérifier le cluster après chaque sync.
-  Namespace `dso-gitlab`, vérifier `kubectl config current-context` avant
-  toute commande (accès expiré → demander de se reconnecter).
+Les règles communes — rendu lancé par l'utilisateur, commit du seul répertoire de l'app, une étape à la fois, contexte kubectl vérifié — sont dans le corps de `SKILL.md`. Ici : branche `feat/gitlab-X.Y` depuis `main` ; commits conventionnels style `feat(gitlab): upgrade to GitLab X.Y.Z (chart A.B.C, operator D.E.F)` + corps expliquant contraintes de compatibilité et renommages ; commit de `apps/gitlab/` seul ; namespace `dso-gitlab`.
 
 ## 1. Choisir les versions
 
@@ -62,8 +43,8 @@ skill `cpn-gitlab-19-upgrade` (PG17, Valkey, MinIO→S3).
    - 3.6.1 → 10.4.11/10.5.9/10.6.1 ;
    - 3.6.3 → 10.4.13/10.5.11/10.6.3 (plus 10.6.1 : 10.6.1 → 10.6.3 impose le
      swap opérateur dans la foulée du sync) ;
-   - 3.6.4 → 10.4.14/10.5.12/10.6.4 (prod 09/12 : 10.6.1 → 10.6.4 directement
-     avec 3.6.1 → 3.6.4, ordre §3.3 respecté, sans incident) ;
+   - 3.6.4 → 10.4.14/10.5.12/10.6.4 (hors-prod 09/12 : 10.6.1 → 10.6.4
+     directement avec 3.6.1 → 3.6.4, ordre §3.3 respecté, sans incident) ;
    - 3.6.5 → 10.4.15/10.5.13/10.6.5 (plus 10.6.4 ; 16/12 en hors-prod,
      formation et prod : 10.6.4 → 10.6.5 avec swap opérateur juste après que
      le commit est devenu la cible Argo, sans incident).
@@ -224,11 +205,9 @@ Vérifier ensuite par SQL : aucun 0/1/4/5.
 
 - Hors-prod : 19.2.8 ~25 min ; 19.5.x ~25-50 min ; 19.6.1→19.6.2 ~25 min
   (sync → sidekiq prêt), coupure ~15 min.
-- Prod 10/12 (18.11.15 → 19.2.8 → 19.5.6 → 19.6.3) : migrations
-  5 min 38 / 5 min 35 / 4 min 10, coupures 8 / 8,5 / 6 min, webservice 4 +
-  sidekiq 2 remontés à la main à chaque palier.
-- Prod 19.6.1→19.6.3 : migrations ~5 min, webservice/sidekiq remontés à la
-  main, prêts 6 min après le scale ; coupure ~11 min.
+- Hors-prod 19.6.1→19.6.3 : migrations ~5 min, webservice/sidekiq remontés à
+  la main, prêts 6 min après le scale ; coupure ~11 min. Le record prod 10/12
+  vit dans `gitlab-19.md`.
 - 19.6.3→19.6.4 (16/12, opérateur 3.6.5) : hors-prod migrations 8 min 25,
   webservice/sidekiq recréés seuls ; formation migrations ~8 min,
   webservice/sidekiq laissés à 0 et remontés à la main, coupure ~17 min ;
@@ -269,14 +248,10 @@ présent, image `v<version>` attendue, pas de pods KAS.
   `spec.gitlabrunner.chartVersion`, commit séparé `feat(gitlabrunner): ...`).
 - Rappeler à l'utilisateur de réactiver les runners s'ils ont été mis en
   pause.
-- Mettre à jour ce skill (dépôt `cloud-pi-native/skills`) avec les nouvelles
+- Mettre à jour ce runbook (dépôt `cloud-pi-native/skills`) avec les nouvelles
   compatibilités opérateur/chart et tout incident.
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed
-  throughout this skill; read first.
-- `cpn-gitlab-19-upgrade` — the 18.11 → 19.x path (PostgreSQL 17, Valkey,
-  MinIO → S3) to run first on an environment still on 18.x.
 - `cpn-maintenance` — the generic upgrade train (issue, rollback target,
   post-merge validation) this runbook plugs into.

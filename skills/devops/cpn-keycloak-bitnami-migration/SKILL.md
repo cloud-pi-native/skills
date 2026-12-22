@@ -318,8 +318,10 @@ sélectif** dans le clone local du repo GitOps rendu :
 
 1. Rendre tout localement (`ansible-playbook install-gitops.yaml`, avec
    `GITOPS_REPO_PATH` pointé sur le clone local du dépôt GitOps de l’environnement — le
-   retrouver via `kubectl get dsc <name> -o jsonpath='{.spec.global.gitOps.repo}'` si
-   pas déjà cloné). Rien n'est encore vivant, tout est dans le clone local.
+   retrouver via `kubectl get dsc <name> -o jsonpath='{.spec.global.gitOps.repo.url}'` si
+   pas déjà cloné). **Le rendu est lancé par l'utilisateur** : il exige `VAULT_INFRA_TOKEN`,
+   ne jamais le demander ni l'afficher — même règle que `cpn-gitlab-upgrade` et
+   `cpn-sonarqube-upgrade`. Rien n'est encore vivant, tout est dans le clone local.
 2. **Phase 1** : committer/pousser uniquement les fichiers du chart
    (`envs/<dsc_name>/apps/keycloakx/*`) — **sans** le fichier `{{ dsc_name }}.json`
    (celui que le générateur `matrix` surveille, voir §20). Le chart atterrit dans le

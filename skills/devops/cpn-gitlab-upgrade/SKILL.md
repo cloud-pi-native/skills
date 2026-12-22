@@ -62,8 +62,8 @@ skill `cpn-gitlab-19-upgrade` (PG17, Valkey, MinIO→S3).
    - 3.6.1 → 10.4.11/10.5.9/10.6.1 ;
    - 3.6.3 → 10.4.13/10.5.11/10.6.3 (plus 10.6.1 : 10.6.1 → 10.6.3 impose le
      swap opérateur dans la foulée du sync) ;
-   - 3.6.4 → 10.4.14/10.5.12/10.6.4 (prod 09/12 : 10.6.1 → 10.6.4 directement
-     avec 3.6.1 → 3.6.4, ordre §3.3 respecté, sans incident) ;
+   - 3.6.4 → 10.4.14/10.5.12/10.6.4 (hors-prod 09/12 : 10.6.1 → 10.6.4
+     directement avec 3.6.1 → 3.6.4, ordre §3.3 respecté, sans incident) ;
    - 3.6.5 → 10.4.15/10.5.13/10.6.5 (plus 10.6.4 ; 16/12 en hors-prod,
      formation et prod : 10.6.4 → 10.6.5 avec swap opérateur juste après que
      le commit est devenu la cible Argo, sans incident).
@@ -224,11 +224,9 @@ Vérifier ensuite par SQL : aucun 0/1/4/5.
 
 - Hors-prod : 19.2.8 ~25 min ; 19.5.x ~25-50 min ; 19.6.1→19.6.2 ~25 min
   (sync → sidekiq prêt), coupure ~15 min.
-- Prod 10/12 (18.11.15 → 19.2.8 → 19.5.6 → 19.6.3) : migrations
-  5 min 38 / 5 min 35 / 4 min 10, coupures 8 / 8,5 / 6 min, webservice 4 +
-  sidekiq 2 remontés à la main à chaque palier.
-- Prod 19.6.1→19.6.3 : migrations ~5 min, webservice/sidekiq remontés à la
-  main, prêts 6 min après le scale ; coupure ~11 min.
+- Hors-prod 19.6.1→19.6.3 : migrations ~5 min, webservice/sidekiq remontés à
+  la main, prêts 6 min après le scale ; coupure ~11 min. Le record prod 10/12
+  vit dans `cpn-gitlab-19-upgrade`.
 - 19.6.3→19.6.4 (16/12, opérateur 3.6.5) : hors-prod migrations 8 min 25,
   webservice/sidekiq recréés seuls ; formation migrations ~8 min,
   webservice/sidekiq laissés à 0 et remontés à la main, coupure ~17 min ;

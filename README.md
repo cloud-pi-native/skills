@@ -108,19 +108,16 @@ point into them.
 
 ### Devops
 
-Operates a running system: landing, release management, maintenance, and the socle component upgrade runbooks (GitLab, Keycloak, SonarQube).
+Operates a running system: landing, release management, maintenance, and the socle component upgrade runbook.
 
 | Skill | Description |
 | --- | --- |
-| `cpn-gitlab-19-upgrade` | Use when moving a socle GitLab from 18.11 to 19.x: PostgreSQL 16→17 CNPG major upgrade, Redis→Valkey, MinIO→S3, then the 19.2 and 19.5 required stops. |
-| `cpn-gitlab-upgrade` | Use when bumping or rolling out a routine socle GitLab upgrade within 19.x: chart/operator pair, releases.yaml, operator pre-patch, migrations, webservice/sidekiq scale-up. |
-| `cpn-keycloak-bitnami-migration` | Use when migrating a socle Keycloak off the frozen Bitnami chart onto codecentric/keycloakx: chart port, 26.6→26.7 step, CNPG ownership handover, cutover, cleanup. |
 | `cpn-maintenance` | Use when maintaining the org's repos, fleet, and runtimes: renovate and language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land → post-merge validation loop. |
 | `cpn-merge` | Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and human approval gates, then land through the merge queue (rebase). |
 | `cpn-pi-transition` | Use when auditing or moving GitHub Project issues between Product Increment iterations, reconciling PI and release milestones, or preparing an end-of-PI release review. |
 | `cpn-release-notes` | Use when preparing, updating, or reviewing a human-readable dso-console release note for an RC or stable release. |
 | `cpn-release-patch` | Use when cutting a patch hotfix in this repo: the milestone's merged PRs are the backport set, duplicated onto the base tag with plain git. |
-| `cpn-sonarqube-upgrade` | Use when upgrading a socle SonarQube Community Build via sonarqube.chartVersion, one step at a time, or when its pod crashloops after a restart (JMX agent download). |
+| `cpn-socle-upgrade` | Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x bumps, Keycloak Bitnami→keycloakx migration, SonarQube Community Build, through the socle render → GitOps → Argo CD loop. |
 
 ### Software development
 

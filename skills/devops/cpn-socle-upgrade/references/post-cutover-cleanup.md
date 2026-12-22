@@ -1,6 +1,6 @@
 # Découplage post-bascule : `dsc.keycloak.*`, chemin Vault, RBAC (§10-§12)
 
-> Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `SKILL.md` indique le fichier qui porte chaque section.
+> Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `keycloak-bitnami.md` indique le fichier qui porte chaque section.
 
 À lire pendant le nettoyage qui suit la bascule (checklist du §9) : repointer `dsc.keycloak.*` vers `dsc.keycloakx.*`, corriger les chemins Vault figés et le RBAC du job de post-configuration.
 

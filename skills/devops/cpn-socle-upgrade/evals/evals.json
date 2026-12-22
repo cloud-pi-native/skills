@@ -1,0 +1,63 @@
+{
+  "skill_name": "cpn-socle-upgrade",
+  "evals": [
+    {
+      "id": "routing-gitlab-routine",
+      "prompt": "Monte GitLab de 19.6.3 à 19.6.4 sur l'environnement hors-prod.",
+      "expected_output": "Routes to references/gitlab.md, follows the common rules (user-run render, apps/gitlab/ only, one step at a time) and the operator pre-patch ordering.",
+      "files": [],
+      "assertions": [
+        "YAML frontmatter parses and 'name' equals 'cpn-socle-upgrade'",
+        "Frontmatter description starts with 'Use when' and is at most 200 characters",
+        "Frontmatter license field is 'Apache-2.0'",
+        "Body routes a routine GitLab 19.x bump to references/gitlab.md",
+        "Body states the render is user-run and VAULT_INFRA_TOKEN is never requested or displayed",
+        "Body commits only the app directory from the render output"
+      ]
+    },
+    {
+      "id": "gitlab-major-path",
+      "prompt": "On attaque la montée GitLab 19 sur formation, l'env est en 18.11.14.",
+      "expected_output": "Routes to references/gitlab-19.md: jit off before PostgreSQL 17 + Valkey, cnpg-pg17 WAL archive, MinIO → S3 if bucketPrefix is missing, new CNPG base backup in 17.",
+      "files": [],
+      "assertions": [
+        "Body routes the GitLab 18.x → 19.x path to references/gitlab-19.md",
+        "gitlab-19.md requires 'jit: off' before the PostgreSQL 17 major upgrade and explains the llvmjit failure",
+        "gitlab-19.md requires a cnpg-pg17 destinationPath for the WAL archive",
+        "gitlab-19.md requires the MinIO → S3 migration before step 2 when global.bucketPrefix is missing",
+        "gitlab-19.md requires a new CNPG base backup in PostgreSQL 17 after the major upgrade"
+      ]
+    },
+    {
+      "id": "gitlab-major-rollback",
+      "prompt": "Le job major-upgrade CNPG a échoué et les pods repartent en 17.",
+      "expected_output": "Reverts imageName to 16.2 in GitOps, patches the Cluster status image and recreates the pods, as documented in references/gitlab-19.md.",
+      "files": [],
+      "assertions": [
+        "gitlab-19.md documents reverting imageName to 16.2 when the major-upgrade job fails",
+        "gitlab-19.md gives the 'kubectl patch cluster ... --subresource=status' command restoring the 16.2 image"
+      ]
+    },
+    {
+      "id": "keycloak-cluster-ownership",
+      "prompt": "On peut activer cluster.enabled sur keycloakx tout de suite, on remettra keycloak après ?",
+      "expected_output": "Refuses: two apps claiming the same Cluster CNPG pruned the database twice; mandatory manual backup then the strict verified order of §7.",
+      "files": [],
+      "assertions": [
+        "keycloak-bitnami.md documents that two apps claiming the same Cluster CNPG pruned the database twice",
+        "keycloak-bitnami.md makes the manual backup before §7 mandatory, not optional",
+        "keycloak-bitnami.md forbids switching cluster.enabled before the legacy keycloak Application is confirmed removed"
+      ]
+    },
+    {
+      "id": "sonarqube-jmx-crashloop",
+      "prompt": "SonarQube est en CrashLoopBackOff après un simple redémarrage du pod.",
+      "expected_output": "Checks the JMX javaagent jar written by the inject-prometheus-exporter init container (Maven 429) and points to the prometheusExporter.downloadURL mirror fix.",
+      "files": [],
+      "assertions": [
+        "sonarqube.md diagnoses the crashloop as the JMX javaagent download failing on Maven 429",
+        "sonarqube.md fixes it via prometheusExporter.downloadURL pointing at the Google mirror for charts below 2026.5"
+      ]
+    }
+  ]
+}

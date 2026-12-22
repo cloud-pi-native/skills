@@ -1,6 +1,6 @@
 # Récupération après perte du `Cluster` CNPG (§7)
 
-> Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `SKILL.md` indique le fichier qui porte chaque section.
+> Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `keycloak-bitnami.md` indique le fichier qui porte chaque section.
 
 À lire uniquement si l'incident du §7 (prune du `Cluster` CNPG pendant l'adoption) s'est produit malgré la règle et le backup manuel obligatoire.
 

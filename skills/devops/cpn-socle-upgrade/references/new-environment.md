@@ -1,6 +1,6 @@
 # Démarrer sur un nouvel environnement depuis `main` (§17, §19)
 
-> Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `SKILL.md` indique le fichier qui porte chaque section.
+> Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `keycloak-bitnami.md` indique le fichier qui porte chaque section.
 
 À lire avant de porter keycloakx sur un environnement qui n'en a encore aucune trace, ou pour diagnostiquer une variable `dsc.*` indéfinie au rendu.
 

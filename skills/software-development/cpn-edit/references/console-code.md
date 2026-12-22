@@ -153,5 +153,5 @@ Playwright E2E needs Docker and is judged in CI, not locally.
 
 ## See also
 
-`cpn-create-skill` (authoring this skill's format) · `cpn-commit` · `cpn-pr` ·
+`cpn-learn` (authoring this skill's format) · `cpn-commit` · `cpn-pr` ·
 `cpn-review` (applying these rules in review).

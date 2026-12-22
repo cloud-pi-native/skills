@@ -11,7 +11,7 @@ its own directory under `skills/<category>/<name>/` with a `SKILL.md`.
 Five fixed categories:
 
 - `skills/devops/` — operates a running system: landing, release management, patch backports, maintenance
-- `skills/software-development/` — operates on code: the authoring family (`cpn-create-skill`, `cpn-edit`), the local code loop (`cpn-dev`, `cpn-commit`, `cpn-delegate`) and the GitHub review loop (`cpn-issue`, `cpn-pr`, `cpn-review`, `cpn-discussion`, `cpn-triage`, `cpn-merge`)
+- `skills/software-development/` — operates on code: the authoring family (`cpn-learn`, `cpn-edit`), the local code loop (`cpn-dev`, `cpn-commit`, `cpn-delegate`) and the GitHub review loop (`cpn-issue`, `cpn-pr`, `cpn-review`, `cpn-discussion`, `cpn-triage`, `cpn-merge`)
 - `skills/security/` — the audit family (`cpn-audit` and its surfaces)
 - `skills/productivity/` — operates on information about work: planning, board loops, reporting, context, docs, wiki
 - `skills/autonomous-ai-agents/` — agent orchestration and substrate

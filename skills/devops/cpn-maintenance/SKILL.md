@@ -280,3 +280,6 @@ section.
 - `cpn-issue`, `cpn-pr`, `cpn-merge` — the train each phase delegates to.
 - `cpn-project` — the tracking surface the phases mirror.
 - `cpn-audit` — the surface that finds maintenance work.
+- `cpn-gitlab-19-upgrade`, `cpn-gitlab-upgrade`, `cpn-keycloak-bitnami-migration`,
+  `cpn-sonarqube-upgrade` — the socle component upgrade runbooks; this skill
+  owns the train around them, the runbooks own the per-component mechanics.

@@ -1,7 +1,9 @@
 ---
 name: cpn-doc
-description:
-  "Use when documenting a cloud-pi-native project: canonical docs/ and documentation repos (fiches, ADRs) under PR, and the repo wiki as index (enable it, keep Home.md current, direct push)."
+description: >-
+  Use when documenting a cloud-pi-native project: canonical docs/ and
+  documentation repos (fiches, ADRs) under PR, and the repo wiki as index
+  (enable it, keep Home.md current, direct push).
 license: Apache-2.0
 metadata:
   version: 0.1.0

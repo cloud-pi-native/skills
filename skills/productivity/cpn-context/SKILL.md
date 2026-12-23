@@ -1,9 +1,9 @@
 ---
 name: cpn-context
-description:
-  "Use when working in a cloud-pi-native's repos or operating the agent harness
-  (any harness — Hermes, Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment
-  facts, and harness references."
+description: >-
+  Use when working in a cloud-pi-native's repos or operating the agent harness
+  (any harness — Hermes, Mistral Vibe, AutoClaw, dsh): the ecosystem map,
+  environment facts, and harness references.
 version: 0.3.4
 author: Automata
 license: Apache-2.0

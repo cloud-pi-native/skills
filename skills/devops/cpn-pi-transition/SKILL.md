@@ -1,9 +1,9 @@
 ---
 name: cpn-pi-transition
-description:
-  "Use when auditing or moving GitHub Project issues between Product
-  Increment iterations, reconciling PI and release milestones, or
-  preparing an end-of-PI release review."
+description: >-
+  Use when auditing or moving GitHub Project issues between Product Increment
+  iterations, reconciling PI and release milestones, or preparing an end-of-PI
+  release review.
 license: Apache-2.0
 metadata:
   version: 1.0.2

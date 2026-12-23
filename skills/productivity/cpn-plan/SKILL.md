@@ -1,9 +1,9 @@
 ---
 name: cpn-plan
-description:
-  "Use when planning a milestone from a goal: converge the direction,
-  decompose into dependency-ordered units, fill the milestone with triaged,
-  boarded issues and delivery dependencies."
+description: >-
+  Use when planning a milestone from a goal: converge the direction, decompose
+  into dependency-ordered units, fill the milestone with triaged, boarded issues
+  and delivery dependencies.
 license: Apache-2.0
 metadata:
   version: '1.2.1'

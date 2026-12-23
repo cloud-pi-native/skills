@@ -1,9 +1,9 @@
 ---
 name: cpn-discussion
-description:
-  "Use when opening, answering, converting, or closing a GitHub discussion in
-  this repo: RFC framing, French prose, category by purpose, conversion to
-  issue when converged."
+description: >-
+  Use when opening, answering, converting, or closing a GitHub discussion in
+  this repo: RFC framing, French prose, category by purpose, conversion to issue
+  when converged.
 license: Apache-2.0
 metadata:
   version: 1.2.1

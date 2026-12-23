@@ -1,9 +1,9 @@
 ---
 name: cpn-review
-description:
-  "Use when reviewing a PR or reconciling its review threads in this repo:
-  ticket/Epic scope, documentation and downstream impact, French findings,
-  DoD ledger, never merge."
+description: >-
+  Use when reviewing a PR or reconciling its review threads in this repo:
+  ticket/Epic scope, documentation and downstream impact, French findings, DoD
+  ledger, never merge.
 license: Apache-2.0
 metadata:
   version: 1.3.1

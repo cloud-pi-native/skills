@@ -1,9 +1,9 @@
 ---
 name: cpn-milestone
-description:
-  "Use when provisioning, assigning or auditing GitHub milestones: milestone
+description: >-
+  Use when provisioning, assigning or auditing GitHub milestones: milestone
   shape and title convention, release planes per org, drift audit, rename
-  backfill."
+  backfill.
 version: 0.4.2
 author: Automata
 license: Apache-2.0

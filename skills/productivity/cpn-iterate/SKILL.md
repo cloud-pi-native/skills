@@ -1,9 +1,9 @@
 ---
 name: cpn-iterate
-description:
-  "Use when running a board-driven work loop across cards: pull the next
-  card, run the unit lifecycle, stop on empty active column, BLOCKED
-  parking, or exhausted budget."
+description: >-
+  Use when running a board-driven work loop across cards: pull the next card,
+  run the unit lifecycle, stop on empty active column, BLOCKED parking, or
+  exhausted budget.
 license: Apache-2.0
 metadata:
   version: '1.0.1'

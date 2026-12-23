@@ -1,8 +1,8 @@
 ---
 name: cpn-delegate
-description:
-  "Use when isolating one unit of work in a fresh git worktree — the default
-  working surface for every implementation unit."
+description: >-
+  Use when isolating one unit of work in a fresh git worktree — the default
+  working surface for every implementation unit.
 license: Apache-2.0
 metadata:
   version: 1.0.1

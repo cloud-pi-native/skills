@@ -67,15 +67,16 @@ recette complète dans `cpn-dev`.
 
 Le workflow `Merge Queue` (workflow-merge-queue.yml, id 243523481)
 filtre par chemins puis lance le stack complet sur le merge group ;
-quand le merge group ne déclenche pas (brouillon, label, incident),
-le déclencheur manuel le remplace :
+pour un run diagnostique manuel, résout la branche head de la PR et
+passe-la explicitement — le run vérifie cette ref, il n'enqueue pas
+la PR et ne remplace pas les checks du merge group :
 
 ```
-gh workflow run workflow-merge-queue.yml -R cloud-pi-native/console \
-  -f PR_NUMBER=<n>
+ref=$(gh pr view <n> --repo cloud-pi-native/console --json headRefName --jq .headRefName) &&
+  gh workflow run workflow-merge-queue.yml -R cloud-pi-native/console --ref "$ref"
 ```
 
-À utiliser pour `preview`/`built` après coup ou pour rejouer les
+À utiliser pour `preview`/`built` après coup ou pour diagnostiquer les
 checks d'une PR bloquée ; lire les résultats via `gh run watch`.
 
 ## See also

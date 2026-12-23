@@ -13,7 +13,7 @@ explicit go-ahead.
 ## Procedure
 
 1. **Enumerate.** Drop archived and empty repos in the query:
-   `gh repo list <org> --limit 100 --json
+   `gh repo list cloud-pi-native --limit 100 --json
    nameWithOwner,isArchived,defaultBranchRef --jq '.[] | select(.isArchived
    | not) | select(.defaultBranchRef != null) | .nameWithOwner'` per org,
    then `gh pr list -R <repo> --author app/renovate --state open --json
@@ -201,7 +201,7 @@ Org-specific detail for the daily renovate landing pass in the
   for `gh run list` which takes `--limit`, not `--per-page`.
 - `gh repo list --json archived` fails — `archived` is not a valid field
   there; enumerate via
-  `gh api --paginate orgs/<org>/repos?per_page=100 --jq
+  `gh api --paginate orgs/cloud-pi-native/repos?per_page=100 --jq
   '.[]|select(.archived|not)|.full_name'`.
 - `gh run list --jq` uses built-in gojq WITHOUT `--arg` support —
   interpolate the SHA directly into the expression string

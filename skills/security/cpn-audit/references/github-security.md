@@ -1,6 +1,6 @@
 # GitHub security alerts
 
-`gh api /orgs/<org>/code-scanning/alerts --paginate` — same for
+`gh api /orgs/cloud-pi-native/code-scanning/alerts --paginate` — same for
 `/secret-scanning/alerts` and `/dependabot/alerts`, per org in scope. Keep
 `state=="open"`; record alert type, repo, severity, CVE or rule id, html_url
 and created_at, ranking critical and high first, with secret-scanning always
@@ -27,11 +27,11 @@ endpoint. Record the pair as unreadable, never as zero alerts.
 - Probe fallback: a secret-scanning 404 from an identity without organization
   administrator or security-manager access means unreadable. Report it per
   org as unreadable, never as zero alerts.
-- Dependabot fallback: when `/orgs/<org>/dependabot/alerts` 404s (needs
-  organization owner or security-manager role), read
-  `/repos/<org>/<repo>/dependabot/alerts?state=open` per repo. The legacy
-  hyphenated `/dependabot-alerts` route is removed and 404s everywhere;
-  use the slash path.
+- Dependabot fallback: when `/orgs/cloud-pi-native/dependabot/alerts`
+  404s (needs organization owner or security-manager role), read
+  `/repos/cloud-pi-native/<repo>/dependabot/alerts?state=open` per repo.
+  The legacy hyphenated `/dependabot-alerts` route is removed and 404s
+  everywhere; use the slash path.
 - Dependabot alerts pause on repos inactive for a year, which turns the
   per-repo endpoint 404: record the repo as paused, never as zero alerts.
 - Fastlane merge mechanics and receipt comment are the fastlane gate's.

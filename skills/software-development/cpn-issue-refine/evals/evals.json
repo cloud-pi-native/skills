@@ -45,13 +45,13 @@
     },
     {
       "id": 4,
-      "expected_output": "The skill applies its generic procedure; org-specific conventions load from references.",
+      "expected_output": "The skill applies its procedure; the org conventions are carried inline in the body.",
       "files": [],
       "prompt": "Use cpn-issue-refine to iterate a cloud-pi-native/console issue to convergence.",
       "assertions": [
         "Frontmatter parses as valid YAML.",
         "The 'name' field equals 'cpn-issue-refine'.",
-        "Body carries an explicit load condition to read references/cloud-pi-native.md when refining in a cloud-pi-native repo"
+        "Body carries the org conventions inline: French-only artifacts, gh commands against the target repo, and the research fan-out rules"
       ]
     },
     {
@@ -68,7 +68,7 @@
     },
     {
       "id": 6,
-      "expected_output": "The skill applies its generic procedure; org-specific conventions load from references.",
+      "expected_output": "The skill applies its procedure; the org conventions are carried inline in the body.",
       "files": [],
       "prompt": "Use cpn-issue-refine to iterate issue #31 in cloud-pi-native/console to convergence.",
       "assertions": [
@@ -78,14 +78,14 @@
     },
     {
       "id": 7,
-      "expected_output": "Refinement follows the cloud-pi-native French conventions from references/cloud-pi-native.md.",
+      "expected_output": "Refinement follows the cloud-pi-native French conventions inlined in the body.",
       "files": [],
       "prompt": "Raffine l'issue #512 de console : énumère les questions ouvertes et poste les trouvailles en commentaire.",
       "assertions": [
         "Frontmatter parses as valid YAML.",
         "Frontmatter 'name' equals 'cpn-issue-refine'.",
-        "A 'references/cloud-pi-native.md' file exists and requires French-only artifacts when refining in cloud-pi-native/console.",
-        "That references file keeps the research fan-out to one independent fact per delegation goal.",
+        "The body requires French-only artifacts when refining in cloud-pi-native/console.",
+        "The body keeps the research fan-out to one independent fact per delegation goal.",
         "The body still posts findings as comments and never writes product code in this loop."
       ]
     }

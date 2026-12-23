@@ -4,7 +4,7 @@ description:
   "Use when documenting a cloud-pi-native project: canonical docs/ and documentation repos (fiches, ADRs) under PR, and the repo wiki as index (enable it, keep Home.md current, direct push)."
 license: Apache-2.0
 metadata:
-  version: 0.1.0
+  version: 0.1.1
 ---
 
 # Project Documentation
@@ -13,6 +13,21 @@ Maintain a cloud-pi-native project's technical documentation on two coupled
 surfaces. Canonical content — in-repo `docs/` and the two documentation
 repos — is versioned and PR-reviewed. The GitHub wiki is a rendered human
 index that links to it.
+
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## When to Use
 
@@ -50,9 +65,8 @@ the repo under PR.
 
 ## Procedure
 
-1. **Scope the target repo.** Read `references/cloud-pi-native.md` first
-   — work targets `cloud-pi-native/*` only. Probe the wiki flag:
-   `gh api repos/OWNER/REPO --jq .has_wiki`.
+1. **Scope the target repo.** Work targets `cloud-pi-native/*` only — see
+   Org scope. Probe the wiki flag: `gh api repos/OWNER/REPO --jq .has_wiki`.
 2. **Enable the wiki (API).** `gh repo edit OWNER/REPO --enable-wiki` when
    false, then re-probe — verify `true`.
 3. **Create the first page (UI-only, once).** Open
@@ -104,8 +118,6 @@ the repo under PR.
 - `cpn-context` — environment and harness facts; read it first.
 - `cpn-dev`, `cpn-commit`, `cpn-pr` — the change loop (issue → PR →
   land); wiki changes skip it by design.
-- `references/cloud-pi-native.md` — org scope and conventions assumed
-  throughout this skill; read first.
 - `references/documentation-repos.md` — when authoring in the two
   documentation repos (fiches, ADRs, landing gates, git pitfalls).
 - `references/wiki-home-cdp.md` — when the first wiki page must be

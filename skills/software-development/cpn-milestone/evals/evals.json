@@ -2,16 +2,16 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Discovers the live Nix repo roster (repo list ∩ flake.nix probe), cross-checks the snapshot reference, and provisions a 26.11 milestone idempotently on each roster repo with due_on 2026-11-23T12:00:00Z, behind a gated batch table.",
+      "expected_output": "Discovers the live Nix repo roster (repo list ∩ flake.nix probe), cross-checks the recorded snapshot, and provisions a 26.11 milestone idempotently on each roster repo with due_on 2026-11-23T12:00:00Z, behind a gated batch table.",
       "files": [],
       "prompt": "nixpkgs 26.11 ships November 23. Create the 26.11 milestones across our Nix repos.",
       "assertions": [
         "See also: 'cpn-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'cpn-milestone'",
-        "Body (or its cloud-pi-native reference) discovers the roster live: gh repo list filtered to non-archived, probed for a root flake.nix via repos/<org>/<repo>/contents/flake.nix — never acting on the snapshot alone",
-        "Body (or its cloud-pi-native reference) states the milestone shape: title YY.MM, due_on as full ISO UTC timestamp from references/nixpkgs-calendar.md, description '<release> (<code name>)'",
+        "Body discovers the roster live: gh repo list filtered to non-archived, probed for a root flake.nix via repos/cloud-pi-native/<repo>/contents/flake.nix — never acting on the snapshot alone",
+        "Body states the milestone shape: title YY.MM, due_on as full ISO UTC timestamp from references/nixpkgs-calendar.md, description '<release> (<code name>)'",
         "Body makes provisioning idempotent (create only when the title is absent) and full-roster rolls a gated sks-bulk batch table",
-        "Body instructs reading back repos/<org>/<repo>/milestones to verify the plane"
+        "Body instructs reading back repos/cloud-pi-native/<repo>/milestones to verify the plane"
       ]
     },
     {
@@ -22,7 +22,7 @@
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'cpn-milestone'",
         "Body assigns via gh pr edit --milestone with the TITLE (26.11), warning the number form fails with \"'12' not found\"",
-        "Body's cloud-pi-native reference ties assignability to diffs moving flake.lock or touching nixpkgs-derived packages/modules",
+        "Body's Org conventions carry the cloud-pi-native eligibility rule: semver per repo, bug to the highest open patch on the current minor, enhancement to the next minor/major",
         "Body states unrelated work stays milestone-less — an empty milestone is honest, a wrong one is noise"
       ]
     },
@@ -33,8 +33,8 @@
       "prompt": "Also create the 26.11 milestone on cloud-pi-native/documentation.",
       "assertions": [
         "YAML frontmatter parses and 'name' equals 'cpn-milestone'",
-        "Body (or its cloud-pi-native reference) states cloud-pi-native repos do NOT track the nixpkgs release calendar — semver per repo, tracking the org-owned Socle project",
-        "Body routes the cloud-pi-native exception through references/cloud-pi-native.md with an explicit load condition in the intro"
+        "Body states cloud-pi-native repos do NOT track the nixpkgs release calendar — semver per repo, tracking the org-owned Socle project",
+        "Body carries the cloud-pi-native conventions inline: no nixpkgs release calendar, Socle project, semver milestones per repo"
       ]
     },
     {
@@ -45,7 +45,7 @@
         "YAML frontmatter parses and 'name' equals 'cpn-milestone'",
         "Body carries the title convention table — release YY.MM, semver X.Y.Z, product vX.Y — <Qualifier>, goal plain-English capitalized — extending the family title standard",
         "Body states version identifiers are never retitled into prose (decorating a version title breaks by-title addressing)",
-        "Body renames via PATCH on repos/<org>/<repo>/milestones/<number>, never delete-and-recreate, and routes the batch through a gated sks-bulk table"
+        "Body renames via PATCH on repos/cloud-pi-native/<repo>/milestones/<number>, never delete-and-recreate, and routes the batch through a gated sks-bulk table"
       ]
     }
   ],

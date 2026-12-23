@@ -4,7 +4,7 @@ description:
   "Use when provisioning, assigning or auditing GitHub milestones: milestone
   shape and title convention, release planes per org, drift audit, rename
   backfill."
-version: 0.4.2
+version: 0.4.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -29,13 +29,31 @@ platforms:
 Owns GitHub milestone mechanics across the cloud-pi-native org: the milestone shape,
 the title convention every surface shares, assignment eligibility, drift
 audit and rename backfill. Release planes are org facts — which repos carry
-which cadence — and live in `references/cloud-pi-native.md`, together with
-the semver convention. Load it whenever the target repo is known.
+which cadence — and live in Org conventions below, together with the
+semver convention.
+
+## Org conventions
+
+cloud-pi-native repos do NOT track the nixpkgs release calendar, even where
+a repo roots a `flake.nix`:
+
+- Work tracks the org-owned "Socle" project (project 2, owner
+  `cloud-pi-native`) — card mechanics belong to `cpn-project`.
+- Milestones are semver per repo: bug → highest open patch on the current
+  minor (max `Z`); enhancement → next minor/major. The patch milestone is
+  the release-patch procedure documented in the cloud-pi-native release
+  notes process.
+- Release alignment is a cloud-pi-native concern only; a request to
+  release-align a cloud-pi-native repo is redirected here, not executed.
+- Milestone creation (and any milestone edit) on a cpn repo requires the
+  triage/push rights `yorha-operator` lacks: it runs under the
+  `shikanime` identity. Under the blocked identity the milestone stays a
+  derived value in the report, never an attempted write.
 
 ## When to Use
 
 - "Create the release milestones across the org's repos" — provision a plane
-  (`references/cloud-pi-native.md` for the nixpkgs plane).
+  (`Org conventions` for the nixpkgs plane).
 - An issue or PR targets a release — assign the milestone (also reached from
   `cpn-triage` sweeps).
 - "Which repos still lack the current release milestone?" — audit.
@@ -89,9 +107,9 @@ Fixing a drifted title is a PATCH on the milestone — the number is stable,
 items and audit history follow the title:
 
 ```bash
-gh api repos/<org>/<repo>/milestones/<number> -X PATCH \
+gh api repos/cloud-pi-native/<repo>/milestones/<number> -X PATCH \
   -F title="<conforming title>"        # -F: no expansion; the title is literal
-gh api repos/<org>/<repo>/milestones  --jq '.[].title'   # read back
+gh api repos/cloud-pi-native/<repo>/milestones  --jq '.[].title'   # read back
 ```
 
 Batch shape: every rename lands behind the gated batch table — repo,
@@ -103,8 +121,7 @@ milestone number, old title, new title — approved before the first PATCH.
 
 Live enumeration, never a snapshot alone — the roster shifts with renames,
 archives, and new repos. The roster test (which repos a plane covers) is an
-org fact; `references/cloud-pi-native.md` ships the nixpkgs plane's `flake.nix`
-probe:
+org fact; the nixpkgs plane is probed for a root `flake.nix`:
 
 ```bash
 # ORGS — the cloud-pi-native org (org fact)
@@ -118,7 +135,7 @@ for org in $ORGS; do
 done
 ```
 
-When the live count disagrees with the org reference's snapshot, the live
+When the live count disagrees with a recorded snapshot, the live
 scan wins — update the snapshot in the same unit.
 
 ### 2. Provision (or verify) the milestone
@@ -126,12 +143,12 @@ scan wins — update the snapshot in the same unit.
 Idempotent per repo — create only when the title is absent:
 
 ```bash
-gh api repos/<org>/<repo>/milestones --input payload.json
+gh api repos/cloud-pi-native/<repo>/milestones --input payload.json
 # payload.json: {"title": "<title>", "state": "open",
 #                "description": "<release> (<code name>)",
 #                "due_on": "<ISO UTC ship date>"}   # midday UTC — midnight
 #                anchors a day early in western timezones (date-only storage)
-gh api repos/<org>/<repo>/milestones --jq '.[].title'   # read back
+gh api repos/cloud-pi-native/<repo>/milestones --jq '.[].title'   # read back
 ```
 
 A full-roster roll is a gated batch (gated batch shape): present the table —
@@ -141,14 +158,13 @@ Creation is additive only; never delete or edit an existing milestone here.
 ### 3. Assign items
 
 Assignment is the triage write (`cpn-triage` scope references), by
-title; this skill and the org reference own the
-eligibility rule they apply. Unrelated work stays milestone-less — an empty
-milestone is honest, a wrong one is noise.
+title; this skill owns the eligibility rule it applies. Unrelated work
+stays milestone-less — an empty milestone is honest, a wrong one is noise.
 
 ### 4. Audit
 
 ```bash
-gh api repos/<org>/<repo>/milestones \
+gh api repos/cloud-pi-native/<repo>/milestones \
   --jq '.[] | "\(.title) open=\(.open_issues) closed=\(.closed_issues)"'
 ```
 
@@ -174,8 +190,8 @@ harness → skip this step; the GitHub state is the state.
   "'12' not found"; the number is not an identifier.
 - **`due_on` needs a full ISO timestamp with timezone**
   (`2026-11-23T12:00:00Z`), not a bare date; a bare date 422s.
-- **The roster is live, not memorized.** Re-run discovery every cycle; the
-  org reference's snapshot dates fast.
+- **The roster is live, not memorized.** Re-run discovery every cycle; a
+  recorded snapshot dates fast.
 - **Closing a milestone does not close its items.** GitHub leaves orphan
   items open with the milestone greyed; sweep them before closing.
 - **A due date is a commitment.** It comes from the org's calendar reference
@@ -191,12 +207,12 @@ harness → skip this step; the GitHub state is the state.
 ## Verification
 
 ```bash
-gh api repos/<org>/<repo>/milestones --jq '.[].title'   # plane present
-gh api repos/<org>/<repo>/issues/<N> --jq .milestone.title   # assignment landed
+gh api repos/cloud-pi-native/<repo>/milestones --jq '.[].title'   # plane present
+gh api repos/cloud-pi-native/<repo>/issues/<N> --jq .milestone.title   # assignment landed
 ```
 
 Conformance audit — every title across the cloud-pi-native org against the Title
-convention table (`$ORGS` from the org reference):
+convention table (`$ORGS` — the cloud-pi-native org):
 
 ```bash
 for org in $ORGS; do
@@ -228,7 +244,6 @@ An empty audit output means every title conforms.
   plane stays here.
 - Harness board primitives — the live execution state of planned units,
   read beside the milestone audit.
-
 - `references/nixpkgs-calendar.md` — the nixpkgs release calendar; re-read every
   cycle when aligning release planes to a nixpkgs release (dates move).
 

@@ -22,8 +22,8 @@ from `cloud-pi-native/console` (they used to live at
 `.agents/skills/<name>/`; paths inside the files were rewritten to
 `skills/<category>/<name>/`), and the console-relevant workflows from
 `cloud-pi-native/skills` were re-adapted here under `cpn-*` names. Each
-skill ships `references/cloud-pi-native.md` as its org reference; skill
-bodies are in French (console-migrated) or English (re-adapted).
+skill carries its org scope inline; skill bodies are in French
+(console-migrated) or English (re-adapted).
 
 `README.md` holds the catalog tables; `skills.json` and the `agents` field of
 `package.json` are the machine-readable manifests. `docs/` carries the

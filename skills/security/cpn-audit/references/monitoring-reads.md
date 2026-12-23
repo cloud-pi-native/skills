@@ -39,10 +39,10 @@ vantage — never retry-loop.
 
 ## Org-level security-alert endpoints
 
-- `/orgs/<org>/<type>/alerts` 404s for all three orgs with the
-  yorha-operator token (tracked: manifests #3262, #3221).
+- `/orgs/cloud-pi-native/<type>/alerts` 404s for the cloud-pi-native org
+  with the yorha-operator token (tracked: manifests #3262, #3221).
 - Fallback that works: per-repo
-  `/repos/<org>/<repo>/<type>/alerts?state=open` — code-scanning and
+  `/repos/cloud-pi-native/<repo>/<type>/alerts?state=open` — code-scanning and
   secret-scanning mostly 404 per repo too (permissions), dependabot
   answers.
 - A full sweep = one script looping repos × types, non-zero rc with

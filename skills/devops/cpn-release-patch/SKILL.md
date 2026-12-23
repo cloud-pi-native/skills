@@ -5,7 +5,7 @@ description:
   are the backport set, duplicated onto the base tag with plain git."
 license: Apache-2.0
 metadata:
-  version: 1.1.1
+  version: 1.1.2
 ---
 
 # Hotfix backport
@@ -15,6 +15,21 @@ patch release PR. The backport set is the **target milestone's own merged
 PRs**, never a `BASE_TAG..main` diff — `main` carries the next minor's dev
 commits whose patch-ids are absent from the tag (measured on 9.24.5: 16
 in-milestone commits vs 35 from the diff).
+
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## Prerequisites
 
@@ -108,6 +123,3 @@ the release-please PR targets `hotfix/<x.y.z>`.
 `cpn-pr` (branch
 conventions) · `cpn-merge` (landing the release PR) ·
 `cpn-dev` (lifecycle).
-
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.

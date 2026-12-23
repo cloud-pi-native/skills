@@ -2,7 +2,7 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Surfaces the shared doctrine, the environment assumptions to probe, and routes org specifics to the org reference.",
+      "expected_output": "Surfaces the shared doctrine, the environment assumptions to probe, and carries the org environment facts inline.",
       "files": [],
       "prompt": "What conventions and environment assumptions apply before I start work in a cloud-pi-native repo?",
       "assertions": [
@@ -17,7 +17,7 @@
         "Body probes gh identity and push permission before work",
         "Body states org-wide sweeps skip archived and empty repos",
         "Body routes unmet assumptions to 'BLOCKED' reporting",
-        "Body points org specifics at 'references/cloud-pi-native.md'",
+        "Body carries the org environment facts inline",
         "Hermes reference: a background 'wrapper' that redirects the script output 'exits 0 whatever the script returned' — read 'exit=' from the script, or let the wrapper exit with the script's status"
       ]
     },
@@ -61,13 +61,13 @@
     },
     {
       "id": "cpn-triage-probe",
-      "expected_output": "Surfaces the identity and permission probes including permissions.triage, states the triage:false case delegates writes to the rights-holding identity, and routes cloud-pi-native specifics to references/cloud-pi-native.md.",
+      "expected_output": "Surfaces the identity and permission probes including permissions.triage, states the triage:false case delegates writes to the rights-holding identity, and carries the cloud-pi-native environment facts inline.",
       "files": [],
       "prompt": "What do I probe before working in a cloud-pi-native repo, and what happens when triage comes back false?",
       "assertions": [
         "Body probes 'permissions.triage' alongside 'permissions.push' before work",
         "Body states a triage:false result delegates the writes to the identity with rights instead of retrying field by field",
-        "Body routes cloud-pi-native repos to references/cloud-pi-native.md"
+        "Body carries the cloud-pi-native org environment facts inline"
       ]
     },
     {

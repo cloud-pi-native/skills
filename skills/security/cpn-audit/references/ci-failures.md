@@ -1,6 +1,6 @@
 # CI failures
 
-Enumerate per org with `gh repo list <org> --limit 100 --json
+Enumerate per org with `gh repo list cloud-pi-native --limit 100 --json
 nameWithOwner,isArchived,defaultBranchRef`, dropping archived repos and
 repos without a default branch; then per repo
 `gh run list -R <repo> --status failure --created

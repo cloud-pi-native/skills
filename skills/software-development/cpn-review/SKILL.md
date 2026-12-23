@@ -6,13 +6,28 @@ description:
   DoD ledger, never merge."
 license: Apache-2.0
 metadata:
-  version: 1.3.1
+  version: 1.3.2
 ---
 
 # PR review & reconciliation
 
 Review = read + verdict. Reconciliation = threads + DoD ledger + CI report.
 Neither merges — merge follows human approval; see `cpn-merge`.
+
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## Prerequisites
 
@@ -187,8 +202,3 @@ author amends.
    reasons they remain unverified. Never merge from here.
 
 Review scenarios: [evals/evals.json](evals/evals.json).
-
-## See also
-
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.

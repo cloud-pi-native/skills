@@ -25,7 +25,7 @@ No parentheses in authored prose; the base rule lives in
 1. Its own sentence before or after the statement: "`manifests` enforces
    gitlint CC1 plus a required body; full URLs go in `Related:`."
 2. An appositive between em dashes: "the daily pass across the org's
-   repos — which orgs live in `references/cloud-pi-native.md` — runs once."
+   repos — the roster is an org fact — runs once."
 3. `per <skill>` / `via <tool>` for cross-references: "reconciled per
    `cpn-converge`", "read via `gh pr checks`".
 4. `such as` / `for example` for enumerations: "repos such as manifests

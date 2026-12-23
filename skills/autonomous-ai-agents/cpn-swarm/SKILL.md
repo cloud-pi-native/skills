@@ -4,7 +4,7 @@ description:
   Use when distributing a task across a cluster of agents over A2A — route by
   capability need, machine resource, and runner pressure, optionally in a
   disposable sandbox.
-version: 0.2.2
+version: 0.2.3
 author: Automata
 license: Apache-2.0
 metadata:
@@ -33,16 +33,28 @@ each unit by the capability it needs, the machine it should run on, and the live
 resource pressure on the runner — then optionally run the whole swarm inside a
 disposable sandbox so a misroute costs nothing.
 
-Read `references/cloud-pi-native.md` — this catalog assumes the
-cloud-pi-native org; resolve the target repo from the task or the checkout,
-e.g. `gh repo view --json nameWithOwner --jq .nameWithOwner`. `console` is
-the most-worked one: reconciliation repo, French issue language,
-no-swarm-for-siblings rule.
-
 This skill is a router, not a transport. It decides *what goes where*; A2A and
 the harness delegation primitive (mapping:
 `cpn-async/references/harness-delegation.md`) do the delivery. It does NOT
 replace them.
+
+## Org identity
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or the
+  checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked reconciliation repo
+  (`gh issue view <N> --repo "$REPO"`).
+- Record the enumerated units (capability tag, target machine, resource
+  weight) in the linked issue **before** dispatching — org convention, same
+  as the linked-issue record.
+- Artifact language (issues) is **French**.
+
+## Routing deltas vs the generic procedure
+
+- A few sibling PRs in one repo is `cpn-async` territory (git
+  workspaces), never a swarm; one unit alone is `cpn-delegate`.
+- The one-way escalation `cpn-delegate` → `cpn-async` → `cpn-swarm` applies;
+  no swarm for one unit, no fan-out before the issue ledger is settled.
 
 ## Plan lookup
 
@@ -157,7 +169,8 @@ schedule, list/show).
 ```bash
 # after dispatch: every unit has a host + capability tag recorded
 # pressure: re-probe candidate hosts before each (re)dispatch
-# reconcile: gh issue view <N> --repo <org>/<repo>  # units + gates listed
+# reconcile: gh issue view <N> --repo cloud-pi-native/<repo>
+# units + gates listed
 # workspace GC reclaims idle agents/workspaces once reconciled
 # host reachable: a2a_discover(url) returns a parsed Agent Card
 curl --fail --silent --show-error https://<host>:9900/.well-known/agent-card.json

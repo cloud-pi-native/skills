@@ -1,8 +1,8 @@
 # SDLC efficiency
 
 Process metrics over the orgs' issues and PRs. Census: `gh api
-"search/issues?q=org:<org>+is:open+type:issue" --jq .total_count` and the
-same with `type:pr`; intersect both counts with the non-archived repo
+"search/issues?q=org:cloud-pi-native+is:open+type:issue" --jq .total_count`
+and the same with `type:pr`; intersect both counts with the non-archived repo
 list, since the search API has no archived filter. Untriaged: open items
 missing derivable metadata, computed against what each repo supports.
 Latency: over merged PRs in the window, time to first review and time to
@@ -27,9 +27,10 @@ the audit mutates nothing it measures.
 ## Sources
 
 - Census — `gh api
-  "search/issues?q=org:<org>+is:open+type:issue&per_page=1" --jq
+  "search/issues?q=org:cloud-pi-native+is:open+type:issue&per_page=1" --jq
   .total_count` (repeat with `type:pr`), intersected with the repo set from
-  `gh repo list <org> --json nameWithOwner,isArchived,defaultBranchRef`
+  `gh repo list cloud-pi-native
+  --json nameWithOwner,isArchived,defaultBranchRef`
   after dropping `isArchived` and empty repos. The search API has no
   archived filter, so a raw org count includes archived repos.
 - Untriaged — run `cpn-triage`'s `scripts/scan-untriaged.py` per repo

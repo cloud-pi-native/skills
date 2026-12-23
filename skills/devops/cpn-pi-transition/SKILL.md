@@ -6,12 +6,27 @@ description:
   preparing an end-of-PI release review."
 license: Apache-2.0
 metadata:
-  version: 1.0.2
+  version: 1.0.3
 ---
 
 # Transition de PI
 
 Ce skill gère les métadonnées GitHub du Projet Socle. `RELEASE.md` reste l’autorité pour les branches, tags, releases, images et charts ; un skill distinct traitera la communication externe.
+
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## Règle fondamentale
 
@@ -80,8 +95,3 @@ En cas de scope insuffisant, erreur ou limite d’API : arrêter la phase, relir
 ## Vérification
 
 Après écriture, relire chaque issue et item ciblé — de préférence par requête GraphQL ciblée plutôt qu’en relistant tout le Projet — et vérifier : état GitHub, itération attendue et milestone attendu ou préservé. Rapporter les écarts résiduels, notamment les anomalies d’issues fermées non approuvées.
-
-## See also
-
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.

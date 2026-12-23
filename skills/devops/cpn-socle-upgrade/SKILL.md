@@ -4,7 +4,7 @@ description:
   "Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x
   bumps, Keycloak Bitnami→keycloakx migration, SonarQube Community Build,
   through the socle render → GitOps → Argo CD loop."
-version: 1.0.0
+version: 1.0.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -30,6 +30,21 @@ platforms:
 règles communes et l'index de routage, chaque runbook de composant vit dans
 un fichier de `references/`. Identifier le composant dans la table, charger
 sa référence et la suivre pas à pas.
+
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## Identifier le runbook — table de routage
 
@@ -70,8 +85,6 @@ déclarée — puis le train post-merge de `cpn-maintenance`.
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed
-  throughout this skill; read first.
 - `cpn-maintenance` — the generic upgrade train (issue, rollback target,
   post-merge validation) this skill plugs into.
 - `cpn-commit` — commit conventions.

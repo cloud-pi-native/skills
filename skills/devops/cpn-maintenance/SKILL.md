@@ -4,7 +4,7 @@ description:
   "Use when maintaining the org's repos, fleet, and runtimes: renovate and
   language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR →
   land → post-merge validation loop."
-version: 0.2.1
+version: 0.2.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -37,13 +37,26 @@ upgrades, and the drift they leave behind. This is not feature work
 per `cpn-dev` — a maintenance change ships no new behavior, and its merge is a
 claim until the running system is re-read.
 
-References load on demand: `references/cloud-pi-native.md` before the first pass
-(repo paths, runtime roster, boards, landing mechanics, validation
-commands, deeper-diagnosis routing), and `references/renovate.md` when
-landing dependency PRs — the renovate pass, ecosystem by ecosystem, plus
-this fleet's landing mechanics, known red classes, and gh CLI quirks.
+References load on demand: `references/renovate.md` when landing
+dependency PRs — the renovate pass, ecosystem by ecosystem, plus this
+fleet's landing mechanics, known red classes, and gh CLI quirks.
 `references/flake-input-bump.md` covers deploying a merged fix that lives
 in a repo pinned as a flake input.
+
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## Plan lookup
 
@@ -57,8 +70,7 @@ authorization and reports per PR, it does not open new units.
 ## When to Use
 
 - Renovate or Dependabot PRs to land, per language ecosystem — the
-  daily pass across the org's repos; which orgs live in
-  `references/cloud-pi-native.md`.
+  daily pass across the org's repos.
 - Judging green/red on renovate PRs with `gh pr checks`.
 - A runtime, pin, or digest to bump: a flake input or nixpkgs pin, a
   cluster runtime such as knix/RKE2, kernel, or containerd, an OCI image,
@@ -86,7 +98,7 @@ The symptom says which layer is lying; read it before editing anything:
 
 | Symptom                                | Check                                            |
 | -------------------------------------- | ------------------------------------------------ |
-| Host missed a merged `machines` commit | `comin status` on the host; its Deployer sha vs `gh api repos/<org>/machines/commits/main --jq .sha` |
+| Host missed a merged `machines` commit | `comin status` on the host; its Deployer sha vs `gh api repos/cloud-pi-native/machines/commits/main --jq .sha` |
 | Node NotReady or offline               | `kubectl get nodes -o wide`; `kubectl describe node <n>` |
 | Flux Kustomization not Ready           | `kubectl get kustomizations -A -o json` → the Ready condition message |
 | Rendered manifest ≠ live cluster       | diff the overlay against `kubectl get <kind> <name> -o yaml` |
@@ -246,7 +258,7 @@ ledger toolset.
 ## Verification
 
 ```bash
-gh pr checks <M> --repo <org>/<repo>              # green on the exact head
+gh pr checks <M> --repo cloud-pi-native/<repo>    # green on the exact head
 comin status && readlink /run/current-system      # on the host, after merge
 kubectl get nodes -o wide && kubectl rollout status deploy/<name> -n <ns>
 ```

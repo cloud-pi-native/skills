@@ -4,7 +4,7 @@ description:
   "Use when auditing fleet or org health: security alerts, redteam, CI
   failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code
   audits — dedup, file findings, fastlane fixes."
-version: 1.14.0
+version: 1.14.1
 author: Automata
 license: Apache-2.0
 metadata:
@@ -35,12 +35,27 @@ findings as issues, and fastlane small fixes. Read-only posture: an audit
 never closes, dismisses, silences, acks, resolves, or re-triggers anything
 — resolution is an operator decision.
 
-Org targets (orgs in scope, filing repos, cluster context, endpoints) live
-in `references/cloud-pi-native.md`; read it before the first sweep and when a
-target moved. The fleet ledger — known flappers and standing gap
-candidates — lives in `references/findings-ledger.md`; read it before
-dedup. Live per-sweep findings and resolutions go to the operational
-state dir, never into the catalogued ledger.
+The skill targets the cloud-pi-native org; filing repos and endpoints are
+fixed per sweep surface in this skill's references. The fleet ledger —
+known flappers and standing gap candidates — lives in
+`references/findings-ledger.md`; read it before dedup. Live per-sweep
+findings and resolutions go to the operational state dir, never into the
+catalogued ledger.
+
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## Procedure
 

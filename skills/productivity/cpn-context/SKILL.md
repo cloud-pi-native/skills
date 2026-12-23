@@ -4,7 +4,7 @@ description:
   "Use when working in a cloud-pi-native's repos or operating the agent harness
   (any harness — Hermes, Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment
   facts, and harness references."
-version: 0.3.4
+version: 0.3.5
 author: Automata
 license: Apache-2.0
 metadata:
@@ -74,11 +74,38 @@ that re-models what an owning skill already models is refused here and
 routed to its owner; an overlapping skill is folded into its owner or
 split to file-disjoint siblings, never shipped as a parallel dialect.
 
-Skill bodies assume the cloud-pi-native org; conventions live in
-`references/cloud-pi-native.md`: identity, checkout layout, remote split,
-protected repos, commit trailers, toolchain. Org-wide working conventions
+Skill bodies assume the cloud-pi-native org; the org environment facts are
+inlined in the Org environment section below. Org-wide working conventions
 (scope, artifact language, doctrine): `references/org-scope.md` — read both
 first.
+
+## Org environment
+
+- Org identity: `cloud-pi-native`. Target repo: any `cloud-pi-native` repo —
+  resolve it from the task or the checkout (`gh repo view --json
+  nameWithOwner --jq .nameWithOwner`); `console` is the most-worked one.
+  Artifact language for user-facing text (issues, discussions, PRs) is
+  French; commits are English.
+- Effective permissions: `yorha-operator` holds `pull` only on cpn repos —
+  `.permissions.triage: false` and `.permissions.push: false`.
+  No push, no issue-metadata writes; milestone creation returns 404
+  without the triage right (reported during the console#3203 template
+  migration). PRs are authored under `shikanime`; metadata writes go to a
+  human with triage.
+- Org issue fields: `orgs/cloud-pi-native/issue-fields` returns 404 — a
+  valid "absent for this viewer" state, not a parse error. The REST
+  endpoint 404s for non-admin members even where fields exist; resolve
+  known field ids live via `gh api`.
+- Org projects: `gh project list` returns nothing under this token. The
+  `Socle` board (project 2) exists but board state is identity-scoped —
+  card existence and Status read only under the rights-holding
+  `shikanime` identity.
+- Discussions: `cloud-pi-native/.github` has `has_discussions: false` —
+  no org-level RFC surface; RFCs live in `console` Discussions
+  (General / Ideas), with `cpn-discussion` owning the surface.
+- cloud-pi-native mirrors (e.g. `cloud-pi-native-console`) are a separate
+  case — probe per repo, never infer rights from the org
+  (`cpn-triage` → `references/write-permissions.md`).
 
 ## Board substrate
 
@@ -135,16 +162,16 @@ Every family skill assumes, without restating:
 
 - Work runs as an agent account with org membership. Probe before work:
   `gh api user --jq .login` and
-  `gh api repos/<org>/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'`.
+  `gh api repos/cloud-pi-native/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'`.
   `triage: false` rejects every issue-metadata write class (each with a
   different misleading error) — delegate the writes to the identity with
   rights on cloud-pi-native repos) and report a blocked sweep, never a
   field-by-field retry; `cpn-triage` → `references/write-permissions.md`
   is the canonical home for the probe and its false case.
 - Org-wide sweeps skip archived and empty repos. Enumerate with
-  `gh repo list <org> --json name,isArchived,defaultBranchRef`, and intersect
-  `search/issues?q=org:` counts with that filtered set — the search API has
-  no archived filter and counts archived repos.
+  `gh repo list cloud-pi-native --json name,isArchived,defaultBranchRef`,
+  and intersect `search/issues?q=org:` counts with that filtered set — the
+  search API has no archived filter and counts archived repos.
 - Trunk is `origin/main` and may be protected by rulesets — the classic
   branch-protection endpoint reads ruleset-backed repos as unprotected.
 - Every implementation unit runs in a fresh git worktree pinned to
@@ -218,7 +245,7 @@ The coordination ladder is one-way and takes the minimum rung that fits:
 
 ## Procedure
 
-1. Read `references/cloud-pi-native.md` (this catalog assumes the
+1. Read the Org environment section above (this catalog assumes the
    cloud-pi-native org). When running under a harness, also
    read its mapping file — `references/hermes.md`, `references/vibe.md`,
    `references/autoclaw.md`, or `references/dsh.md` — routed by
@@ -231,18 +258,16 @@ The coordination ladder is one-way and takes the minimum rung that fits:
 
 ## Pitfalls
 
-- Citing a sibling skill's `references/<org>.md` as an org-neutral fact —
-  those files are org-specific by convention.
 - Treating an unprobed assumption as true: an expired gh token or missing
   push right invalidates every downstream step, so probe first.
-- Inventing org facts the reference file does not carry; probe the live
-  repo instead and update the reference with what the probes return.
+- Inventing org facts the skill does not carry; probe the live repo
+  instead and update the inlined org facts with what the probes return.
 
 ## Verification
 
 ```bash
 gh api user --jq .login
-gh api repos/<org>/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'
+gh api repos/cloud-pi-native/<repo> --jq '{push: .permissions.push, triage: .permissions.triage}'
 test -d .git && git log -1 --format=%h origin/main
 ```
 

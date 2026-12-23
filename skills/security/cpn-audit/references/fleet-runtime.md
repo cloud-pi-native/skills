@@ -16,6 +16,6 @@ script or read misbehaves (proxy pins, dead vantages, DNS).
   on this fleet (`services/proxy` Forbidden, `:8481` proxy BadRequest for
   the automata SA — a per-identity verdict; a `BadRequest` is a suspect
   expression until `up` answers on that route);
-  org-level `/orgs/<org>/<type>/alerts` endpoints 404 with the current
+  org-level `/orgs/cloud-pi-native/<type>/alerts` endpoints 404 with the current
   token — sweep per repo instead. Working vantages and fallbacks:
   `references/monitoring-reads.md`.

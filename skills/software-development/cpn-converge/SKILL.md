@@ -35,8 +35,20 @@ commits**. Reusable standalone — any skill may call this loop directly, with
 or without the rebase. Exit condition: `git status --porcelain` clean, no
 duplicate commits in the log, push accepted.
 
-Org specifics: `references/cloud-pi-native.md` (this catalog assumes the
-cloud-pi-native org).
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## When to Use
 
@@ -179,9 +191,10 @@ git push origin <branch>                     # plain when fast-forward
 
 A non-fast-forward rejection after a remote rewrite is expected — answer it
 with `--force-with-lease`, not `--force`. Where the org's host setup
-requires push-signing overrides, read `references/cloud-pi-native.md` for
-the exact flags. After a successful push, prune finished worktrees
-(`git worktree prune`) — a rewrite orphans the old commits.
+requires push-signing overrides, resolve the exact flags from the repo's
+commit-signing config before pushing. After a successful push, prune
+finished worktrees (`git worktree prune`) — a rewrite orphans the old
+commits.
 
 ## Pitfalls
 

@@ -61,7 +61,7 @@ clones are public reads and the advisory DB is public.
 ## Vantage and reads
 
 - Clones: `git -c credential.helper='!gh auth git-credential'
-  clone --depth 1 https://github.com/<org>/<repo>.git <dir>` —
+  clone --depth 1 https://github.com/cloud-pi-native/<repo>.git <dir>` —
   depth 1 only, deleted after the run (automata disk is tight).
   An empty repo (409 on clone, e.g. `image-promotions`) records
   `status=error` with the git reason, never a clean verdict.

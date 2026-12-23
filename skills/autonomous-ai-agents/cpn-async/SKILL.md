@@ -3,7 +3,7 @@ name: cpn-async
 description:
   Use when splitting multi-unit work into parallel, isolated git worktrees
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.7
+version: 0.1.8
 author: Automata
 license: Apache-2.0
 metadata:
@@ -33,11 +33,45 @@ independent PR or stacked chain. Distills unlazy depth-tree delegation fan-out
 onto git's commit DAG as plain `gh pr` merges. Core splitting component of
 `cpn-dev`.
 
-Org specifics live in `references/cloud-pi-native.md` — this catalog assumes
-the cloud-pi-native org only: French artifacts, co-author trailer, draft PRs
-with `Refs #N`. Resolve the target repo from the task or the checkout, e.g.
-`gh repo view --json nameWithOwner --jq .nameWithOwner`; `console` is the
-most-worked one.
+## Org identity
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or the
+  checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one; push to `origin` only (the org
+  remote), PRs opened with `--head cloud-pi-native:<branch>`.
+- Commit attribution trailer on every commit (operator instruction):
+  `Co-authored-by: Automata <automata@shikanime.studio>`.
+- Artifact language: issues, discussions, and PR bodies in **French**;
+  commits in English (conventional, per the commitlint config; `cpn-commit`
+  owns the shape).
+
+## Fan-out deltas vs the generic procedure
+
+- Landing uses **draft PRs**; before opening each PR run the duplicate/stack
+  check (`cpn-pr` step 2b): an open PR already covering the unit means push
+  to it or stack on it — never a second PR for the same change.
+- PR↔issue linkage: `Refs #N` by default (not `Related:`).
+- Dispatch example (one task per leaf, French goal, trailer in the
+  contract):
+
+```python
+delegate_task(
+    tasks=[
+        {
+            "goal": "Implémenter <repo>.<unit>: <contrat>. Workspace: "
+            "../<repo>.<unit>. Gates: <N>. Commit conventionnel + "
+            "trailer Automata.",
+            "context": "dépôt cloud-pi-native/<repo> ; racine origin/main ; "
+            "un workspace "
+            "par unité.",
+            "toolsets": ["terminal", "file"],
+        },
+    ]
+)
+```
+
+- The parent re-verifies each leaf's gate via `terminal` in its workspace
+  before declaring done; retire with `git worktree forget`.
 
 ## Plan lookup
 
@@ -96,7 +130,7 @@ Hermes harness, read `cpn-context` for the ledger toolset.
    git commit -m "<subject>" -m "<co-author trailer>"
    ```
 
-4. Land (push to `origin`, PRs with `--head <org>:<branch>`; see
+4. Land (push to `origin`, PRs with `--head cloud-pi-native:<branch>`; see
    `cpn-dev`):
    - Independent unit: own branch + standalone PR (or single-member stack).
    - Dependent chain: one branch per link; open each PR per `cpn-pr`
@@ -234,7 +268,7 @@ heartbeat, comment, complete/block, schedule, and list/show primitives.
 
 ```bash
 git worktree list && git log --graph --oneline --all -20   # tree shape on screen
-gh pr list --repo <org>/<repo> --state open          # PRs exist per leaf
+gh pr list --repo cloud-pi-native/<repo> --state open  # PRs exist per leaf
 ```
 
 DAG matches planned tree; every leaf has a PR linked to its issue; every gate

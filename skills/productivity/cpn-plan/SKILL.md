@@ -6,7 +6,7 @@ description:
   boarded issues and delivery dependencies."
 license: Apache-2.0
 metadata:
-  version: '1.2.1'
+  version: '1.2.2'
 ---
 
 # Planification de milestone
@@ -18,6 +18,21 @@ d'issue est `cpn-issue`, le remplissage des
 champs `cpn-triage`, les cartes et le champ Status `cpn-project`, le cycle
 d'exécution `cpn-dev` ; ce skill possède la décomposition, l'ordre et le
 remplissage du milestone, pas leur mécanique.
+
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## Prérequis
 
@@ -134,8 +149,3 @@ gh issue list -R "$REPO" --json number,milestone \
 Fini quand chaque unité approuvée est ouverte et triée sur le milestone,
 les dépendances et liens natifs sont vérifiés, et chaque nouvelle issue
 est confirmée dans le Backlog du PI courant, sans affectation à `PI`.
-
-## See also
-
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.

@@ -3,7 +3,7 @@ name: cpn-release-notes
 description: Use when preparing, updating, or reviewing a human-readable dso-console release note for an RC or stable release.
 license: Apache-2.0
 metadata:
-  version: '3.0.1'
+  version: '3.0.2'
 ---
 
 # Console release notes
@@ -26,6 +26,21 @@ tag, if its GitHub Release is missing, do not substitute or edit another
 Release; report the blocker. For each unmilestoned
 functional change, ask a direct yes/no inclusion question and wait for its
 answer before adding it to the note or Mattermost file.
+
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## Collect and verify
 
@@ -171,8 +186,3 @@ frontmatter and audit, and the workflow changes only the GitHub description.
   unknown upgrade consequences require clarification, not reassurance.
 - Do not ask users to reconfirm a supplied value or an approval condition that
   repository evidence already verifies; report the verification and continue.
-
-## See also
-
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.

@@ -6,7 +6,7 @@ description:
   parking, or exhausted budget."
 license: Apache-2.0
 metadata:
-  version: '1.0.1'
+  version: '1.0.2'
 ---
 
 # Boucle d'itération
@@ -20,6 +20,21 @@ et le routage — le cycle d'une unité est `cpn-dev`, l'isolation
 Garde-fou d'entrée : `cpn-plan` a tourné à terme — la boucle consomme un
 milestone planifié et boardé. Board vide ou backlog non planifié → retour à
 `cpn-plan`, jamais de tirage improvisé.
+
+## Org scope
+
+This skill assumes the **cloud-pi-native** org only.
+
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
+  discussions, PR bodies) is French; commit messages are English,
+  conventional-commit, SSH-signed, with the
+  `Co-authored-by: Automata <automata@shikanime.studio>` trailer.
+- Push to `origin` only; PRs land on `main` through the merge queue
+  (rebase) after one approving review and a green `Check jobs status`.
+- PR↔issue linkage: `Refs #N`; never open a PR without an issue.
+- Lifecycle: discussion → issue → issue comments → PR.
 
 ## Prérequis
 
@@ -92,8 +107,3 @@ gh pr view <PR> -R "$REPO" --json state,url \
 
 Fini quand chaque carte tirée est livrée, garée bloquée avec rationale, ou
 que le budget expire avec le rapport disant lequel des trois.
-
-## See also
-
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.

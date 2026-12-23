@@ -5,10 +5,10 @@ description:
   isolation, quality gates, PR workflow, or local Playwright E2E testing."
 license: Apache-2.0
 metadata:
-  version: '1.5.0'
+  version: '1.5.1'
 ---
 
-# Console dev workflow
+# Dev workflow
 
 ## Stack
 
@@ -21,8 +21,10 @@ metadata:
 ## Prerequisites
 
 ```bash
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 gh api user --jq .login # authenticated
-gh api repos/cloud-pi-native/console --jq .viewerPermission # need write
+gh api repos/$REPO --jq .viewerPermission # need write
 node --version && pnpm --version # Node >= 26, pnpm >= 11.8
 git status --porcelain # clean checkout
 ```
@@ -147,7 +149,7 @@ full pass comes up empty:
    workspace, never a rewrite. The flag test applies: the finding is
    introduced by the change, discrete, and has a demonstrable call path.
    Push to the same branch and verify the PR head moved with
-   `gh pr view -R cloud-pi-native/console --json headRefOid`.
+   `gh pr view -R "$REPO" --json headRefOid`.
 4. Repeat until a pass over the final head yields no new blocking or
    important finding. Post one head-pinned review per head per `cpn-review`.
    Mark files viewed.

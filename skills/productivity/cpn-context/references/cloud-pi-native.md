@@ -3,9 +3,11 @@
 Environment facts for running the workflow family in cloud-pi-native repos
 (loaded by `cpn-context` when operating in cloud-pi-native repos):
 
-- Org identity: `cloud-pi-native`; default repo `console`. Artifact language
-  for user-facing text (issues, discussions, PRs) is French; commits are
-  English.
+- Org identity: `cloud-pi-native`. Target repo: any `cloud-pi-native` repo —
+  resolve it from the task or the checkout (`gh repo view --json
+  nameWithOwner --jq .nameWithOwner`); `console` is the most-worked one.
+  Artifact language for user-facing text (issues, discussions, PRs) is
+  French; commits are English.
 - Effective permissions: `yorha-operator` holds `pull` only on cpn repos —
   `.permissions.triage: false` and `.permissions.push: false`.
   No push, no issue-metadata

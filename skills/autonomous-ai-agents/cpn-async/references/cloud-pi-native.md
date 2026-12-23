@@ -1,10 +1,12 @@
 # cloud-pi-native Specifics for Parallel Fan-Out
 
-Load when working in the cloud-pi-native/console repository.
+Load when working in any cloud-pi-native repository.
 
 ## Org identity
 
-- Default repo: `cloud-pi-native/console`; push to `origin` only (the org
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one; push to `origin` only (the org
   remote), PRs opened with `--head cloud-pi-native:<branch>`.
 - Commit attribution trailer on every commit (operator instruction):
   `Co-authored-by: Automata <automata@shikanime.studio>`.

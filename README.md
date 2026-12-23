@@ -5,9 +5,9 @@ The agent skills catalog of the **cloud-pi-native** org, for any
 Vibe, Claude Code, Codex, …).
 
 Every skill carries the **`cpn-*`** prefix and this catalog assumes the
-**cloud-pi-native** org only: skills target `cloud-pi-native` repos (default
-`cloud-pi-native/console`) and never branch on another org. The console
-skills were migrated from
+**cloud-pi-native** org only: skills target any `cloud-pi-native` repo,
+resolved from the task or the checkout, and never branch on another org.
+The console skills were migrated from
 [`cloud-pi-native/console`](https://github.com/cloud-pi-native/console)
 (where they lived under `.agents/skills/`), and the console-relevant
 lifecycle workflows were re-adapted here under `cpn-*` names.
@@ -137,7 +137,7 @@ Operates on code: the authoring family, the local code loop, and the GitHub revi
 | `cpn-pr` | Use when drafting or revising pull request titles and descriptions, opening, updating or triaging a PR, rebasing its branch, or resolving pull request conflicts in this repo. |
 | `cpn-project` | Use when boarding an issue or PR on the Socle project or setting its Status to the real phase: runtime resolution of the board and field ids, onboarding, transitions, drift audit. |
 | `cpn-review` | Use when reviewing a PR or reconciling its review threads in this repo: ticket/Epic scope, documentation and downstream impact, French findings, DoD ledger, never merge. |
-| `cpn-test` | Use when running or interpreting the console test stack — unit, e2e, migration validation or the SonarQube gate — before pushing or on red CI. |
+| `cpn-test` | Use when the target repo is the console-family monorepo and you run or interpret its test stack — unit, e2e, migration validation or the SonarQube gate — before pushing or on red CI. |
 | `cpn-triage` | Use when triaging issues or PRs in this repo, one item or the whole backlog: sweep untriaged items, fill every empty derivable field, and requalify items whose evidence moved after triage. |
 
 ### Security

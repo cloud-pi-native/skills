@@ -1,9 +1,9 @@
 ---
 name: cpn-test
-description: Use when running or interpreting the console test stack — unit, e2e, migration validation or the SonarQube gate — before pushing or on red CI.
+description: Use when the target repo is the console-family monorepo and you run or interpret its test stack — unit, e2e, migration validation or the SonarQube gate — before pushing or on red CI.
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
 # Routines de test console
@@ -72,8 +72,10 @@ passe-la explicitement — le run vérifie cette ref, il n'enqueue pas
 la PR et ne remplace pas les checks du merge group :
 
 ```
-ref=$(gh pr view <n> --repo cloud-pi-native/console --json headRefName --jq .headRefName) &&
-  gh workflow run workflow-merge-queue.yml -R cloud-pi-native/console --ref "$ref"
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+ref=$(gh pr view <n> --repo "$REPO" --json headRefName --jq .headRefName) &&
+  gh workflow run workflow-merge-queue.yml -R "$REPO" --ref "$ref"
 ```
 
 À utiliser pour `preview`/`built` après coup ou pour diagnostiquer les

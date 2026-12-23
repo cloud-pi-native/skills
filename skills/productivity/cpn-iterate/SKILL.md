@@ -6,7 +6,7 @@ description:
   parking, or exhausted budget."
 license: Apache-2.0
 metadata:
-  version: '1.0.0'
+  version: '1.0.1'
 ---
 
 # Boucle d'itération
@@ -23,9 +23,14 @@ milestone planifié et boardé. Board vide ou backlog non planifié → retour �
 
 ## Prérequis
 
+Le dépôt cible est le dépôt cloud-pi-native nommé par la tâche, sinon
+celui du checkout.
+
 ```bash
 gh api user --jq .login # authentifié
-gh api repos/cloud-pi-native/console --jq .viewerPermission # write
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+gh api repos/$REPO --jq .viewerPermission # write
 ```
 
 Un prérequis manquant est un blocage signalé, jamais un contournement
@@ -80,8 +85,8 @@ ne coupe pas de release elle-même.
 
 ```bash
 # par itération : la carte a bougé et les preuves existent
-gh issue view <N> -R cloud-pi-native/console --json state -q .state
-gh pr view <PR> -R cloud-pi-native/console --json state,url \
+gh issue view <N> -R "$REPO" --json state -q .state
+gh pr view <PR> -R "$REPO" --json state,url \
   -q '"\(.state) \(.url)"'
 ```
 

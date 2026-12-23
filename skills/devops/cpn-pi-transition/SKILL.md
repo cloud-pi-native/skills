@@ -6,7 +6,7 @@ description:
   preparing an end-of-PI release review."
 license: Apache-2.0
 metadata:
-  version: 1.0.1
+  version: 1.0.2
 ---
 
 # Transition de PI
@@ -23,11 +23,17 @@ Demander ou confirmer : dépôt, numéro du Projet, champ d’itération (par d�
 
 Ne déduire aucune version du nom d’un PI. Une règle telle que `PI17 5` → `9.26.0` doit être fournie ou confirmée.
 
+Le dépôt cible est le dépôt cloud-pi-native nommé par la tâche, sinon celui
+du checkout.
+
 ```bash
 gh auth status
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 gh project field-list <PROJECT_NUMBER> --owner cloud-pi-native --format json
 gh project item-list <PROJECT_NUMBER> --owner cloud-pi-native --limit 1000 --format json
-gh issue list --repo cloud-pi-native/console --state all --limit 1000 --json number,state,milestone,title
+gh issue list --repo "$REPO" --state all --limit 1000 \
+  --json number,state,milestone,title
 ```
 
 `read:project` est requis pour l’audit ; `project` est requis avant toute écriture. Si absent, s’arrêter sans mutation et indiquer :
@@ -63,7 +69,7 @@ Après approbation seulement, modifier exclusivement les champs validés :
 ```bash
 gh project item-edit --id <ITEM_ID> --project-id <PROJECT_ID> \
   --field-id <PI_FIELD_ID> --iteration-id <ITERATION_ID>
-gh issue edit <ISSUE_NUMBER> --repo cloud-pi-native/console \
+gh issue edit <ISSUE_NUMBER> --repo "$REPO" \
   --milestone <MILESTONE>
 ```
 

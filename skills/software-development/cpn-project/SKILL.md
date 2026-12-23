@@ -6,7 +6,7 @@ description:
   onboarding, transitions, drift audit."
 license: Apache-2.0
 metadata:
-  version: '1.3.0'
+  version: '1.3.1'
 ---
 
 # Cartes et statut sur le Projet Socle
@@ -23,12 +23,16 @@ labels, assignee, milestone) sont `cpn-triage`.
 
 ## Prérequis
 
+- Le dépôt cible est le dépôt cloud-pi-native nommé par la tâche, sinon
+  celui du checkout.
 - `gh` authentifié ; `read:project` requis pour l'audit, `project` avant
   toute écriture — si absent, s'arrêter sans mutation et indiquer :
 
 ```bash
 gh auth refresh -s read:project
 gh auth refresh -s project
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 ```
 
 - Numéro du Projet confirmé pour la session (mécanique de confirmation :
@@ -138,7 +142,7 @@ Absent du résultat = carte non boardée → étape 2.
 
 ```bash
 gh project item-add <NUMÉRO> --owner cloud-pi-native \
-  --url https://github.com/cloud-pi-native/console/issues/<N>
+  --url "https://github.com/$REPO/issues/<N>"
 # PR : même commande avec l'URL de la PR ; content.type les distingue
 ```
 

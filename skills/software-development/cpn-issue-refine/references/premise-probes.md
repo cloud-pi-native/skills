@@ -2,7 +2,7 @@
 
 Offloaded from SKILL.md. The body's premises are claims to verify, not facts
 to inherit. Each section is the probe to run before accepting a premise or a
-ledger criterion. Learned refining cloud-pi-native/console audit-gap issues.
+ledger criterion. Learned refining cloud-pi-native audit-gap issues.
 
 ## Metric vehicles (node_exporter textfile)
 

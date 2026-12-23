@@ -3,16 +3,17 @@ name: cpn-release-notes
 description: Use when preparing, updating, or reviewing a human-readable dso-console release note for an RC or stable release.
 license: Apache-2.0
 metadata:
-  version: '3.0.0'
+  version: '3.0.1'
 ---
 
 # Console release notes
 
 Produce a French, user-facing note from verifiable evidence. The milestone
 states the intended scope; the candidate Git range proves delivery. For the
-regular RC/stable cycle from 10.0.0, follow the [Console release procedure](https://github.com/cloud-pi-native/console/blob/main/RELEASE.md):
-prepare before the tag and verify the frozen result after it. Do not republish
-older tags to apply this process retroactively.
+regular RC/stable cycle from 10.0.0, follow the release procedure in the
+target repo's `RELEASE.md`: prepare before the tag and verify the frozen
+result after it. Do not republish older tags to apply this process
+retroactively.
 
 Safety invariants: write nothing until the user approves the complete preview.
 A candidate tag containing `-rc` always has `status: draft`; only a stable tag
@@ -27,6 +28,10 @@ functional change, ask a direct yes/no inclusion question and wait for its
 answer before adding it to the note or Mattermost file.
 
 ## Collect and verify
+
+The target repo is the cloud-pi-native repo named by the task, else the
+checkout's; resolve it with
+`gh repo view --json nameWithOwner --jq .nameWithOwner`.
 
 Accept a single request containing any known values and decisions. Do not ask
 again for information the user explicitly supplied or confirmed. Verify every

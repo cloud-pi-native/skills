@@ -6,10 +6,10 @@ description:
   issue when converged."
 license: Apache-2.0
 metadata:
-  version: 1.2.0
+  version: 1.2.1
 ---
 
-# Console discussions
+# Discussions
 
 Discussions are the convergence phase before an issue exists. An RFC lands
 here, not in an issue. Once converged, the outcome is an issue — a discussion
@@ -17,8 +17,13 @@ never carries implementation work.
 
 ## Prerequisites
 
-- Discussions enabled on `cloud-pi-native/console`.
+- Discussions enabled on the target repo.
 - `gh` authenticated; discussion writes need GraphQL, not REST.
+
+```bash
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+```
 
 An unmet requirement is a reported blocker, never a silent scope change.
 
@@ -29,7 +34,7 @@ An unmet requirement is a reported blocker, never a silent scope change.
 2. Discover the real categories at runtime, never from memory:
 
 ```bash
-gh api graphql -f query='{ repository(owner:"cloud-pi-native",name:"console"){
+gh api graphql -f query='{ repository(owner:"cloud-pi-native", name:"<REPO>"){
   discussionCategories(first:20){ nodes{ id name } } } }'
 ```
 

@@ -1,9 +1,9 @@
 ---
 name: cpn-triage
-description:
-  "Use when triaging issues or PRs in this repo, one item or the whole
-  backlog: sweep untriaged items, fill every empty derivable field,
-  and requalify items whose evidence moved after triage."
+description: >-
+  Use when triaging issues or PRs in this repo, one item or the whole backlog:
+  sweep untriaged items, fill every empty derivable field, and requalify items
+  whose evidence moved after triage.
 license: Apache-2.0
 metadata:
   version: '1.2.3'

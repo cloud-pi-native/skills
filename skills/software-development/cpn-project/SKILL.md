@@ -1,9 +1,9 @@
 ---
 name: cpn-project
-description:
-  "Use when boarding an issue or PR on the Socle project or setting its
-  Status to the real phase: runtime resolution of the board and field ids,
-  onboarding, transitions, drift audit."
+description: >-
+  Use when boarding an issue or PR on the Socle project or setting its Status to
+  the real phase: runtime resolution of the board and field ids, onboarding,
+  transitions, drift audit.
 license: Apache-2.0
 metadata:
   version: '1.3.1'

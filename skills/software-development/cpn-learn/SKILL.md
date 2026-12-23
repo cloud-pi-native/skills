@@ -1,9 +1,9 @@
 ---
 name: cpn-learn
-description:
-  "Use when turning a source — doc URL, code directory, book, spec, notes —
-  into a skill, or creating, changing or evaluating a catalog skill from
-  scratch: design approval, with/without comparison."
+description: >-
+  Use when turning a source — doc URL, code directory, book, spec, notes — into
+  a skill, or creating, changing or evaluating a catalog skill from scratch:
+  design approval, with/without comparison.
 license: Apache-2.0
 metadata:
   version: '0.1.0'

@@ -1,9 +1,9 @@
 ---
 name: cpn-issue
-description:
-  "Use when drafting or revising issue titles and descriptions, opening,
-  triaging, or closing an issue in this repo, including epics and their
-  GitHub sub-issues."
+description: >-
+  Use when drafting or revising issue titles and descriptions, opening,
+  triaging, or closing an issue in this repo, including epics and their GitHub
+  sub-issues.
 license: Apache-2.0
 metadata:
   version: 1.6.1

@@ -1,8 +1,8 @@
 ---
 name: cpn-dev
-description:
-  "Use when contributing to this repo: issue-first lifecycle, workspace
-  isolation, quality gates, PR workflow, or local Playwright E2E testing."
+description: >-
+  Use when contributing to this repo: issue-first lifecycle, workspace
+  isolation, quality gates, PR workflow, or local Playwright E2E testing.
 license: Apache-2.0
 metadata:
   version: '1.5.1'

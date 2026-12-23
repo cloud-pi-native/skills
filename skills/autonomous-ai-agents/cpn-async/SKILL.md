@@ -1,6 +1,6 @@
 ---
 name: cpn-async
-description:
+description: >-
   Use when splitting multi-unit work into parallel, isolated git worktrees
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
 version: 0.1.7

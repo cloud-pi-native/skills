@@ -1,8 +1,8 @@
 ---
 name: cpn-merge
-description:
-  "Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and
-  human approval gates, then land through the merge queue (rebase)."
+description: >-
+  Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and
+  human approval gates, then land through the merge queue (rebase).
 license: Apache-2.0
 metadata:
   version: 1.3.1

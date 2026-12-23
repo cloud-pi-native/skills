@@ -1,9 +1,9 @@
 ---
 name: cpn-socle-upgrade
-description:
-  "Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x
-  bumps, Keycloak Bitnami→keycloakx migration, SonarQube Community Build,
-  through the socle render → GitOps → Argo CD loop."
+description: >-
+  Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x bumps,
+  Keycloak Bitnami→keycloakx migration, SonarQube Community Build, through the
+  socle render → GitOps → Argo CD loop.
 version: 1.0.0
 author: Automata
 license: Apache-2.0

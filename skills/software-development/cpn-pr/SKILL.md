@@ -1,9 +1,9 @@
 ---
 name: cpn-pr
-description:
-  "Use when drafting or revising pull request titles and descriptions,
-  opening, updating or triaging a PR, rebasing its branch, or resolving
-  pull request conflicts in this repo."
+description: >-
+  Use when drafting or revising pull request titles and descriptions, opening,
+  updating or triaging a PR, rebasing its branch, or resolving pull request
+  conflicts in this repo.
 license: Apache-2.0
 metadata:
   version: 1.6.1

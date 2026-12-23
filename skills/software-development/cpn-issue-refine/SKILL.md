@@ -1,6 +1,6 @@
 ---
 name: cpn-issue-refine
-description:
+description: >-
   Use when iterating a problem to convergence inside its GitHub issue via
   research and comments before deriving the PR.
 version: 0.1.2

@@ -1,9 +1,9 @@
 ---
 name: cpn-edit
-description:
-  "Use when a write-phase change needs authoring conventions: match edited
-  files to a topic in the index and load its reference (TS, console domain
-  code, k8s/helm, prose, GitHub text, skills)."
+description: >-
+  Use when a write-phase change needs authoring conventions: match edited files
+  to a topic in the index and load its reference (TS, console domain code,
+  k8s/helm, prose, GitHub text, skills).
 version: 1.0.0
 author: Automata
 license: Apache-2.0

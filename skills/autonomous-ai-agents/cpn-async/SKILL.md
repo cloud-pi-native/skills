@@ -3,7 +3,7 @@ name: cpn-async
 description:
   Use when splitting multi-unit work into parallel, isolated git worktrees
   (depth-tree fan-out) and landing as independent plain `gh pr` merges.
-version: 0.1.6
+version: 0.1.7
 author: Automata
 license: Apache-2.0
 metadata:
@@ -34,8 +34,10 @@ onto git's commit DAG as plain `gh pr` merges. Core splitting component of
 `cpn-dev`.
 
 Org specifics live in `references/cloud-pi-native.md` — this catalog assumes
-the cloud-pi-native org only (default repo `cloud-pi-native/console`: French
-artifacts, co-author trailer, draft PRs with `Refs #N`).
+the cloud-pi-native org only: French artifacts, co-author trailer, draft PRs
+with `Refs #N`. Resolve the target repo from the task or the checkout, e.g.
+`gh repo view --json nameWithOwner --jq .nameWithOwner`; `console` is the
+most-worked one.
 
 ## Plan lookup
 

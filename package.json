@@ -151,7 +151,7 @@
       },
       {
         "name": "cpn-test",
-        "description": "Use when running or interpreting the console test stack — unit, e2e, migration validation or the SonarQube gate — before pushing or on red CI.",
+        "description": "Use when the target repo is the console-family monorepo and you run or interpret its test stack — unit, e2e, migration validation or the SonarQube gate — before pushing or on red CI.",
         "path": "skills/software-development/cpn-test"
       },
       {

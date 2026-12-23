@@ -6,10 +6,10 @@ description:
   pull request conflicts in this repo."
 license: Apache-2.0
 metadata:
-  version: 1.6.0
+  version: 1.6.1
 ---
 
-# Console pull requests
+# Pull requests
 
 ## Write for everyone interested in the project
 
@@ -27,7 +27,9 @@ Apply these rules when drafting or revising a **title and description**, not onl
 
 ```bash
 gh api user --jq .login # authenticated
-gh api repos/cloud-pi-native/console --jq .viewerPermission # write, origin-only
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+gh api repos/$REPO --jq .viewerPermission # write, origin-only
 git fetch origin && git rebase origin/main # current, no conflicts
 ```
 
@@ -119,7 +121,7 @@ Keep this operation separate from landing (`cpn-merge`).
   unrecorded — say so. The textual reference does not replace the native link:
 
 ```bash
-gh pr create --repo cloud-pi-native/console --draft --base main \
+gh pr create --repo "$REPO" --draft --base main \
   --head <branch> \
   --title "<type>: <subject>" \
   --body-file <body> --reviewer cloud-pi-native/socle
@@ -178,7 +180,7 @@ Set each empty, determinable field, additively (`--add-label` /
   others with a one-line justification, never silently. New commits void
   prior review and CI; re-run the ready gate on the new head.
 - **Flip to ready only at the gate:** CI green on the pushed head, body
-  reconciled with the diff, then `gh pr ready <N> --repo cloud-pi-native/console`.
+  reconciled with the diff, then `gh pr ready <N> --repo "$REPO"`.
   Verify with `gh pr view <N> --json isDraft` → `false`.
 - CI includes the SonarQube Quality Gate. For a manual diagnostic run of
   Merge Queue, resolve the PR head branch and pass it explicitly (same-repo
@@ -186,8 +188,8 @@ Set each empty, determinable field, additively (`--add-label` /
   replace checks on the actual merge group:
 
 ```bash
-ref=$(gh pr view <N> --repo cloud-pi-native/console --json headRefName --jq .headRefName) &&
-  gh workflow run workflow-merge-queue.yml --repo cloud-pi-native/console --ref "$ref"
+ref=$(gh pr view <N> --repo "$REPO" --json headRefName --jq .headRefName) &&
+  gh workflow run workflow-merge-queue.yml --repo "$REPO" --ref "$ref"
 ```
 
 Landing once gates pass (ledger, threads, CI, human approval): `cpn-merge`.

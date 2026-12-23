@@ -3,7 +3,7 @@ name: cpn-issue-refine
 description:
   Use when iterating a problem to convergence inside its GitHub issue via
   research and comments before deriving the PR.
-version: 0.1.1
+version: 0.1.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -149,7 +149,9 @@ References only; convergence passes before `cpn-pr` handoff.
 ## Repo-specific notes
 
 Read `references/cloud-pi-native.md` when refining an issue in a
-cloud-pi-native repo (French refinement comments, ledger wording).
+cloud-pi-native repo (French refinement comments, ledger wording). The
+target repo is the cloud-pi-native repo named by the task, else the
+checkout's.
 
 ## See also
 

@@ -49,9 +49,9 @@ auditSha256: <SHA-256 du fichier audit relu>
 ```
 
 Les deux derniers champs sont des preuves internes, requises dans le flux
-régulier à partir de 10.0.0. Les calculer comme indiqué dans la
-[procédure](https://github.com/cloud-pi-native/console/blob/main/RELEASE.md#avant-le-tag-rc-et-stable) ; ils ne sont pas inclus
-dans les rendus publics.
+régulier à partir de 10.0.0. Les calculer comme indiqué dans la procédure
+`RELEASE.md` du dépôt cible ; ils ne sont pas inclus dans les rendus
+publics.
 
 ### Rubriques conditionnelles
 

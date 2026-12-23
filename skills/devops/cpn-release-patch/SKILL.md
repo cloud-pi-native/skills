@@ -5,10 +5,10 @@ description:
   are the backport set, duplicated onto the base tag with plain git."
 license: Apache-2.0
 metadata:
-  version: 1.1.0
+  version: 1.1.1
 ---
 
-# Console hotfix backport
+# Hotfix backport
 
 Cut `hotfix/<x.y.z>` from the previous patch tag so release-please opens the
 patch release PR. The backport set is the **target milestone's own merged
@@ -18,13 +18,19 @@ in-milestone commits vs 35 from the diff).
 
 ## Prerequisites
 
-- Write access:
-  `gh api repos/cloud-pi-native/console --jq .viewerPermission`.
+The target repo is the checkout's. Resolve it once:
+
+```bash
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+```
+
+- Write access: `gh api repos/$REPO --jq .viewerPermission`.
 - Tag exists: `git rev-parse -q --verify <tag>`; fetch tags and branches from
-  the console remote before reading them
+  the target repo's remote before reading them
   (`git fetch origin --tags --prune`).
 - The next patch milestone exists and is open:
-  `gh api 'repos/cloud-pi-native/console/milestones?state=open'`.
+  `gh api "repos/$REPO/milestones?state=open"`.
 
 An unmet requirement is a reported blocker, never a silent scope change.
 
@@ -35,9 +41,9 @@ An unmet requirement is a reported blocker, never a silent scope change.
    API returns `pull_request.merge_commit_sha: null`:
 
 ```bash
-gh api "repos/cloud-pi-native/console/issues?milestone=<num>&state=closed" \
+gh api "repos/$REPO/issues?milestone=<num>&state=closed" \
   --jq '.[] | select(.pull_request != null) | .number'
-gh api repos/cloud-pi-native/console/pulls/<n> --jq .merge_commit_sha
+gh api repos/$REPO/pulls/<n> --jq .merge_commit_sha
 # drop nulls / duplicates, keep the result in /tmp/backport-ids.txt
 # (one SHA per line)
 ```

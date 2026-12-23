@@ -5,10 +5,10 @@ description:
   human approval gates, then land through the merge queue (rebase)."
 license: Apache-2.0
 metadata:
-  version: 1.3.0
+  version: 1.3.1
 ---
 
-# Console PR landing
+# PR landing
 
 Landing only — never opens (`cpn-pr`), reviews, or reconciles (`cpn-review`)
 here.
@@ -19,7 +19,10 @@ here.
 fini is checked with evidence. An unchecked box blocks the merge:
 
 ```bash
-gh issue view <N> --repo cloud-pi-native/console --json body --jq .body
+# target repo: the cloud-pi-native repo of the PR under work,
+# else the checkout's
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+gh issue view <N> --repo "$REPO" --json body --jq .body
 ```
 
 **2 — Threads reconciled.** Every inline review thread resolved — the
@@ -28,7 +31,7 @@ gh issue view <N> --repo cloud-pi-native/console --json body --jq .body
 **3 — CI green.**
 
 ```bash
-gh pr checks <M> --repo cloud-pi-native/console
+gh pr checks <M> --repo "$REPO"
 ```
 
 **4 — Human approval on the current head.** A push after approval dismisses
@@ -36,7 +39,7 @@ it (`dismiss_stale_reviews_on_push`), and an approval bound to an older head
 does not count; re-request review after any push:
 
 ```bash
-R=cloud-pi-native/console; M=<PR>
+R="$REPO"; M=<PR>
 HEAD=$(gh pr view "$M" -R "$R" --json headRefOid -q .headRefOid)
 gh api "repos/$R/pulls/$M/reviews" --paginate \
   --jq 'map(select(.state == "APPROVED" and .commit_id == "'"$HEAD"'")) | length > 0'
@@ -58,15 +61,15 @@ stale gates.
 Step 1 — watch, observe only:
 
 ```bash
-gh run watch --exit-status --repo cloud-pi-native/console \
-  $(gh run list --repo cloud-pi-native/console --branch <branch> --limit 1 \
+gh run watch --exit-status --repo "$REPO" \
+  $(gh run list --repo "$REPO" --branch <branch> --limit 1 \
     --json databaseId -q '.[0].databaseId')
 ```
 
 Step 2 — re-verify the gates on the current head, then enter the queue:
 
 ```bash
-gh pr merge <M> --repo cloud-pi-native/console --auto --rebase
+gh pr merge <M> --repo "$REPO" --auto --rebase
 ```
 
 The queue validates the enqueued head itself; the "merge method set by
@@ -84,12 +87,12 @@ Re-verify all gates, including human approval on the new head, before re-arming
 
 ## Post-merge
 
-1. `gh pr view <M> --repo cloud-pi-native/console --json state` → `MERGED`.
+1. `gh pr view <M> --repo "$REPO" --json state` → `MERGED`.
 2. **Manual acceptance** — a merge is a claim, not a verified outcome:
    surface the deployed state and let the user validate. Never close the
    issue on merge alone.
 3. Close the issue deliberately — tasklist N/N plus acceptance — then
-   `gh issue close <N> -R cloud-pi-native/console -c "Réglée par <PR URL>"`.
+   `gh issue close <N> -R "$REPO" -c "Réglée par <PR URL>"`.
 4. Rebase stacked PRs onto the new `main`.
 5. Cleanup: `git worktree remove ../console.<topic>` and
    `git branch -d <branch>` (`cpn-delegate` · After landing).
@@ -113,8 +116,8 @@ Conflict-resolution scenarios: [evals/evals.json](evals/evals.json).
 ## Verify
 
 ```bash
-gh pr view <M> --repo cloud-pi-native/console --json state,mergeCommit
-gh pr list --repo cloud-pi-native/console --state open
+gh pr view <M> --repo "$REPO" --json state,mergeCommit
+gh pr list --repo "$REPO" --state open
 ```
 
 ## See also

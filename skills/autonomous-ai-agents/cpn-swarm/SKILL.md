@@ -4,7 +4,7 @@ description:
   Use when distributing a task across a cluster of agents over A2A — route by
   capability need, machine resource, and runner pressure, optionally in a
   disposable sandbox.
-version: 0.2.1
+version: 0.2.2
 author: Automata
 license: Apache-2.0
 metadata:
@@ -33,9 +33,11 @@ each unit by the capability it needs, the machine it should run on, and the live
 resource pressure on the runner — then optionally run the whole swarm inside a
 disposable sandbox so a misroute costs nothing.
 
-Read `references/cloud-pi-native.md` (this catalog assumes the
-cloud-pi-native org; default repo `cloud-pi-native/console`: reconciliation
-repo, French issue language, no-swarm-for-siblings rule).
+Read `references/cloud-pi-native.md` — this catalog assumes the
+cloud-pi-native org; resolve the target repo from the task or the checkout,
+e.g. `gh repo view --json nameWithOwner --jq .nameWithOwner`. `console` is
+the most-worked one: reconciliation repo, French issue language,
+no-swarm-for-siblings rule.
 
 This skill is a router, not a transport. It decides *what goes where*; A2A and
 the harness delegation primitive (mapping:

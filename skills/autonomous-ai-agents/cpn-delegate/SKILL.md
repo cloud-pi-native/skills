@@ -5,13 +5,17 @@ description:
   working surface for every implementation unit."
 license: Apache-2.0
 metadata:
-  version: 1.0.0
+  version: 1.0.1
 ---
 
-# Console work isolation
+# Work isolation
 
 One unit of work = one worktree off `origin/main`. A checkout holding
 unrelated work in progress is never the editing surface.
+
+Resolve the target repo from the task or the checkout, e.g.
+`gh repo view --json nameWithOwner --jq .nameWithOwner`; worktrees are
+named `<repo>.<topic>`.
 
 ## Procedure
 
@@ -19,8 +23,8 @@ unrelated work in progress is never the editing surface.
    inside it:
 
 ```bash
-git worktree add ../console.<topic> -b <branch> origin/main
-cd ../console.<topic>
+git worktree add ../<repo>.<topic> -b <branch> origin/main
+cd ../<repo>.<topic>
 ```
 
 - `<branch>` = `<type>/<slug>`, prefix matching the commit type
@@ -44,7 +48,7 @@ git push -u origin <branch>
 From the original repo root:
 
 ```bash
-git worktree remove ../console.<topic>
+git worktree remove ../<repo>.<topic>
 git branch -d <branch>
 git fetch --prune
 ```

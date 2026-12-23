@@ -6,22 +6,24 @@ description:
   GitHub sub-issues."
 license: Apache-2.0
 metadata:
-  version: 1.6.0
+  version: 1.6.1
 ---
 
-# Console issues
+# Issues
 
 Issue-first repo norm: no PR without an issue behind it (lifecycle in the
 `cpn-dev` skill, link-up in `cpn-pr`).
 
 ## Prerequisites
 
-- Issues live on `cloud-pi-native/console`.
+- Issues live on the target repo.
 - `gh` authenticated with write access, verified:
 
 ```bash
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 gh api user --jq .login # authenticated
-gh api repos/cloud-pi-native/console --jq .viewerPermission # write to triage
+gh api repos/$REPO --jq .viewerPermission # write to triage
 ```
 
 An unmet requirement is a reported blocker, never a silent scope change.
@@ -46,7 +48,7 @@ Use the selected YAML form’s labels, section headings and title prefix (if any
 ## Open
 
 1. Search before creating — reuse a matching open issue instead of a
-   duplicate: `gh issue list --repo cloud-pi-native/console --state open
+   duplicate: `gh issue list --repo "$REPO" --state open
    --search "<keywords>"`.
 2. Resolve and apply the effective form above. For a parent issue, use the
    dedicated Épic convention below.
@@ -64,7 +66,7 @@ Use the selected YAML form’s labels, section headings and title prefix (if any
    be resolved.
 
 ```bash
-gh issue create --repo cloud-pi-native/console \
+gh issue create --repo "$REPO" \
   --title "<title from the effective form>" --label <form-label> --body-file <file>
 ```
 
@@ -122,7 +124,7 @@ que le `404` « No parent issue found » de l’endpoint `parent` pour un
 enfant dont la lecture a réussi.
 
 ```bash
-repo=cloud-pi-native/console
+repo=<org>/<repo> # résolu depuis la tâche ou le checkout
 child_id=$(gh api "repos/$repo/issues/$child" --jq .id) # arrêter si échec
 gh api "repos/$repo/issues/$child/parent" --jq .html_url
 # Arrêter si la lecture est ambiguë ou si le parent diffère de l’Épic.
@@ -152,7 +154,7 @@ Fill each empty, determinable field, additively (`--add-label` /
 have — filter labels against `gh label list`:
 
 ```bash
-gh issue edit <N> --repo cloud-pi-native/console \
+gh issue edit <N> --repo "$REPO" \
   --add-label <label> --add-assignee "$ASSIGNEE" \
   --milestone "<milestone>"
 ```
@@ -207,7 +209,7 @@ silent metadata edit is the defect this rule prevents.
   Supported:
 
   ```bash
-  gh issue close <N> --repo cloud-pi-native/console \
+  gh issue close <N> --repo "$REPO" \
     --reason duplicate --duplicate-of <M> --comment "<evidence>"
   ```
 
@@ -216,13 +218,13 @@ silent metadata edit is the defect this rule prevents.
 
   ```bash
   gh api graphql -f query='
-    query { repository(owner:"cloud-pi-native", name:"console") {
+    query { repository(owner:"cloud-pi-native", name:"<REPO>") {
       issue(number:<N>) { id } } }' --jq .data.repository.issue.id   # <NODE-ID>
   gh api graphql -f query='
     mutation($i:ID!,$d:ID!) { closeIssue(input:{issueId:$i,
       stateReason:DUPLICATE, duplicateIssueId:$d}) { issue { number state
       stateReason } } }' -f i=<NODE-ID> -f d=<CANONICAL-NODE-ID>
-  gh issue comment <N> --repo cloud-pi-native/console --body "<evidence>"
+  gh issue comment <N> --repo "$REPO" --body "<evidence>"
   ```
 
   Read the link back **on the canonical issue**, never on the duplicate:
@@ -241,7 +243,7 @@ silent metadata edit is the defect this rule prevents.
       pageInfo { hasNextPage endCursor }
       nodes { ... on MarkedAsDuplicateEvent { canonical { ... on Issue {
       number repository { name } } } duplicate { ... on Issue { number
-      repository { name } } } } } } } } }' -f o=cloud-pi-native -f n=console \
+      repository { name } } } } } } } } }' -f o=cloud-pi-native -f n=<REPO> \
       -F m=<M> -f a="" \
       --jq '.data.repository.issue.timelineItems'
   ```
@@ -264,14 +266,15 @@ through the API, and its ids are per repository, so never hardcode one:
 
 ```bash
 # list status ids — per repository
-gh api graphql -f query='{ repository(owner:"cloud-pi-native", name:"console")
+gh api graphql -f query='{ repository(owner:"cloud-pi-native", name:"<REPO>")
   { planningStatuses(first:10) { nodes { id name category { key } } } } }'
 # set (a REST PATCH with the status name also works)
 gh api graphql -f query='mutation($i:ID!,$s:ID!){ setIssueStatus(input:
   {issueId:$i,statusId:$s}){ issue { number state stateReason
   status { name } } } }' -f i=<node-id> -f s=<status-id>
 # read-back: the status and the close reason agree
-gh api repos/cloud-pi-native/console/issues/<N> --jq '{state, state_reason, status}'
+gh api repos/$REPO/issues/<N> \
+  --jq '{state, state_reason, status}'
 ```
 
 Ce statut n'est pas facultatif : tout changement lié à l'issue le déplace —
@@ -291,7 +294,7 @@ bougé est un changement incomplet.
 For a new issue, verify the Socle initialization via `cpn-project`, in addition to:
 
 ```bash
-gh issue view <N> --repo cloud-pi-native/console \
+gh issue view <N> --repo "$REPO" \
   --json number,title,labels,state
 ```
 

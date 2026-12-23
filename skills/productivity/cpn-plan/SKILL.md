@@ -6,7 +6,7 @@ description:
   boarded issues and delivery dependencies."
 license: Apache-2.0
 metadata:
-  version: '1.2.0'
+  version: '1.2.1'
 ---
 
 # Planification de milestone
@@ -23,11 +23,15 @@ remplissage du milestone, pas leur mécanique.
 
 - But convergé : la discussion est close (`cpn-discussion`) ou le but est
   énoncé par l'utilisateur comme un fait.
+- Le dépôt cible est le dépôt cloud-pi-native nommé par la tâche, sinon
+  celui du checkout.
 - `gh` authentifié avec accès en écriture, vérifié :
 
 ```bash
 gh api user --jq .login # authentifié
-gh api repos/cloud-pi-native/console --jq .viewerPermission # write
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+gh api repos/$REPO --jq .viewerPermission # write
 ```
 
 Un prérequis manquant est un blocage signalé, jamais un contournement
@@ -77,8 +81,8 @@ prend le plus haut patch ouvert de la ligne mineure courante :
 ```bash
 # payload.json : {"title": "<version>", "state": "open",
 #                 "description": "<but en une ligne>"} — pas de due_on
-gh api repos/cloud-pi-native/console/milestones --input payload.json
-gh api repos/cloud-pi-native/console/milestones --jq '.[].title' # relecture
+gh api repos/$REPO/milestones --input payload.json
+gh api repos/$REPO/milestones --jq '.[].title' # relecture
 ```
 
 Pas de `due_on` sans échéance réelle énoncée : une date est un engagement,
@@ -121,8 +125,8 @@ distincte de planification d'une itération (`cpn-project`).
 ## Vérification
 
 ```bash
-gh api repos/cloud-pi-native/console/milestones --jq '.[].title'
-gh issue list -R cloud-pi-native/console --json number,milestone \
+gh api repos/$REPO/milestones --jq '.[].title'
+gh issue list -R "$REPO" --json number,milestone \
   --jq '.[] | select(.milestone.title == "<version>") | .number'
 # plus la relecture Socle de cpn-project pour chaque nouvelle issue
 ```

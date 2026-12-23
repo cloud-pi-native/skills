@@ -6,10 +6,10 @@ description:
   and requalify items whose evidence moved after triage."
 license: Apache-2.0
 metadata:
-  version: '1.2.2'
+  version: '1.2.3'
 ---
 
-# Triage console
+# Triage
 
 Remplir chaque champ vide et déterminable des issues et PR ouvertes, ne rien
 inventer, vérifier chaque écriture par relecture. La création d'issue est
@@ -21,9 +21,14 @@ métadonnées, sur un item ou sur tout le dépôt.
 
 ## Prérequis
 
+Le dépôt cible est le dépôt cloud-pi-native nommé par la tâche, sinon
+celui du checkout.
+
 ```bash
+# target repo of the checkout
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 gh api user --jq .login # authentifié
-gh api repos/cloud-pi-native/console --jq .permissions.push # true pour trier
+gh api repos/$REPO --jq .permissions.push # true pour trier
 ```
 
 Un prérequis manquant est un blocage signalé, jamais un contournement
@@ -34,7 +39,7 @@ silencieux.
 - `#N` → item. Classer en un appel :
 
 ```bash
-gh api repos/cloud-pi-native/console/issues/N \
+gh api repos/$REPO/issues/N \
   --jq 'if has("pull_request") then "pr" else "issue" end'
 ```
 
@@ -42,7 +47,7 @@ gh api repos/cloud-pi-native/console/issues/N \
   incomplètes, calculé contre ce que le dépôt supporte réellement :
 
 ```bash
-python3 skills/software-development/cpn-triage/scripts/scan-untriaged.py cloud-pi-native/console
+python3 skills/software-development/cpn-triage/scripts/scan-untriaged.py "$REPO"
 ```
 
 Les scripts vivent dans ce skill : s'ils sont absents du dépôt courant, le
@@ -57,13 +62,13 @@ fausses, sweep tronqué ou vide).
 ## Découvrir d'abord
 
 `python3 skills/software-development/cpn-triage/scripts/discover-metadata.py
-cloud-pi-native/console` fait foi : une classe absente de sa sortie reste
+"$REPO"` fait foi : une classe absente de sa sortie reste
 vide, aucune valeur inventée. Ne jamais poser une valeur qu'il ne liste pas.
 
 État réel du dépôt (revérifier à chaque session, ne pas le supposer) :
 
 - types d'issue activés : `Task`, `Bug`, `Feature` —
-  `gh api repos/cloud-pi-native/console/issue-types` ;
+  `gh api repos/$REPO/issue-types` ;
 - champs d'org lisibles : `Priority` (Urgent, High, Medium, Low), `Effort`
   (High, Medium, Low), `Start date`, `Target date` —
   `gh api orgs/cloud-pi-native/issue-fields` ;
@@ -95,7 +100,7 @@ manque est une preuve déplacée : ne redériver que les champs dont la
 dérivation a changé.
 
 ```bash
-gh issue view <N> --repo cloud-pi-native/console --json body,labels
+gh issue view <N> --repo "$REPO" --json body,labels
 grep -l 'labels: \[<LABEL>\]' .github/ISSUE_TEMPLATE/*.yml # le formulaire retenu
 cat .github/ISSUE_TEMPLATE/<FORM>.yml # ses sections requises
 ```
@@ -138,9 +143,9 @@ Appliquer systématiquement aux issues et PR `cloud-pi-native`, dès la créatio
 ## Écriture additive et vérification
 
 ```bash
-gh issue edit N --repo cloud-pi-native/console --type Bug --add-label bug \
+gh issue edit N --repo "$REPO" --type Bug --add-label bug \
   --add-assignee "$ASSIGNEE" --milestone "$MILESTONE"
-gh pr edit N --repo cloud-pi-native/console --add-label bug \
+gh pr edit N --repo "$REPO" --add-label bug \
   --add-assignee "$ASSIGNEE" --milestone "$MILESTONE"
 ```
 
@@ -150,12 +155,12 @@ les valeurs :
 
 ```bash
 # 1. lire l'existant
-gh api repos/cloud-pi-native/console/issues/N \
+gh api repos/$REPO/issues/N \
   --jq '.issue_field_values[] | {field_id: .issue_field_id,
     value: (.single_select_option.name // .value)}'
 # 2. payload {"issue_field_values": [{"field_id": <id>, "value": "High"}]}
 #    = valeurs existantes + nouvelles, jamais la seule nouvelle valeur
-gh api -X PUT repos/cloud-pi-native/console/issues/N/issue-field-values \
+gh api -X PUT repos/$REPO/issues/N/issue-field-values \
   --input payload.json
 ```
 
@@ -256,11 +261,11 @@ est dans `references/issue-clustering.md`.
 ## Vérification
 
 ```bash
-gh api repos/cloud-pi-native/console/issues/N --jq '{type: (.type.name // "-"),
+gh api repos/$REPO/issues/N --jq '{type: (.type.name // "-"),
   labels: [.labels[].name], assignees: [.assignees[].login],
   fields: [.issue_field_values[] |
     "\(.issue_field_name)=\(.single_select_option.name // .value)"]}'
-python3 skills/software-development/cpn-triage/scripts/scan-untriaged.py cloud-pi-native/console
+python3 skills/software-development/cpn-triage/scripts/scan-untriaged.py "$REPO"
 # l'ensemble non trié a diminué
 ```
 

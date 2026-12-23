@@ -2,7 +2,9 @@
 
 This catalog assumes all work targets the **cloud-pi-native** org only.
 
-- Default repo: `cloud-pi-native/console`. Artifact language (issues,
+- Target repo: any `cloud-pi-native` repo — resolve it from the task or
+  the checkout (`gh repo view --json nameWithOwner --jq .nameWithOwner`);
+  `console` is the most-worked one. Artifact language (issues,
   discussions, PR bodies) is French; commit messages are English,
   conventional-commit, SSH-signed, with the
   `Co-authored-by: Automata <automata@shikanime.studio>` trailer.

@@ -6,10 +6,10 @@ description:
   DoD ledger, never merge."
 license: Apache-2.0
 metadata:
-  version: 1.3.0
+  version: 1.3.1
 ---
 
-# Console PR review & reconciliation
+# PR review & reconciliation
 
 Review = read + verdict. Reconciliation = threads + DoD ledger + CI report.
 Neither merges — merge follows human approval; see `cpn-merge`.
@@ -18,7 +18,10 @@ Neither merges — merge follows human approval; see `cpn-merge`.
 
 ```bash
 gh api user --jq .login # authenticated
-gh pr view <N> --repo cloud-pi-native/console # PR exists
+# target repo: the cloud-pi-native repo of the PR under work,
+# else the checkout's
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+gh pr view <N> --repo "$REPO" # PR exists
 ```
 
 - Review covers others' work — never review or approve your own PR.
@@ -27,7 +30,7 @@ An unmet requirement is a reported blocker, never a silent scope change.
 
 ## Review
 
-1. **Context** — `gh pr view <N> --repo cloud-pi-native/console`: title, body,
+1. **Context** — `gh pr view <N> --repo "$REPO"`: title, body,
    linked issue; review the current PR head and confirm the diff matches the
    stated scope: `gh pr diff <N> --name-only`. Never report, request or
    otherwise mention a rebase onto `main` or branch drift in the review
@@ -80,11 +83,11 @@ An unmet requirement is a reported blocker, never a silent scope change.
    Green CI does not prove a contextual or downstream check succeeded.
 
 ```bash
-gh pr review <N> --repo cloud-pi-native/console \
+gh pr review <N> --repo "$REPO" \
   --request-changes --body "…" # only on blocking/important findings
-gh pr review <N> --repo cloud-pi-native/console \
+gh pr review <N> --repo "$REPO" \
   --approve --body "…" # checks complete and no blocking/important findings
-gh pr review <N> --repo cloud-pi-native/console \
+gh pr review <N> --repo "$REPO" \
   --comment --body "…" # incomplete review without a confirmed blocker
 ```
 
@@ -131,7 +134,7 @@ author amends.
    Read `reviewRequests` **before** any mutation:
 
    ```bash
-   gh pr view <N> --repo cloud-pi-native/console --json reviewRequests
+   gh pr view <N> --repo "$REPO" --json reviewRequests
    ```
 
    `--add-reviewer` re-requests the team **and keeps every request already
@@ -146,8 +149,8 @@ author amends.
      read-back:
 
      ```bash
-     gh pr edit <N> --repo cloud-pi-native/console --add-reviewer cloud-pi-native/socle
-     gh pr view <N> --repo cloud-pi-native/console --json reviewRequests,reviews
+     gh pr edit <N> --repo "$REPO" --add-reviewer cloud-pi-native/socle
+     gh pr view <N> --repo "$REPO" --json reviewRequests,reviews
      ```
 
    - **Other reviewers are present** — never remove them nor re-add Socle
@@ -174,8 +177,8 @@ author amends.
    This run does not enqueue the PR or replace checks on the actual merge group:
 
    ```bash
-   ref=$(gh pr view <N> --repo cloud-pi-native/console --json headRefName --jq .headRefName) &&
-     gh workflow run workflow-merge-queue.yml --repo cloud-pi-native/console --ref "$ref"
+   ref=$(gh pr view <N> --repo "$REPO" --json headRefName --jq .headRefName) &&
+     gh workflow run workflow-merge-queue.yml --repo "$REPO" --ref "$ref"
    ```
 
 4. **Report only** — verdict: ledger N/N · approval state ·

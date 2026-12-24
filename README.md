@@ -117,7 +117,7 @@ Operates a running system: landing, release management, maintenance, and the soc
 | `cpn-pi-transition` | Use when auditing or moving GitHub Project issues between Product Increment iterations, reconciling PI and release milestones, or preparing an end-of-PI release review. |
 | `cpn-release-notes` | Use when preparing, updating, or reviewing a human-readable dso-console release note for an RC or stable release. |
 | `cpn-release-patch` | Use when cutting a patch hotfix in this repo: the milestone's merged PRs are the backport set, duplicated onto the base tag with plain git. |
-| `cpn-socle-upgrade` | Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x bumps, Keycloak Bitnami→keycloakx migration, SonarQube Community Build, through the socle render → GitOps → Argo CD loop. |
+| `cpn-socle-upgrade` | Use when upgrading a socle component: GitLab 18.x→19.x or 19.x bumps, Keycloak Bitnami→keycloakx or keycloakx versions, SonarQube, through the socle render → GitOps → Argo CD loop. |
 
 ### Software development
 

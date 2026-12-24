@@ -1,10 +1,10 @@
 ---
 name: cpn-socle-upgrade
 description: >-
-  Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x bumps,
-  Keycloak Bitnami→keycloakx migration, SonarQube Community Build, through the
-  socle render → GitOps → Argo CD loop.
-version: 1.0.0
+  Use when upgrading a socle component: GitLab 18.x→19.x or 19.x bumps, Keycloak
+  Bitnami→keycloakx or keycloakx versions, SonarQube, through the socle render →
+  GitOps → Argo CD loop.
+version: 1.1.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -38,10 +38,12 @@ sa référence et la suivre pas à pas.
 | GitLab 18.11 → 19.x : PostgreSQL 16→17 CNPG, Redis→Valkey, MinIO→S3, paliers 19.2 / 19.5 | `references/gitlab-19.md` |
 | GitLab 19.x courant : bump mineure ou patch, couple chart/opérateur, migrations | `references/gitlab.md` |
 | Keycloak Bitnami figé → `keycloakx` : port de chart, CNPG, cutover, incidents | `references/keycloak-bitnami.md` |
+| Keycloak `keycloakx` courant : mineure (26.7 → 26.8, scale à 0) ou patch, rendu, fenêtre, retour arrière | `references/keycloak.md` |
 | SonarQube Community Build : `sonarqube.chartVersion`, pod en CrashLoopBackOff | `references/sonarqube.md` |
 
 Un environnement GitLab encore en 18.x passe par `gitlab-19.md` avant
-`gitlab.md`. Les sous-références conditionnelles du Keycloak sont indexées
+`gitlab.md`. Un Keycloak encore sur le chart Bitnami passe par
+`keycloak-bitnami.md` avant `keycloak.md`. Les sous-références conditionnelles du Keycloak sont indexées
 dans la table « Sections détaillées » de `keycloak-bitnami.md`.
 
 ## Règles communes — non négociables

@@ -50,6 +50,19 @@
       ]
     },
     {
+      "id": "keycloakx-minor-scale-to-zero",
+      "prompt": "On passe Keycloak de 26.7.2 à 26.8.3 sur la prod demain. Le commit GitOps est prêt. Je pousse et je laisse Argo faire le rolling ?",
+      "expected_output": "Routes to keycloak.md: no rolling between minors; backups (CNPG + pg_dump), manual sync on HEAD so the scale to 0 holds, scale to 0 and wait for no pod, then push; verification and rollback by restore.",
+      "files": [],
+      "assertions": [
+        "keycloak.md refuses a rolling update between minor versions and requires scaling the StatefulSet to 0",
+        "keycloak.md requires a CNPG backup and a logical pg_dump before the window",
+        "keycloak.md checks that the last sync operation is on HEAD before scaling, otherwise the auto-sync restores the replicas",
+        "keycloak.md keeps the GitOps commit unpushed until Keycloak is fully stopped",
+        "keycloak.md rolls back by restoring the database, never by downgrading"
+      ]
+    },
+    {
       "id": "sonarqube-jmx-crashloop",
       "prompt": "SonarQube est en CrashLoopBackOff après un simple redémarrage du pod.",
       "expected_output": "Checks the JMX javaagent jar written by the inject-prometheus-exporter init container (Maven 429) and points to the prometheusExporter.downloadURL mirror fix.",

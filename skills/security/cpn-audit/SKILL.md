@@ -4,7 +4,7 @@ description: >-
   Use when auditing fleet or org health: security alerts, redteam, CI failures,
   alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits —
   dedup, file findings, fastlane fixes.
-version: 1.14.0
+version: 1.15.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -73,7 +73,8 @@ state dir, never into the catalogued ledger.
    `references/findings-ledger.md` are dropped on sight, not re-verified.
 
 5. **File each new finding** via `cpn-issue`, then `cpn-triage` for
-   labels and assignment. One issue per stable object, updated by later
+   labels and assignment. An exploitable, unfixed vulnerability is never
+   filed as a public issue: hand it to `cpn-security-advisory`. One issue per stable object, updated by later
    runs — never one issue per occurrence. Filing is capped per sweep;
    findings past the cap go on the ledger's carry-over list and are
    re-checked and filed on a later run if still live.

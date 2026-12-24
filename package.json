@@ -140,6 +140,11 @@
         "path": "skills/software-development/cpn-review"
       },
       {
+        "name": "cpn-security-advisory",
+        "description": "Use when a security vulnerability is found or suspected in a cloud-pi-native repo: private advisory instead of a public issue, discreet fix PR, disclosure after deployment.",
+        "path": "skills/security/cpn-security-advisory"
+      },
+      {
         "name": "cpn-socle-upgrade",
         "description": "Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x bumps, Keycloak Bitnami→keycloakx migration, SonarQube Community Build, through the socle render → GitOps → Argo CD loop.",
         "path": "skills/devops/cpn-socle-upgrade"

@@ -147,6 +147,7 @@ Audit surfaces around the sks-audit umbrella.
 | Skill | Description |
 | --- | --- |
 | `cpn-audit` | Use when auditing fleet or org health: security alerts, redteam, CI failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits — dedup, file findings, fastlane fixes. |
+| `cpn-security-advisory` | Use when a security vulnerability is found or suspected in a cloud-pi-native repo: private advisory instead of a public issue, discreet fix PR, disclosure after deployment. |
 
 ### Productivity
 

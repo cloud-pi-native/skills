@@ -6,7 +6,7 @@ description: >-
   sub-issues.
 license: Apache-2.0
 metadata:
-  version: 1.6.1
+  version: 1.7.0
 ---
 
 # Issues
@@ -47,6 +47,8 @@ Use the selected YAML form’s labels, section headings and title prefix (if any
 
 ## Open
 
+0. An exploitable, unfixed security vulnerability never gets a public
+   issue: route it to `cpn-security-advisory` (private advisory).
 1. Search before creating — reuse a matching open issue instead of a
    duplicate: `gh issue list --repo "$REPO" --state open
    --search "<keywords>"`.

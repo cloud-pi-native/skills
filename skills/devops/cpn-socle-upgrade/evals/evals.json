@@ -58,6 +58,19 @@
         "sonarqube.md diagnoses the crashloop as the JMX javaagent download failing on Maven 429",
         "sonarqube.md fixes it via prometheusExporter.downloadURL pointing at the Google mirror for charts below 2026.5"
       ]
+    },
+    {
+      "id": "grafana-operator-cache-labels",
+      "prompt": "On a monté dso-grafana en 2.0.0 sur le hors-prod : toutes les instances Grafana sont en « Failed at stage service account ». On fait quoi, et qu'est-ce qu'on prévoit pour la prod ?",
+      "expected_output": "Routes to grafana.md: the operator ≥ 5.22 caches only objects labelled app.kubernetes.io/managed-by=grafana-operator; label the Grafana-owned objects created by the old operator, restart the operator, and add the labelling before the sync on the next environments.",
+      "files": [],
+      "assertions": [
+        "Body routes a Grafana or grafana-operator upgrade to references/grafana.md",
+        "grafana.md explains the 'already exists' failure by enforceCacheLabels safe and the missing app.kubernetes.io/managed-by=grafana-operator label",
+        "grafana.md labels only objects owned by a Grafana CR (ownerReferences kind Grafana)",
+        "grafana.md puts the labelling before the sync on the next environments and restarts the operator when done after",
+        "grafana.md states the operator never upgrades existing instances without the grafana.version value"
+      ]
     }
   ]
 }

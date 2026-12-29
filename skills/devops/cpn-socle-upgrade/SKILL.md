@@ -1,10 +1,10 @@
 ---
 name: cpn-socle-upgrade
 description: >-
-  Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x bumps,
-  Keycloak Bitnami→keycloakx migration, SonarQube Community Build, through the
-  socle render → GitOps → Argo CD loop.
-version: 1.0.0
+  Use when upgrading a socle component: GitLab 18.x→19.x or 19.x bumps, Keycloak
+  Bitnami→keycloakx migration, SonarQube, Grafana and grafana-operator, through
+  the socle render → GitOps → Argo CD loop.
+version: 1.1.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -15,6 +15,7 @@ metadata:
       - gitlab
       - keycloak
       - sonarqube
+      - grafana
     related_skills:
       - cpn-maintenance
       - cpn-commit
@@ -39,6 +40,7 @@ sa référence et la suivre pas à pas.
 | GitLab 19.x courant : bump mineure ou patch, couple chart/opérateur, migrations | `references/gitlab.md` |
 | Keycloak Bitnami figé → `keycloakx` : port de chart, CNPG, cutover, incidents | `references/keycloak-bitnami.md` |
 | SonarQube Community Build : `sonarqube.chartVersion`, pod en CrashLoopBackOff | `references/sonarqube.md` |
+| Grafana / grafana-operator (`dso-grafana`) : version des instances, labels de cache, UID cardinality, Angular, recette | `references/grafana.md` |
 
 Un environnement GitLab encore en 18.x passe par `gitlab-19.md` avant
 `gitlab.md`. Les sous-références conditionnelles du Keycloak sont indexées

@@ -1,5 +1,9 @@
 # Découplage post-bascule : `dsc.keycloak.*`, chemin Vault, RBAC (§10-§12)
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 > Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `keycloak-bitnami.md` indique le fichier qui porte chaque section.
 
 À lire pendant le nettoyage qui suit la bascule (checklist du §9) : repointer `dsc.keycloak.*` vers `dsc.keycloakx.*`, corriger les chemins Vault figés et le RBAC du job de post-configuration.

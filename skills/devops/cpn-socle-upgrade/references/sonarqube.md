@@ -1,5 +1,9 @@
 # Upgrade SonarQube Community Build (socle)
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 Référence fonctionnelle : `docs/sonarqube.md` du dépôt `cloud-pi-native/socle`
 (table des versions, chemin de montée, rendu, retour arrière). Ce skill ajoute
 le déroulé opérationnel et les incidents vus lors des montées 24.12 → 26.10.

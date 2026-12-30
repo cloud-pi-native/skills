@@ -1,5 +1,9 @@
 # Ce que le rendu déclenche vraiment (§20, §22)
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 > Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `keycloak-bitnami.md` indique le fichier qui porte chaque section.
 
 À lire avant le phasage du §21, ou avant de lancer `install-gitops.yaml` (même partiellement via `--tags`) sur un environnement de production.

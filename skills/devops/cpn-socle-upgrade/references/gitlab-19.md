@@ -1,5 +1,9 @@
 # Upgrade GitLab 18.11 → 19.5.6 (socle)
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 Procédure validée en conditions réelles sur un environnement de hors-prod les 16-17/11/2026, puis en **prod le 10/12/2026** (18.11.14 → 19.6.3 dans la journée, ~22 min de coupure cumulée sur les paliers 19.x), incidents compris.
 
 ## Quand l'utiliser

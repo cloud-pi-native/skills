@@ -1,5 +1,9 @@
 # Upgrade GitLab (socle, palier courant)
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 Extrait des montées 19.2.8 → 19.5.6 → 19.6.x (branches `feat/gitlab-19`,
 `feat/gitlab-19.6`). Un environnement encore en 18.x passe d'abord par le
 runbook `gitlab-19.md` (PG17, Valkey, MinIO→S3).
@@ -121,11 +125,14 @@ Puis lire les changements upstream et les reporter dans les templates :
    de `apps/gitlab/` uniquement, **sans push** : les apps `*-dso-gitlab`
    (instance `infra-argo`, cluster exploitation) sont en **auto-sync** (prune,
    sans selfHeal), le push déclenche le sync.
-3. **Pré-patch de l'opérateur juste avant le sync** (sinon le diff Argo CD
+3. **Pré-patch de l'opérateur juste avant le sync** (en production, un seul
+   bloc remis à la personne avant la fenêtre ; sinon le diff Argo CD
    échoue : le webhook de l'ancien opérateur refuse la nouvelle version de
    chart) :
 
    ```sh
+   # APRÈS le push et le hard refresh, quand la cible Argo est le nouveau commit
+   # (ordre impératif ci-dessous)
    kubectl -n dso-gitlab set image deploy/conf-dso-gitlab-operator-controller-manager \
      manager=registry.gitlab.com/gitlab-org/cloud-native/gitlab-operator:<op-version>
    kubectl -n dso-gitlab rollout status deploy/conf-dso-gitlab-operator-controller-manager
@@ -160,8 +167,8 @@ Puis lire les changements upstream et les reporter dans les templates :
 
    ```sh
    kubectl -n dso-gitlab get deploy gitlab-webservice-default gitlab-sidekiq-all-in-1-v2
-   kubectl -n dso-gitlab scale deploy gitlab-webservice-default --replicas=2
-   kubectl -n dso-gitlab scale deploy gitlab-sidekiq-all-in-1-v2 --replicas=1
+   kubectl -n dso-gitlab scale deploy gitlab-webservice-default --replicas=2   # prod : 4 (HPA min 4)
+   kubectl -n dso-gitlab scale deploy gitlab-sidekiq-all-in-1-v2 --replicas=1  # prod : 2
    ```
 
    Démarrage ~10 min (pull ~5 min + boot Rails ~5 min). Le CR peut rester

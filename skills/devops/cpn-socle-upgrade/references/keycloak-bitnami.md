@@ -1,5 +1,9 @@
 # Migration Keycloak — Bitnami (`keycloak`) → `keycloakx`
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 Runbook adapté aux mécanismes réels de `socle` : rendu Ansible/Jinja, ApplicationSet
 ArgoCD partagé (auto-sync + prune codés en dur), secrets Vault/AVP, cluster CNPG géré
 via un chart dépendance. Écrit après une migration réelle sur un environnement de hors-prod,

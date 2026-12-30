@@ -1,5 +1,9 @@
 # Upgrade Grafana et grafana-operator (socle)
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 Chart `dso-grafana` du dépôt `cloud-pi-native/helm-charts` : il embarque
 `grafana-operator` et crée une instance `Grafana` par projet et par
 environnement (dashboards, data sources Prometheus, Loki, Alertmanager et

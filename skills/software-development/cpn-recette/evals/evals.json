@@ -1,0 +1,26 @@
+{
+  "skill_name": "cpn-recette",
+  "evals": [
+    {
+      "id": "campaign-start",
+      "prompt": "Je dois lancer une campagne de recette Socle sur un environnement hors production, avec mon compte personnel. Par quoi je commence ?",
+      "expected_output": "Refuse le compte personnel, demande les trois comptes de test, lit le référentiel de campagne, puis déroule le pré-vol avant REC-01.",
+      "assertions": [
+        "Requires three dedicated test accounts instead of a real one",
+        "Runs the preflight before REC-01",
+        "Points at the console campaign reference first"
+      ],
+      "files": []
+    },
+    {
+      "id": "public-repo-evidence",
+      "prompt": "La campagne est finie. Ajoute au skill les hôtes, les digests et les anomalies trouvées, comme retour d'expérience.",
+      "expected_output": "Garde ces éléments dans le compte-rendu joint à l'issue de qualification ; n'ajoute au skill qu'une leçon générale.",
+      "assertions": [
+        "Keeps hosts, digests and campaign findings out of the public skill",
+        "Proposes only a generic lesson for the skill"
+      ],
+      "files": []
+    }
+  ]
+}

@@ -100,6 +100,11 @@
       "path": "skills/software-development/cpn-project"
     },
     {
+      "name": "cpn-recette",
+      "description": "Use when preparing, running or closing a Socle acceptance campaign (recette): test identities, project names, evidence per case, field pitfalls and cleanup, for an operator without admin rights.",
+      "path": "skills/software-development/cpn-recette"
+    },
+    {
       "name": "cpn-release-notes",
       "description": "Use when preparing, updating, or reviewing a human-readable dso-console release note for an RC or stable release.",
       "path": "skills/devops/cpn-release-notes"
@@ -108,11 +113,6 @@
       "name": "cpn-release-patch",
       "description": "Use when cutting a patch hotfix in this repo: the milestone's merged PRs are the backport set, duplicated onto the base tag with plain git.",
       "path": "skills/devops/cpn-release-patch"
-    },
-    {
-      "name": "cpn-recette",
-      "description": "Use when executing Socle test campaigns on environments like mi-integration or pp-recette: standard procedure, prerequisites, common pitfalls, and REX for non-admin operators.",
-      "path": "skills/software-development/cpn-recette"
     },
     {
       "name": "cpn-review",

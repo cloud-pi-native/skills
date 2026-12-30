@@ -1,26 +1,41 @@
 ---
 name: cpn-merge
 description: >-
-  Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and
-  human approval gates, then land through the merge queue.
+  Use when a reviewed PR is ready to merge or was just merged: check the gates,
+  hand the merge over to a person, then follow up. The agent never merges or
+  queues.
 license: Apache-2.0
 metadata:
-  version: 1.3.1
+  version: 2.0.0
 ---
 
-# PR landing
+# Merge handover
 
-Landing only — never opens (`cpn-pr`), reviews, or reconciles (`cpn-review`)
-here.
+A person merges. The agent checks the gates, hands over the proof and stops.
+Opening a PR is `cpn-pr`; reviewing and reconciling it is `cpn-review`.
+
+## Where the agent stops
+
+Never do any of these, whoever asks and however green the PR is:
+
+- merge, enter the merge queue or turn on auto-merge, by `gh pr merge`, the API,
+  a bot command or an automerge setting;
+- approve a PR, or bypass a rule with `--admin`;
+- push to `main`.
+
+A human approval says the change is good. It does not give the agent the right
+to merge: the State's
+[AI doctrine for software](https://archives.numerique.gouv.fr/documents/301/Doctrine_IA_2.pdf)
+(rule R1) gives agents no merge right. Asked to merge, answer with the handover
+below. If auto-merge is already on, report who turned it on and leave it.
 
 ## Gates (all mandatory, in order)
 
 **1 — Ledger discharged.** Every `- [ ]` of the linked issue's Définition du
-fini is checked with evidence. An unchecked box blocks the merge:
+fini is checked with evidence. An unchecked box blocks the handover:
 
 ```bash
-# target repo: the cloud-pi-native repo of the PR under work,
-# else the checkout's
+# the repo of the PR under work; from another checkout, set it by hand
 REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 gh issue view <N> --repo "$REPO" --json body --jq .body
 ```
@@ -34,104 +49,110 @@ gh issue view <N> --repo "$REPO" --json body --jq .body
 gh pr checks <M> --repo "$REPO"
 ```
 
+Everything green but `mergeStateStatus` reads `BLOCKED` → check the SonarQube
+gate (`cpn-pr` · After opening).
+
 **4 — Human approval on the current head.** A push after approval dismisses
-it (`dismiss_stale_reviews_on_push`), and an approval bound to an older head
-does not count; re-request review after any push:
+it, and an approval bound to an older head does not count; re-request review
+after any push:
 
 ```bash
 R="$REPO"; M=<PR>
 HEAD=$(gh pr view "$M" -R "$R" --json headRefOid -q .headRefOid)
 gh api "repos/$R/pulls/$M/reviews" --paginate \
-  --jq 'map(select(.state == "APPROVED" and .commit_id == "'"$HEAD"'")) | length > 0'
+  --jq '.[] | select(.state == "APPROVED" and .commit_id == "'"$HEAD"'")
+        | .user.login'   # empty = no approval on this head
 ```
 
-Never self-merge. `--admin` bypasses branch mechanics only — never this gate.
+An approval from an agent or bot account does not count.
 
 **5 — Conventions.** Conventional commit subject (`cpn-commit`), PR body in
-French from the template (`cpn-pr`), `Refs #N` present. Fix before merging.
+French from the template (`cpn-pr`), `Refs #N` present. Fix before handing over.
 
-## Merge
+## Handover
 
-The `main` ruleset enforces the merge queue, and the queue sets the merge
-method: **rebase in `console`, squash in `skills`**. For another repo, or when
-a method is refused, read it:
-
-```bash
-gh api "repos/$REPO/rules/branches/main" \
-  --jq '.[] | select(.type == "merge_queue") | .parameters.merge_method'
-```
-
-With squash the PR lands as one commit: check that its message keeps the
-`BREAKING CHANGE:` footer and the trailers of the branch commits.
-
-**Watch and merge are two separate
-steps** — never one chained command; a merge that fires unattended lands on
-stale gates.
-
-Step 1 — watch, observe only:
+Read the merge method instead of assuming one. Today the queue of `console`
+rebases and the queue of `skills` squashes:
 
 ```bash
-gh run watch --exit-status --repo "$REPO" \
-  $(gh run list --repo "$REPO" --branch <branch> --limit 1 \
-    --json databaseId -q '.[0].databaseId')
+gh api "repos/$REPO/rules/branches/main" --jq '.[]
+  | select(.type == "merge_queue") | .parameters.merge_method'
 ```
 
-Step 2 — re-verify the gates on the current head, then enter the queue:
+Nothing returned → the repo has no queue: report the methods it allows
+(`gh api repos/$REPO --jq '{squash: .allow_squash_merge, rebase:
+.allow_rebase_merge, merge: .allow_merge_commit}'`).
 
-```bash
-gh pr merge <M> --repo "$REPO" --auto
+Then report to the user, in French, and stop:
+
+```markdown
+**Prête à fusionner** : <PR URL>, head `<sha>`
+- Définition du fini : N/N, preuves : <liens>
+- Fils de revue : tous résolus
+- CI : verte sur ce head
+- Approbation : <login>, sur ce head
+- Méthode du dépôt : <file, rebase ou squash>
+- À faire par vous : relire si besoin, puis fusionner depuis la page de la PR.
+- Après la fusion : <acceptation, déploiement, PR suivante de la pile>
 ```
 
-The queue validates the enqueued head itself and lands the PR when its batch
-is green. A "merge method set by queue" warning is expected. `--admin` does not bypass
-the queue: it is the only lane, not a fast lane. Every check green but the
-merge refused (`mergeStateStatus` `BLOCKED`) → enqueue the SonarQube gate
-first (`cpn-pr` · After opening). Stacked PRs land base first, each riding
-the queue separately. Never force-push `main`; never push the queue's merge
-commit. On ejection, inspect the cause. If the PR branch needs a rebase or
-conflict resolution, delegate to `cpn-pr`: rebase onto the updated target and,
-with approval, publish only the PR branch using a pinned `--force-with-lease`.
-Re-verify all gates, including human approval on the new head, before re-arming
-`--auto`.
+A missing gate → same report, titled **Pas encore prête**, with what is missing
+and who can provide it. With squash, check that the message will keep the
+`BREAKING CHANGE:` footer and the trailers, and say so if it will not.
 
-## Post-merge
+**Stacked PRs.** Hand over the base PR only, and list the others in order. Once
+the person has merged it, rebase the next one onto `main` and check that its base
+branch is `main` (`cpn-pr`, which asks the user before pushing). Wait for its CI
+and a new approval, then hand it over in turn. Never prepare a merge in cascade.
 
-1. `gh pr view <M> --repo "$REPO" --json state` → `MERGED`.
+**Ejected from the queue.** Read the cause and report it. A rebase or a conflict
+goes through `cpn-pr`: with the user's go-ahead, on the PR branch only, with a
+pinned `--force-with-lease`. Check every gate again on the new head, then hand over
+again: the person puts it back in the queue.
+
+## Rights to check on the forge
+
+This skill is an instruction, not a control. Only the forge can prevent an agent
+from merging. When asked whether it does, read it and keep the two lists apart:
+
+| Read | What it tells you |
+| --- | --- |
+| `gh api user --jq .login` | Whose account the agent uses. With a person's account, the forge cannot tell them apart |
+| `gh api repos/$REPO --jq .permissions` | `push: true` is enough to merge once the rules are met |
+| `gh api repos/$REPO/rules/branches/main` | Rules in force: approvals, last-push approval, checks, queue |
+| `gh api repos/$REPO/rulesets/<id> --jq .bypass_actors` | Who can skip them; `null` = not readable with these rights, not "nobody" |
+
+- **Established**: only what those reads returned, with the date.
+- **To settle by an administrator**: a separate identity for agents, without
+  merge rights; an empty bypass list; an approval that the author of the last
+  push cannot give.
+
+## After a person has merged
+
+1. `gh pr view <M> --repo "$REPO" --json state,mergedBy` → `MERGED`.
 2. **Manual acceptance** — a merge is a claim, not a verified outcome:
    surface the deployed state and let the user validate. Never close the
    issue on merge alone.
 3. Close the issue deliberately — tasklist N/N plus acceptance — then
    `gh issue close <N> -R "$REPO" -c "Réglée par <PR URL>"`.
-4. Rebase stacked PRs onto the new `main`.
+4. Rebase the next stacked PR onto the new `main`.
 5. Clean up the worktree and branch: `cpn-delegate` · After landing.
 
 ## Pitfalls
 
-- Reading “never force-push” as a ban on authorized PR-branch rebases — the protected ref is `main`; the safe publication procedure belongs to `cpn-pr`.
-
-Conflict-resolution scenarios: [evals/evals.json](evals/evals.json).
-
-- Merge after a new push without re-approval — approval binds to a head
-  commit.
-- `gh pr merge -m "text"` to set a message — `-m` is the `--merge` boolean;
-  the message flags are `-t <subject>` / `-b <body>`.
-- Forcing `--squash` or `--rebase` against the queue's method, even with
-  `--admin` — the queue rejects it.
-- `Closes #N` in the merge body — auto-close fires before the ledger is
+- Reading "merge it" or a green PR as a right to merge — hand over instead.
+- Reading “never force-push” as a ban on authorized PR-branch rebases — the
+  protected ref is `main`; the safe publication procedure belongs to `cpn-pr`.
+- Handing over after a new push without a new approval — approval binds to a
+  head commit.
+- `Closes #N` in the PR body — auto-close fires before the ledger is
   verified; issues close deliberately.
-- Watch and merge joined with `&&` — the merge fires on stale gates.
-- `--admin` to skip gate 4 — forbidden.
 
-## Verify
-
-```bash
-gh pr view <M> --repo "$REPO" --json state,mergeCommit
-gh pr list --repo "$REPO" --state open
-```
+Scenarios: [evals/evals.json](evals/evals.json).
 
 ## See also
 
-`cpn-pr` (opening, merge queue) · `cpn-review` (review, reconcile) ·
+`cpn-pr` (opening, rebasing) · `cpn-review` (review, reconcile) ·
 `cpn-delegate` (isolation, cleanup).
 
 - `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,

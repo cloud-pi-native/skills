@@ -47,7 +47,7 @@ language, commits, pull requests, landing and access.
 | Opening and updating a PR | `cpn-pr` |
 | Reviewing a PR | `cpn-review` |
 | Rebases, conflicts, red checks | `cpn-converge` |
-| Landing | `cpn-merge` |
+| Merge handover, follow-up | `cpn-merge` |
 
 When two skills disagree, the owner in this table wins. Report the
 disagreement so the other one gets fixed.

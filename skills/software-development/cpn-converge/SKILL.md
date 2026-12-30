@@ -245,7 +245,7 @@ git diff <pre-rebase-head>..<new-head> --stat
 
 - `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
   landing, access); read once per session.
-- `cpn-merge` — rewritten stack PRs land there.
+- `cpn-merge` — hands rewritten stack PRs over to the person who merges.
 - `references/pr-resolve.md` — the GitHub plane (review threads, DoD
   ledger, red required checks, approvals): Gate 1 routes there and its
   Gate 3 drives this convergence loop back onto the PR.

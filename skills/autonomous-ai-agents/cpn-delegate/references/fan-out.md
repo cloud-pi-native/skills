@@ -6,7 +6,7 @@ Read this when several units run at once, each in its own child agent.
 
 - [Split](#split)
 - [Dispatch](#dispatch)
-- [Verify and land](#verify-and-land)
+- [Verify and hand over](#verify-and-hand-over)
 - [Measurement](#measurement)
 - [Pitfalls](#pitfalls)
 
@@ -37,7 +37,7 @@ not see this conversation, so its goal carries:
 
 Correct a running child instead of starting a second one on the same unit.
 
-## Verify and land
+## Verify and hand over
 
 A child's report is a claim. In each worktree, before pushing:
 
@@ -48,9 +48,10 @@ git diff --stat origin/main...HEAD
 ```
 
 Then re-run the unit's own check. Open one PR per unit with `cpn-pr`, which
-owns the duplicate check and the issue link, and land with `cpn-merge`.
-Dependent PRs land base first; rebase the child onto the new `main` after
-each landing, because the queue rewrites the parent's commits:
+owns the duplicate check and the issue link, and hand it over with `cpn-merge`:
+a person merges. No child merges, queues or approves either. For dependent PRs,
+hand over the base first and stop. Once it is merged, rebase the next one onto
+the new `main`, because the queue rewrites the parent's commits:
 
 ```bash
 git rebase --onto origin/main <old-parent-tip> <branch>

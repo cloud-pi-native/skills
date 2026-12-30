@@ -86,7 +86,7 @@
       },
       {
         "name": "cpn-merge",
-        "description": "Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and human approval gates, then land through the merge queue.",
+        "description": "Use when a reviewed PR is ready to merge or was just merged: check the gates, hand the merge over to a person, then follow up. The agent never merges or queues.",
         "path": "skills/devops/cpn-merge"
       },
       {

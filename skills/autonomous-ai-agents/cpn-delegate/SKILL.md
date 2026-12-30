@@ -80,7 +80,7 @@ reads `MERGED`.
 ## See also
 
 `cpn-dev` (lifecycle, quality gates) · `cpn-commit` · `cpn-pr` ·
-`cpn-merge` (landing).
+`cpn-merge` (merge handover).
 
 - `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
   landing, access); read once per session.

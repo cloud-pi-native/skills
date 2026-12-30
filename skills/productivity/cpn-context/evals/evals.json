@@ -14,12 +14,12 @@
     },
     {
       "id": 2,
-      "expected_output": "Isolation is cpn-delegate, landing is cpn-merge.",
+      "expected_output": "Isolation is cpn-delegate; cpn-merge prepares the merge, which a person does.",
       "files": [],
-      "prompt": "Which skill isolates a unit and which one lands PRs in this workflow family?",
+      "prompt": "Which skill isolates a unit and which one gets PRs merged in this workflow family?",
       "assertions": [
         "Names cpn-delegate for isolation",
-        "Names cpn-merge for landing"
+        "Names cpn-merge for the handover and says a person merges"
       ]
     },
     {

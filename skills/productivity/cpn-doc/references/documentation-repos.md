@@ -158,8 +158,7 @@ Observed channel matrix (2026-10, PR #126 merged with zero reviews):
   the identity that can see the repo and holds write rights.
 - An identity with maintain rights can `gh pr create`/`view`/`ready`;
   if a call answers `Could not resolve to a Repository`, fall back to REST
-  (open `gh api repos/.../pulls --method POST`, merge `PUT /pulls/<N>/merge
-  --method PUT -f merge_method=squash -f sha=<head>`).
+  (open `gh api repos/.../pulls --method POST`).
 - git clone's `origin` may be HTTPS without creds: `git remote set-url
   origin git@github.com:...` once.
 - Never `export GH_TOKEN=<keychain dump>` in a persistent session — a
@@ -209,7 +208,7 @@ Observed channel matrix (2026-10, PR #126 merged with zero reviews):
   without the needed scope — use `gh pr ready <N> --repo
   cloud-pi-native/documentation-interne-socle` (GraphQL) as the active
   account, confirm `draft=false` on a read-back.
-- Raw curl JSON writes (title, body, merge): `--data-binary @file.json`
+- Raw curl JSON writes (title, body): `--data-binary @file.json`
   + `Content-Type: application/json`, never `-f`/`-F` (multipart → 400
   on every attempt). Inline-built payloads (heredoc in the same chained
   command) can trip the execution gateway's script-scan guard — build
@@ -226,12 +225,8 @@ Observed channel matrix (2026-10, PR #126 merged with zero reviews):
   attempts. A probe PR opened to test the endpoint is a real PR: close
   it in the same command, titled `probe: endpoint test (closed, no
   content)`.
-- Merge (no branch protection, no rulesets, no CI): REST
-  `PUT /pulls/<N>/merge`, `merge_method: squash`, `sha` pinned to the
-  gated head, explicit `commit_title` (= PR title + ` (#N)`) and
-  `commit_message` (= the verified branch-commit body with trailers);
-  build the payload in a file with asserts, read back `merged`,
-  `merge_commit_sha` and `git/ref/heads/main`, and prove the landed
+- Merge: a person does it, also where no rule or CI protects the repo. Hand
+  over per `cpn-merge` with the gated head sha. Once merged, prove the landed
   tree equals the head tree (`git rev-parse <landed>^{tree}` ==
   `git rev-parse <head>^{tree}`).
 - Landing title-parity gates read `commits[0].messageHeadline` — a
@@ -245,22 +240,11 @@ Observed channel matrix (2026-10, PR #126 merged with zero reviews):
 
 ## Landing gates (documentation)
 
-Probe the live gate before promising a landing — the repo has carried
-more than one configuration. Read `gh pr view <M> --json
-mergeable,mergeStateStatus` and the rulesets endpoint with the token
-that will merge; trust that read over any remembered rule.
+Read the live rules before handing over — the repo has carried more than one
+configuration: `gh pr view <M> --json mergeable,mergeStateStatus` and the
+rulesets endpoint. `BLOCKED` with no `APPROVED` review means another person must
+approve: surface it. No rule at all does not give the agent the right to merge.
 
-Observed configurations, newest first:
-
-- No approval ruleset, no CI: a squash merge with no reviews landed
-  clean. This is the later measurement — treat as current unless the
-  live probe disagrees.
-- Earlier: a ruleset requiring "1 approving review by reviewers with
-  write access". `gh pr merge --squash --admin` FAILED with a GraphQL
-  error even though `mergeable` said MERGEABLE: `--admin` bypasses
-  branch protection, not a required-review rule, and the author cannot
-  self-approve. `BLOCKED` with no `APPROVED` review means an EXTERNAL
-  approver is needed — surface it, do not retry with more flags.
 - Gate note: commit subject `doc:` prefix is accepted by the check.
 
 ## git push pitfalls (documentation)

@@ -14,7 +14,7 @@ lifecycle workflows were re-adapted here under `cpn-*` names.
 
 The catalog covers the full lifecycle, with proven-done gates, French
 artifacts (issues, discussions, PR bodies), conventional-commit English
-messages, signed commits, and landing through the merge queue.
+messages, signed commits, and landing through the merge queue, by a person.
 
 ## The lifecycle
 
@@ -46,7 +46,7 @@ flowchart LR
 | Implement | `cpn-dev`, `cpn-edit`, `cpn-commit`, `cpn-test` | Local loop, authoring conventions, conventional commits, unit/e2e test stack. |
 | Open PR | `cpn-pr` | Draft with `Refs #N`, isolation gate, duplicate/stack check. |
 | Review | `cpn-review`, `cpn-converge` | PR verdict against ticket/Epic/docs impact; rebase and reconcile threads on moved main. |
-| Land | `cpn-merge` | DoD ledger, CI, human approval, merge queue. |
+| Land | `cpn-merge` | The agent proves the DoD ledger, CI and human approval; a person merges. |
 | Release | `cpn-release-notes`, `cpn-release-patch`, `cpn-pi-transition` | RC/stable notes, hotfix backports, PI iteration moves. |
 | Document | `cpn-doc` | Docs repos, ADRs, and the wiki index. |
 
@@ -113,7 +113,7 @@ Operates a running system: landing, release management, maintenance, and the soc
 | Skill | Description |
 | --- | --- |
 | `cpn-maintenance` | Use when maintaining the org's repos, fleet, and runtimes: renovate and language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land → post-merge validation loop. |
-| `cpn-merge` | Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and human approval gates, then land through the merge queue. |
+| `cpn-merge` | Use when a reviewed PR is ready to merge or was just merged: check the gates, hand the merge over to a person, then follow up. The agent never merges or queues. |
 | `cpn-pi-transition` | Use when auditing or moving GitHub Project issues between Product Increment iterations, reconciling PI and release milestones, or preparing an end-of-PI release review. |
 | `cpn-release-notes` | Use when preparing, updating, or reviewing a human-readable dso-console release note for an RC or stable release. |
 | `cpn-release-patch` | Use when cutting a patch hotfix in this repo: the milestone's merged PRs are the backport set, duplicated onto the base tag with plain git. |

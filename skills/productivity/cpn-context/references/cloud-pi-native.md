@@ -29,6 +29,8 @@ second skill needs it, never as a copy.
   after one approval on the current head and a green `Check jobs status`:
   `cpn-merge`. The queue sets the method: rebase in `console`, squash in
   `skills`. Other repos differ; read their rulesets first.
+- Agents never approve, merge or queue a PR in any repo: they hand it over to a
+  person.
 
 ## Access
 

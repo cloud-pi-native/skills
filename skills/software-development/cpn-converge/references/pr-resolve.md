@@ -3,7 +3,7 @@
 The PR reconciliation flow. Load when the dispatch is PR-side
 reconciliation: resolve review conversations (incl. CodeRabbit), check
 the linked issue DoD ledger, converge red required checks, reconcile
-conflicts before merge. **Never lands the PR** — landing is `cpn-merge`.
+conflicts before merge. **Never lands the PR** — a person does, after `cpn-merge`.
 
 Division of labor: this reference owns the GitHub plane (threads, ledger,
 CI, approvals); the parent `SKILL.md` owns the git plane (rebase,
@@ -27,7 +27,7 @@ the merge-queue pre-check runs from the parent's isolated workspace.
 - "Resolve review threads on an org PR."
 - "Check if a PR is ready to land (reconcile + report)."
 
-Not for opening (`cpn-pr`), reviewing (`cpn-review`), merging (`cpn-merge`).
+Not for opening (`cpn-pr`), reviewing (`cpn-review`), handing over (`cpn-merge`).
 
 ## Gates
 
@@ -59,11 +59,11 @@ gh pr view <M> --repo <org>/<repo> --json body,state --jq .body
   never failed on the stale grep alone.
 - No linked issue → stop: link one (`cpn-issue`) or get explicit ledger-free
   confirmation.
-- **No merge here** — this gate only reports; `cpn-merge` acts.
+- **No merge here** — this gate only reports; `cpn-merge` hands over.
 
 ### Gate 3 — Approval + CI (converge CI, report approval)
 
-`cpn-review` must have run on the final head commit and approved. Re-review
+`cpn-review` must have run on the final head commit, and a person approved it. Re-review
 if new commits landed after the last review. Check approval via the query in
 `resolve.md`.
 
@@ -213,7 +213,7 @@ Readiness verdict:
 - CI: green / pending / failing.
 - Docs: flag ops/architecture changes for a post-land `cpn-doc` update.
 
-Then stop — merging is `cpn-merge`'s job.
+Then stop — `cpn-merge` hands over, a person merges.
 
 ## Pitfalls
 
@@ -230,7 +230,7 @@ Then stop — merging is `cpn-merge`'s job.
   current head, never reuse the verdict.
 - Unbounded re-runs — one `--failed` re-run per failure; the second
   identical failure gets traced, not re-rolled.
-- Merging from this skill — it only reconciles; defer to `cpn-merge`.
+- Merging from this skill — it only reconciles; a person merges.
 - Read `pr-resolve-cloud-pi-native.md` for its org before any write there.
 - Treating a review's mention of another PR as that review's scope — a
   point owned by a sibling PR (fix shipped there, doc lives in its own

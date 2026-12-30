@@ -50,7 +50,8 @@ behind it; no bare-request implementation.
    `origin/main`, implement, commit.
 4. **Draft PR** via `cpn-pr`: verify Socle, `PI`, `Epic`, draft state, exclusive
    team review request, the native issue link, Assignee and Milestone before handing off.
-5. **Human approving review is the merge gate** — do not self-merge.
+5. **Human approving review is the merge gate**, and a person merges: hand over
+   per `cpn-merge`.
 6. **Close deliberately**: verify every acceptance box, then close the issue
    with an evidence comment. Never rely on PR-merge auto-close.
 7. **Issue status on every transition.** Each phase moves the linked issue's

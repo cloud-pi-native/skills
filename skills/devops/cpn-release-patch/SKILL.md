@@ -76,8 +76,8 @@ git push origin HEAD:refs/heads/hotfix/<x.y.z>
 ```
 
 Never cut the tag by hand — release-please opens `chore: Release v<x.y.z>`
-from the branch (`always-bump-patch` on `hotfix/*`). Landing that release PR
-follows `cpn-pr` and `cpn-merge`.
+from the branch (`always-bump-patch` on `hotfix/*`). A person merges
+that release PR: hand it over per `cpn-merge`.
 
 ## Pitfalls
 
@@ -104,7 +104,7 @@ the release-please PR targets `hotfix/<x.y.z>`.
 ## See also
 
 `cpn-pr` (branch
-conventions) · `cpn-merge` (landing the release PR) ·
+conventions) · `cpn-merge` (handing over the release PR) ·
 `cpn-dev` (lifecycle).
 
 - `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,

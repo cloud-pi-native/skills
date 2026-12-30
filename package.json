@@ -20,11 +20,6 @@
   "agents": {
     "skills": [
       {
-        "name": "cpn-async",
-        "description": "Use when splitting multi-unit work into parallel, isolated git worktrees (depth-tree fan-out) and landing as independent plain `gh pr` merges.",
-        "path": "skills/autonomous-ai-agents/cpn-async"
-      },
-      {
         "name": "cpn-audit",
         "description": "Use when auditing fleet or org health: security alerts, redteam, CI failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits — dedup, file findings, fastlane fixes.",
         "path": "skills/security/cpn-audit"
@@ -36,17 +31,17 @@
       },
       {
         "name": "cpn-context",
-        "description": "Use when working in a cloud-pi-native's repos or operating the agent harness (any harness — Hermes, Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references.",
+        "description": "Use when working in a cloud-pi-native repo or operating the agent harness (Hermes, Mistral Vibe, AutoClaw, dsh): org rules, access probes, which cpn skill owns what, and harness references.",
         "path": "skills/productivity/cpn-context"
       },
       {
         "name": "cpn-converge",
-        "description": "Use when a branch stack needs  onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing.",
+        "description": "Use when a branch or stack must be rebased onto a moved main, conflicts or divergent commits block it, or a PR's review threads and red required checks must be settled before landing.",
         "path": "skills/software-development/cpn-converge"
       },
       {
         "name": "cpn-delegate",
-        "description": "Use when isolating one unit of work in a fresh git worktree — the default working surface for every implementation unit.",
+        "description": "Use when isolating a unit of work in a git worktree, or splitting work into parallel units for several agents: one worktree, branch and PR per unit.",
         "path": "skills/autonomous-ai-agents/cpn-delegate"
       },
       {
@@ -71,13 +66,8 @@
       },
       {
         "name": "cpn-issue",
-        "description": "Use when drafting or revising issue titles and descriptions, opening, triaging, or closing an issue in this repo, including epics and their GitHub sub-issues.",
+        "description": "Use when drafting, opening, refining, triaging or closing an issue in this repo, including its title, its open questions, epics and their GitHub sub-issues.",
         "path": "skills/software-development/cpn-issue"
-      },
-      {
-        "name": "cpn-issue-refine",
-        "description": "Use when iterating a problem to convergence inside its GitHub issue via research and comments before deriving the PR.",
-        "path": "skills/software-development/cpn-issue-refine"
       },
       {
         "name": "cpn-iterate",
@@ -96,12 +86,12 @@
       },
       {
         "name": "cpn-merge",
-        "description": "Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and human approval gates, then land through the merge queue (rebase).",
+        "description": "Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and human approval gates, then land through the merge queue.",
         "path": "skills/devops/cpn-merge"
       },
       {
         "name": "cpn-milestone",
-        "description": "Use when provisioning, assigning or auditing GitHub milestones: milestone shape and title convention, release planes per org, drift audit, rename backfill.",
+        "description": "Use when creating, assigning, renaming, closing or auditing GitHub milestones in cloud-pi-native repos: semver titles, due dates, leftover items.",
         "path": "skills/software-development/cpn-milestone"
       },
       {
@@ -143,11 +133,6 @@
         "name": "cpn-socle-upgrade",
         "description": "Use when upgrading a socle component: GitLab 18.x→19.x or 19.x bumps, Keycloak Bitnami→keycloakx or keycloakx versions, SonarQube, through the socle render → GitOps → Argo CD loop.",
         "path": "skills/devops/cpn-socle-upgrade"
-      },
-      {
-        "name": "cpn-swarm",
-        "description": "Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sandbox.",
-        "path": "skills/autonomous-ai-agents/cpn-swarm"
       },
       {
         "name": "cpn-test",

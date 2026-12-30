@@ -24,7 +24,7 @@ metadata:
 # target repo of the checkout
 REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 gh api user --jq .login # authenticated
-gh api repos/$REPO --jq .viewerPermission # need write
+gh api repos/$REPO --jq .permissions.push # true
 node --version && pnpm --version # Node >= 26, pnpm >= 11.8
 git status --porcelain # clean checkout
 ```
@@ -162,7 +162,7 @@ Anchor a long multi-phase run to a goal when the harness provides a goal
 tool. Create the goal from the driving issue or board entry, never from a
 guess. The objective is the issue's acceptance as a checkable outcome.
 Update the goal only on read-back evidence. Mark it complete only when every
-requirement checks out. Without a goal tool, the execution ledger is the
+requirement checks out. Without a goal tool, the issue is the
 record. Probe harness support via `cpn-context`.
 
 ## Pitfalls
@@ -171,5 +171,5 @@ record. Probe harness support via `cpn-context`.
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

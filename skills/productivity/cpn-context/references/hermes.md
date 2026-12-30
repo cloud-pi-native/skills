@@ -49,7 +49,7 @@ and parked in the same pass — `kanban_create` then
 card sits `ready` and can be claimed before a later park lands; the
 gate lifts with `kanban_comment` (gate satisfied, evidence) followed by
 `kanban_unblock`. Close with `kanban_complete(summary, metadata)` —
-`changed_files` / `findings`, the PR url and the squash commit go in
+`changed_files` / `findings`, the PR url and the landed commit go in
 metadata. A child self-report is never proof: `kanban_show` the card and
 verify its completion metadata against the real artifacts before closing
 it. When the harness has no kanban, degrade gracefully — the issue and
@@ -64,12 +64,10 @@ execution ledger carry the work state alone; record the no-op.
   assignee set to the profile that will run the unit, priority mirroring
   the plan ordering; dependency order rides the graph, and time-gated
   units park with `kanban_schedule` against their Start date.
-- `cpn-async` mirrors the fan-out tree onto the board: one card per leaf
-  with `parents=[ids]` / `kanban_link` edges reproducing the tree
+- `cpn-delegate` mirrors a parallel fan-out onto the board: one card per
+  unit with `parents=[ids]` / `kanban_link` edges reproducing the tree
   exactly — depth (B needs A) and joins (C needs A and B); the parent
   re-verifies each leaf gate before closing its card.
-- `cpn-swarm` runs one card per unit under a parent swarm card; the
-  assignee is the profile or host that will run the unit.
 - the gated batch treats the board as the resumability layer for big batches:
   one card per target (or per target batch), so an interrupted sweep
   resumes from the board instead of re-driving the whole plan file.
@@ -80,7 +78,7 @@ execution ledger carry the work state alone; record the no-op.
   with `kind=dependency` for review or parent work and `kind=transient`
   for CI flake or infra, so the board reflects reality instead of a card
   stuck `running` over a merged PR. On landing the card closes with the
-  PR url, the squash commit, and the verification evidence in metadata.
+  PR url, the landed commit, and the verification evidence in metadata.
 - `cpn-project` and `cpn-milestone` reconcile board/GitHub drift: when a
   card completes, the Projects Status follows in the same unit; when a
   human moves a Projects item, the card follows via `kanban_comment` /

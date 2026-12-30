@@ -6,10 +6,10 @@ when actually reconciling review threads.
 ## Check approval on current head
 
 ```bash
-gh pr view <M> --repo <org>/<repo> --json reviews,headRefOid \
-  --jq '{head: .headRefOid,
-         reviews: [.reviews[] | {state: .state, submittedAt}]}' \
-  --jq '.reviews | map(select(.state == "APPROVED")) | length > 0'
+HEAD=$(gh pr view <M> --repo <org>/<repo> --json headRefOid -q .headRefOid)
+gh api "repos/<org>/<repo>/pulls/<M>/reviews" --paginate \
+  --jq '.[] | select(.state == "APPROVED" and .commit_id == "'"$HEAD"'")
+        | .user.login'   # empty = no approval on this head
 ```
 
 ## Enumerate review threads
@@ -51,7 +51,7 @@ gh api graphql \
 
 Variable names must match the query's declarations (`-f t=` for `$t`, not
 `-f threadId=`); `-F` reads `@file` as the raw string and needs an
-absolute path. Under `yorha-operator` reply only — the human resolves.
+absolute path.
 
 ## Resolve a reconciled thread
 

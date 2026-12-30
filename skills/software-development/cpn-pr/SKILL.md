@@ -29,13 +29,13 @@ Apply these rules when drafting or revising a **title and description**, not onl
 gh api user --jq .login # authenticated
 # target repo of the checkout
 REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
-gh api repos/$REPO --jq .viewerPermission # write, origin-only
+gh api repos/$REPO --jq .permissions.push # true
 git fetch origin && git rebase origin/main # current, no conflicts
 ```
 
 - An issue stands behind the change — issue-first norm, no orphan PRs.
-- Quality gates green — see the `cpn-dev` skill; the `pre-push`
-  Husky hook already runs unit tests.
+- Quality gates green — run them yourself per `cpn-dev`: `console` has only a
+  `commit-msg` hook, so a push runs no test.
 
 An unmet requirement is a reported blocker, never a silent scope change.
 
@@ -208,5 +208,5 @@ Conflict-resolution scenarios: [evals/evals.json](evals/evals.json).
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

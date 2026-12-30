@@ -20,10 +20,10 @@ delegate_task(
     tasks=[
         {
             "goal": "Implement <repo>.<unit>: <contract>. Workspace: "
-            "../<repo>.<unit>. Gates: <N>. Commit plain-English + "
+            "../<repo>.<unit>. Gates: <N>. Commit conventional, English, + "
             "'Co-authored-by: Automata <automata@shikanime.studio>'.",
             "context": "repo <org>/<repo>; rooted at origin/main; "
-            "one workspace per unit per cpn-async.",
+            "one worktree per unit per cpn-delegate.",
             "toolsets": ["terminal", "file"],
         },
     ]

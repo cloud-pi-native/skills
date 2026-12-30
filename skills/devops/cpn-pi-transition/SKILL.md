@@ -83,5 +83,5 @@ Après écriture, relire chaque issue et item ciblé — de préférence par req
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

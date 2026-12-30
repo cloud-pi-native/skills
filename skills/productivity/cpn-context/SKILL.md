@@ -73,8 +73,8 @@ disagreement so the other one gets fixed.
 - `origin/main` may be protected by rulesets, and the classic
   branch-protection endpoint reports such a branch as unprotected.
 - Org-wide sweeps skip archived and empty repos:
-  `gh repo list cloud-pi-native --json name,isArchived,defaultBranchRef`. The
-  search API has no such filter by default, so intersect its counts.
+  `gh repo list cloud-pi-native --json name,isArchived,defaultBranchRef`. In
+  a search query, add `archived:false`.
 - To push under a given `gh` account, use `scripts/push.py`. It pushes one
   commit as a branch without force, reads the remote head back, and restores
   the account it started from.

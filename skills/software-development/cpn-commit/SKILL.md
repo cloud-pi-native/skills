@@ -28,7 +28,7 @@ Never bypass hooks with `--no-verify`.
 
 | Rule     | Value                                                                                     |
 | -------- | ----------------------------------------------------------------------------------------- |
-| Types    | `feat`, `fix`, `chore`, `docs`, `refactor`, `revert`, `build`, `feature`                  |
+| Types    | `feat`, `fix`, `chore`, `docs`, `refactor`, `revert`, `build`; `feature` is rejected      |
 | Scope    | optional, `type(scope):`                                                                  |
 | Breaking | `type!:` / `type(scope)!:`                                                                |
 | Subject  | imperative, lowercase start, no trailing period                                           |
@@ -80,5 +80,5 @@ when an issue stands behind the commit.
 
 ## See also
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

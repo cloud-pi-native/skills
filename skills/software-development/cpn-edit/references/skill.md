@@ -61,10 +61,8 @@ Climb in order; stop at the first rung that holds:
      forces a decision the substrate would otherwise get wrong, and name
      that decision in the change description; if you cannot name one,
      discard the idea. A restatement in fancier words is slop.
-2. **Does it belong here?** The catalog ships only its own families — see
-   `cpn-edit` references/text.md for the family list.
-   Anything else
-   is user-local, full stop.
+2. **Does it belong here?** The catalog covers work in `cloud-pi-native` repos.
+   Anything else is user-local.
 3. **Is it grounded?** The body must be distilled from a real execution you
    ran: the steps that worked, corrections made, exact commands, the
    input/output shapes you hit. If you have not run the procedure, run it
@@ -102,8 +100,7 @@ missing one fails before review.
   A whole vendored skill also adapts the frontmatter to the anatomy, is
   exempt from the body-skeleton rule, and carries the
   vendor as `author`.
-- Every audit surface ships fixture evals staged per the
-  procedures in `cpn-review` `references/toolchain.md`: inline
+- Every audit surface ships fixture evals staged in steps: inline
   python drives the deterministic logic in `scripts/*.py` in
   stages, printing `EVAL PASS` and cleaning up its own fixtures
   in a `finally` block (`shutil.rmtree`). Fixtures and assertions
@@ -124,8 +121,7 @@ Every `references/*.md` in the catalog obeys:
   fleet names (`automata-cron.md`). One topic owns one file:
   `references/<topic>.md` carries its detail as `##` sections, never
   `<topic>-<detail>.md` fragments; sweeps are `scripts/sweep-<topic>.py`;
-  evals are `evals/<topic>.json`, staged per `cpn-review`
-  `references/toolchain.md`.
+  evals are `evals/<topic>.json`.
   Base-level shared references keep bare names (`fleet-runtime.md`).
 - **No dated operational state.** Per-run queues, sweep logs, and dated
   resolution lists live in operational state dirs, never in committed
@@ -210,9 +206,8 @@ Every `references/*.md` in the catalog obeys:
    sufficient: an iteration succeeds only when the candidate demonstrates
    its assertions AND the comparison shows no significant regression; a
    re-read alone never substitutes for the comparison. Every `cpn-edit`
-   topic per `cpn-review` `references/toolchain.md` (rumdl +
-   eval-schema/pointer checks over `evals/<topic>.json`); run it before
-   shipping a topic change.
+   topic keeps its scenarios in `evals/<topic>.json`; run `mise run check`
+   before shipping a topic change.
 
    The loop runs in `<skill>-workspace/iteration-N/eval-M/` per test case,
    with one `eval_metadata.json` per eval carrying the prompt and

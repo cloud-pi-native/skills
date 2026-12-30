@@ -1,7 +1,9 @@
 ---
 name: cpn-converge
 description: >-
-  Use when a branch stack needs  onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing.
+  Use when a branch or stack must be rebased onto a moved main, conflicts or
+  divergent commits block it, or a PR's review threads and red required checks
+  must be settled before landing.
 version: 0.6.1
 author: Automata
 license: Apache-2.0
@@ -36,7 +38,7 @@ duplicate commits in the log, push accepted.
 
 ## When to Use
 
-- Trunk moved (squash-landed PR, cascading rebase) and your stack must
+- Trunk moved (landed PR, cascading rebase) and your stack must
   follow: "rebase and resolve the conflicts".
 - "Rebase my branch stack onto main and fix the conflicts."
 - `git rebase origin/main` stops on conflict markers.
@@ -190,10 +192,8 @@ with `--force-with-lease`, not `--force`. After a successful push, prune finishe
   shape — the rebase succeeds against the wrong base and git flags no
   conflict, so the branch pushes and fails only at eval time. Audit the
   final tree against the pre-rebase head before pushing (see
-  Verification). For Nix machines repos the concrete gate is the per-host
-  eval sweep (`nix eval .#nixosConfigurations.<h>.config.system.build.toplevel.drvPath`
-  — see `nixos-config-verification`); `nix-instantiate --parse` proves
-  syntax only, never scope or option merges.
+  Verification). Run the repo's own type check
+  or build on the result.
 - **Shared worktrees.** Rebase in ONE worktree only — another worktree on
   the same branch goes stale mid-rebase (`git worktree list` to see them).
   Concurrent editors on the same branch: scope with
@@ -243,15 +243,13 @@ git diff <pre-rebase-head>..<new-head> --stat
 
 ## See also
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
-- `cpn-merge` — rewritten stack PRs land there; never force-push stack
-  branches.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.
+- `cpn-merge` — rewritten stack PRs land there.
 - `references/pr-resolve.md` — the GitHub plane (review threads, DoD
   ledger, red required checks, approvals): Gate 1 routes there and its
   Gate 3 drives this convergence loop back onto the PR.
-- `cpn-dev` — landing gates; never force-push stack branches.
-  mixes them.
+- `cpn-pr` — approval and the pinned lease before rewriting a shared PR branch.
 - `cpn-delegate` — isolate before resolving when the main checkout is
   crowded; mandatory fresh-workspace isolation for every implementation
   unit.

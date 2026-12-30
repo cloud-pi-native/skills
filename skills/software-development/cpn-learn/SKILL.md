@@ -193,5 +193,5 @@ that command exists.
   isolation and the shipping loop the new skill passes through.
 - `docs/authoring-practices.md` — categorization and single file versus
   `references/`.
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

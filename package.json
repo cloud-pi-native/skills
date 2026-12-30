@@ -36,7 +36,7 @@
       },
       {
         "name": "cpn-converge",
-        "description": "Use when a branch stack needs  onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing.",
+        "description": "Use when a branch or stack must be rebased onto a moved main, conflicts or divergent commits block it, or a PR's review threads and red required checks must be settled before landing.",
         "path": "skills/software-development/cpn-converge"
       },
       {
@@ -91,7 +91,7 @@
       },
       {
         "name": "cpn-milestone",
-        "description": "Use when provisioning, assigning or auditing GitHub milestones: milestone shape and title convention, release planes per org, drift audit, rename backfill.",
+        "description": "Use when creating, assigning, renaming, closing or auditing GitHub milestones in cloud-pi-native repos: semver titles, due dates, leftover items.",
         "path": "skills/software-development/cpn-milestone"
       },
       {

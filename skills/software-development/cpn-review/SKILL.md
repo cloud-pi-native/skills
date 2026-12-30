@@ -190,5 +190,5 @@ Review scenarios: [evals/evals.json](evals/evals.json).
 
 ## See also
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

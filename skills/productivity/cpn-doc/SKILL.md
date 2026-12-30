@@ -105,8 +105,8 @@ the repo under PR.
 - `cpn-context` — environment and harness facts; read it first.
 - `cpn-dev`, `cpn-commit`, `cpn-pr` — the change loop (issue → PR →
   land); wiki changes skip it by design.
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.
 - `references/documentation-repos.md` — when authoring in the two
   documentation repos (fiches, ADRs, landing gates, git pitfalls).
 - `references/wiki-home-cdp.md` — when the first wiki page must be

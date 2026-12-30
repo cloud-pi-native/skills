@@ -174,5 +174,5 @@ frontmatter and audit, and the workflow changes only the GitHub description.
 
 ## See also
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

@@ -151,8 +151,8 @@ findings, confirmed resolutions, and carry-over.
 
 ## See also
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.
 - `cpn-issue` — issue body shape for filed findings.
 - `cpn-maintenance` (`references/renovate.md`) — owns renovate PR checks;
   the CI surface drops them.

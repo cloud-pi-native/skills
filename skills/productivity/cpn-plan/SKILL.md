@@ -31,7 +31,7 @@ remplissage du milestone, pas leur mécanique.
 gh api user --jq .login # authentifié
 # target repo of the checkout
 REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
-gh api repos/$REPO --jq .viewerPermission # write
+gh api repos/$REPO --jq .permissions.push # true
 ```
 
 Un prérequis manquant est un blocage signalé, jamais un contournement
@@ -137,5 +137,5 @@ est confirmée dans le Backlog du PI courant, sans affectation à `PI`.
 
 ## See also
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

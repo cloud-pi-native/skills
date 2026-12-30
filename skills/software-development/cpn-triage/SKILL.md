@@ -271,5 +271,5 @@ python3 skills/software-development/cpn-triage/scripts/scan-untriaged.py "$REPO"
 
 ## See also
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

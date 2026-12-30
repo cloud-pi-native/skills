@@ -51,15 +51,15 @@ cross-reference shorthand) and `references/text.md` owns the sentence content.
 
 ## Shared references
 
-The comment bar, prose caps, org map, and family entry points all live in
-the prose topic: `references/text.md`. Topic files point at them from there.
+The comment bar and prose caps live in the prose topic:
+`references/text.md`. Topic files point at them from there.
 
 ## See also
 
 `cpn-dev` (dev loop write phase), `cpn-commit`, `cpn-pr`, `cpn-context`.
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.
 
 ## Verification
 

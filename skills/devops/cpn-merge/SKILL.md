@@ -79,7 +79,7 @@ the queue: it is the only lane, not a fast lane. Every check green but the
 merge refused (`mergeStateStatus` `BLOCKED`) → enqueue the SonarQube gate
 first (`cpn-pr` · After opening). Stacked PRs land base first, each riding
 the queue separately. Never force-push `main`; never push the queue's merge
-commit. On ejection, inspect the cause. If the PR branch needs  or
+commit. On ejection, inspect the cause. If the PR branch needs a rebase or
 conflict resolution, delegate to `cpn-pr`: rebase onto the updated target and,
 with approval, publish only the PR branch using a pinned `--force-with-lease`.
 Re-verify all gates, including human approval on the new head, before re-arming
@@ -94,8 +94,7 @@ Re-verify all gates, including human approval on the new head, before re-arming
 3. Close the issue deliberately — tasklist N/N plus acceptance — then
    `gh issue close <N> -R "$REPO" -c "Réglée par <PR URL>"`.
 4. Rebase stacked PRs onto the new `main`.
-5. Cleanup: `git worktree remove ../console.<topic>` and
-   `git branch -d <branch>` (`cpn-delegate` · After landing).
+5. Clean up the worktree and branch: `cpn-delegate` · After landing.
 
 ## Pitfalls
 
@@ -125,5 +124,5 @@ gh pr list --repo "$REPO" --state open
 `cpn-pr` (opening, merge queue) · `cpn-review` (review, reconcile) ·
 `cpn-delegate` (isolation, cleanup).
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

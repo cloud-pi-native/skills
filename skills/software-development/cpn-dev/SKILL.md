@@ -24,7 +24,7 @@ metadata:
 # target repo of the checkout
 REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 gh api user --jq .login # authenticated
-gh api repos/$REPO --jq .viewerPermission # need write
+gh api repos/$REPO --jq .permissions.push # true
 node --version && pnpm --version # Node >= 26, pnpm >= 11.8
 git status --porcelain # clean checkout
 ```
@@ -171,5 +171,5 @@ record. Probe harness support via `cpn-context`.
 
 ## See also
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

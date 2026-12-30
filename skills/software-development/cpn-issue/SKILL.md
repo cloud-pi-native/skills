@@ -23,7 +23,7 @@ Issue-first repo norm: no PR without an issue behind it (lifecycle in the
 # target repo of the checkout
 REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 gh api user --jq .login # authenticated
-gh api repos/$REPO --jq .viewerPermission # write to triage
+gh api repos/$REPO --jq .permissions.push # true
 ```
 
 An unmet requirement is a reported blocker, never a silent scope change.
@@ -304,5 +304,5 @@ gh issue view <N> --repo "$REPO" \
 
 ## See also
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

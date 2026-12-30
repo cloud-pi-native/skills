@@ -25,7 +25,7 @@ The target repo is the checkout's. Resolve it once:
 REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 ```
 
-- Write access: `gh api repos/$REPO --jq .viewerPermission`.
+- Write access: `gh api repos/$REPO --jq .permissions.push` is `true`.
 - Tag exists: `git rev-parse -q --verify <tag>`; fetch tags and branches from
   the target repo's remote before reading them
   (`git fetch origin --tags --prune`).
@@ -88,12 +88,10 @@ follows `cpn-pr` and `cpn-merge`.
   the branch, then re-push with a lease:
   `git fetch origin 'refs/heads/hotfix/*:refs/remotes/origin/hotfix/*'`
   then
-  `git push
-  --force-with-lease=refs/heads/hotfix/<x.y.z>
-    :refs/remotes/origin/hotfix/<x.y.z>
-  cloud-pi-native HEAD:refs/heads/hotfix/<x.y.z>`.
-- This repo's clones can carry a second `origin`; always name the remote
-  `cloud-pi-native` explicitly for fetch and push.
+  `git push --force-with-lease=refs/heads/hotfix/<x.y.z>:<observed-sha>
+  origin HEAD:refs/heads/hotfix/<x.y.z>`.
+- `origin` must be the org repo, not a fork: check with
+  `git remote get-url origin` before the push.
 - Cherry-pick conflicts are expected when a milestone PR touched files that
   also changed between tags — resolve in favor of the milestone PR's intent,
   then re-run the step 3 gates before pushing.
@@ -109,5 +107,5 @@ the release-please PR targets `hotfix/<x.y.z>`.
 conventions) · `cpn-merge` (landing the release PR) ·
 `cpn-dev` (lifecycle).
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

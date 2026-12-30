@@ -70,8 +70,8 @@ déclarée — puis le train post-merge de `cpn-maintenance`.
 
 ## See also
 
-- `cpn-context` — org rules (language, commits, landing, access); read its
-  `references/cloud-pi-native.md` once per session.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.
 - `cpn-maintenance` — the generic upgrade train (issue, rollback target,
   post-merge validation) this skill plugs into.
 - `cpn-commit` — commit conventions.

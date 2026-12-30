@@ -126,13 +126,13 @@ Operates on code: the authoring family, the local code loop, and the GitHub revi
 | Skill | Description |
 | --- | --- |
 | `cpn-commit` | Use when committing in this repo: conventional commit shape enforced by commitlint. |
-| `cpn-converge` | Use when a branch stack needs  onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing. |
+| `cpn-converge` | Use when a branch or stack must be rebased onto a moved main, conflicts or divergent commits block it, or a PR's review threads and red required checks must be settled before landing. |
 | `cpn-dev` | Use when contributing to this repo: issue-first lifecycle, workspace isolation, quality gates, PR workflow, or local Playwright E2E testing. |
 | `cpn-discussion` | Use when opening, answering, converting, or closing a GitHub discussion in this repo: RFC framing, French prose, category by purpose, conversion to issue when converged. |
 | `cpn-edit` | Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TS, console domain code, k8s/helm, prose, GitHub text, skills). |
 | `cpn-issue` | Use when drafting, opening, refining, triaging or closing an issue in this repo, including its title, its open questions, epics and their GitHub sub-issues. |
 | `cpn-learn` | Use when turning a source — doc URL, code directory, book, spec, notes — into a skill, or creating, changing or evaluating a catalog skill from scratch: design approval, with/without comparison. |
-| `cpn-milestone` | Use when provisioning, assigning or auditing GitHub milestones: milestone shape and title convention, release planes per org, drift audit, rename backfill. |
+| `cpn-milestone` | Use when creating, assigning, renaming, closing or auditing GitHub milestones in cloud-pi-native repos: semver titles, due dates, leftover items. |
 | `cpn-pr` | Use when drafting or revising pull request titles and descriptions, opening, updating or triaging a PR, rebasing its branch, or resolving pull request conflicts in this repo. |
 | `cpn-project` | Use when boarding an issue or PR on the Socle project or setting its Status to the real phase: runtime resolution of the board and field ids, onboarding, transitions, drift audit. |
 | `cpn-review` | Use when reviewing a PR or reconciling its review threads in this repo: ticket/Epic scope, documentation and downstream impact, French findings, DoD ledger, never merge. |
@@ -141,7 +141,7 @@ Operates on code: the authoring family, the local code loop, and the GitHub revi
 
 ### Security
 
-Audit surfaces around the sks-audit umbrella.
+Audit surfaces around the `cpn-audit` umbrella.
 
 | Skill | Description |
 | --- | --- |

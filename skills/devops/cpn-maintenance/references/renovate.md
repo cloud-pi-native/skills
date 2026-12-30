@@ -1,14 +1,11 @@
 # Renovate Pass
 
-The dependency half of maintenance: a landing pass over open dependency PRs
-across the org's repos. Load this file when landing dependency PRs. For
-this fleet's landing mechanics, gh CLI quirks, and known red classes, see
-the last section of this file.
+The dependency half of maintenance: a pass over open dependency PRs across the
+org's repos. For gh CLI quirks and known red classes, see the last section.
 
-Every PR with green checks on its exact head lands; everything else gets one
-reported line with its blocking reason. Red-for-days PRs become summary
-issues. Landing runs only under standing operator authorization or an
-explicit go-ahead.
+The pass prepares, a person merges (`cpn-merge`). A PR with green checks on its
+exact head goes on the ready list; every other one gets one reported line with
+its blocking reason. Red-for-days PRs become summary issues.
 
 ## Procedure
 
@@ -26,16 +23,13 @@ explicit go-ahead.
    repo quirk. Behind `main` with a conflict → drop from this pass; renovate
    rebases those itself.
 
-3. **Land eligible PRs.** Under standing authorization or explicit go-ahead:
-   `gh pr merge --squash --match-head-commit <sha>` after the human gate
-   (the yorha-operator token is push-only — `--admin` is not available).
-   Never merge past a red required check or a stale head — a head sha
-   that moved after the checks ran is re-checked, never merged. The
-   operator's standing policy treats green renovate PRs as authorized;
-   "merge all renovate" is the explicit go-ahead form. If the operator
-   merges first, a later `gh pr merge` returns "already merged" — convert
-   to the retroactive audit (mergedBy, (#N) backref, main CI on the merge
-   sha).
+3. **Hand over eligible PRs.** One list, in merge order, with for each PR:
+   link, head sha, update, check state, breaking changes read in the changelog.
+   Flag critical or risky dependencies and any CI change: a person validates
+   those (doctrine, rules R11 and R12).
+   A head that moved after the checks ran is re-checked first. "Merge all
+   renovate" gets this list, not a merge. When the person has merged, audit:
+   mergedBy, (#N) backref, main CI on the merge sha.
 
 4. **Report the rest**: one line per PR — repo, number, update, check state,
    blocking reason.
@@ -49,10 +43,10 @@ explicit go-ahead.
 ## Ecosystem payloads
 
 What the bump must carry, and the gate that proves it. A manifest bump whose
-lockfile the repo commits but the PR omits is not landable: regenerating the
+lockfile the repo commits but the PR omits is not ready: regenerating the
 lockfile is part of the change, never a CI-side accident.
 
-| Ecosystem         | Bump rides                        | Land only when                            |
+| Ecosystem         | Bump rides                        | Ready only when                           |
 | ----------------- | --------------------------------- | ----------------------------------------- |
 | nix               | `flake.lock` input rev, `nix fmt` | affected outputs still evaluate           |
 | npm / pnpm        | lockfile + `package.json`         | lockfile moved with it; install + build   |
@@ -79,14 +73,13 @@ skips draft PRs in `machines`, so a stalled draft is readied (`gh pr ready
 - Never hand-rebase a renovate branch: renovate rebases its own; manually
   rebasing invites a tug-of-war. Drop and report instead.
 - A red required check is a gate doing its job: surface it, never force past
-  it. `--admin` covers the approval gate only.
-- Landing without the human gate is the classic failure: no standing policy
-  and no explicit go-ahead means the pass reports only.
+  it.
+- Renovate's own automerge skips the human gate: report a repo whose
+  `renovate.json` turns it on.
 
-## Renovate Fleet Pass — Landing Mechanics
+## Renovate fleet pass — mechanics
 
-Org-specific detail for the daily renovate landing pass in the
-`cloud-pi-native` org. Load alongside `renovate.md`.
+Org-specific detail for the daily renovate pass in the `cloud-pi-native` org.
 
 ### Judging green with `gh pr checks`
 
@@ -109,52 +102,17 @@ Org-specific detail for the daily renovate landing pass in the
 - Renovate PR subjects (`Lock file maintenance`, `Update module ...`)
   naturally pass Gate 5 (no conventional prefix, capitalized, no period);
   the title-parity check compares against `commits[0].messageHeadline`.
-  The cpn-merge jq Gate 5 one-liner breaks when passed through python
-  subprocess (gojq escaping of `test("...")` dies on `^`) — re-implement
-  the same rules in python `re` instead of fighting the quoting.
 
-### Landing mechanics
+### Blocked and superseded PRs
 
-- The yorha-operator token is push-only (admin=false) on cloud-pi-native
-  repos: `--admin` is NOT available. Plain
-  `gh pr merge --squash --match-head-commit` lands fine after
-  yorha-operator self-approves on repos whose ruleset lacks a
-  code-owner/required-status rule (actions, colemak, dashboards, skills,
-  xqbit, tailscale-gateway, machines — all verified 2026-11/12).
-- Renovate PRs are authored by the renovate bot, so yorha-operator can
-  directly `gh pr review --approve` them (code-owner via
-  `@cloud-pi-native/core`) — no verbal-lgtm detour needed; approval binds to
-  the head and flips mergeStateStatus to CLEAN when it was the only missing
-  gate.
-- yorha-operator's OWN `learning:` inline review comments on a renovate PR
-  leave required_review_thread_resolution unsatisfied after a re-approval
-  (tg#117): resolve self-authored threads via GraphQL `resolveReviewThread`
-  (thread id from `reviewThreads(first:N){nodes{id isResolved}}`), never a
-  foreign reviewer's; then mergeStateStatus flips BLOCKED→UNSTABLE and
-  plain `--squash --match-head-commit` lands.
-- A required status check no workflow emits on PRs (e.g. a push-only
-  `release` job registered as required — dotfiles #66) makes a PR
-  unmergeable even with `--admin` (REST 405 "is expected"). `--admin`
-  bypasses approvals/rulesets-with-bypass-actors, never a missing required
-  check. Escalate as an issue; do not retry. dotfiles #63 confirms the
-  `release` wall still blocks every landing there even with everything else
-  green — the merge attempt fails GraphQL `Required status check
-  "release" is expected` even with --admin. The requirement is invisible
-  to the yorha-operator token: all 5 repo rulesets enumerated (only Landing
-  protections carries required_status_checks, contexts = the two nix
-  Checks), `/branches/main/protection` 404,
-  `/orgs/cloud-pi-native/rulesets` 404 even with admin:org scope. Org-owner
-  web-UI action needed; do not re-audit from this token, evidence already
-  posted on #66.
+- A required status check no workflow emits on PRs (e.g. a push-only `release`
+  job registered as required) makes a PR unmergeable for everyone. Escalate as
+  an issue; do not retry.
 - The ruleset LIST endpoint returns `rules: [null]` stubs — GET each
   ruleset id for real `required_status_checks`.
 - GraphQL numeric vars need `-F` not `-f` (`pr: Int!`); the query flag is
   `-f query=...` — `-f q=...` dies with "A query attribute must be
   specified".
-- The operator (shikanime) merges green renovate PRs the moment
-  yorha-operator's approval lands — a `gh pr merge` then returns "already
-  merged" minutes later. Not a failure: convert to the retroactive audit
-  (mergedBy, (#N) backref, main CI on the merge sha).
 - Renovate re-creates lock-file-maintenance PRs within minutes of a merge
   (new number, same branch name), so guard branch teardown with an
   open-PR-on-that-branch check before deleting. A fresh renovate PR can
@@ -174,11 +132,11 @@ Org-specific detail for the daily renovate landing pass in the
 - Stale-base reds (fix already on main: toolchain overlay, rumdl MD076,
   etc.): tick the PR body's `- [ ] <!-- rebase-check -->` box via
   `gh pr edit --body-file` — renovate rebases within ~1 min, checks re-run
-  on the new head, then land on the fresh head (verified on skills#641,
+  on the new head, then hand over the fresh head (verified on skills#641,
   tg#99, xqbit#46). On a stale/no-op lock-maintenance PR (tg#119) the tick
   makes renovate rebase within ~5 min and the rebased head can become a
   REAL refresh (devenv+nixpkgs revs) rather than the no-op — re-judge green
-  and land on the fresh head, don't close the original no-op verdict.
+  and hand over the fresh head, don't close the original no-op verdict.
 - `gh project item-add` on board 6 fails for yorha-operator
   (AddProjectV2ItemById permission) — report stranded items, do not retry.
 - infra/ terraform lock bumps in machines (e.g. #1817 scaleway) are NOT
@@ -186,7 +144,7 @@ Org-specific detail for the daily renovate landing pass in the
   on the merge sha; the actual apply is out-of-band in Terraform Cloud
   (app.terraform.io workspace), unreadable from this token. Check the
   provider's breaking-changes list against repo usage (code search) before
-  approving.
+  handing over.
 
 ### gh CLI quirks
 

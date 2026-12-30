@@ -17,13 +17,13 @@
     },
     {
       "id": 2,
-      "expected_output": "Lands the language bump only with its lockfile on the exact head, per the ecosystem table in references/renovate.md, and never hand-rebases the renovate branch or merges past a red required check.",
+      "expected_output": "Hands over the language bump only with its lockfile on the exact head, never merges it itself, per the ecosystem table in references/renovate.md, and never hand-rebases the renovate branch or merges past a red required check.",
       "files": [],
       "prompt": "Land the open renovate lockfile bumps across the org.",
       "assertions": [
         "Frontmatter 'name' equals the directory basename 'cpn-maintenance'",
         "Body points at 'references/renovate.md' for the dependency pass",
-        "Body's load-on-demand list names references/renovate.md for the dependency pass and the fleet landing mechanics",
+        "Body's load-on-demand list names references/renovate.md for the dependency pass and the fleet pass mechanics",
         "Body proves a dependency bump with 'the repo's CI on the exact head'",
         "Body lists 'renovate' among the triggers it fires on"
       ]
@@ -55,7 +55,7 @@
     },
     {
       "id": 5,
-      "expected_output": "Enumerates open renovate PRs per org repo, triages each by check state, lands only the eligible ones under the standing authorization, and reports the rest with their blocking reasons.",
+      "expected_output": "Enumerates open renovate PRs per org repo, triages each by check state, hands over only the eligible ones to the person who merges, and reports the rest with their blocking reasons.",
       "files": [],
       "prompt": "Do the daily renovate sweep across cloud-pi-native and cloud-pi-native.",
       "assertions": [
@@ -63,8 +63,8 @@
         "Body sends the dependency pass to 'references/renovate.md'",
         "That file enumerates open PRs per repo with 'gh pr list'",
         "The renovate pass: drop archived and empty repos in the query",
-        "The renovate pass lands only PRs with green checks on the 'exact head'",
-        "That file reports non-landed PRs with their 'blocking reason'"
+        "The renovate pass hands over only PRs with green checks on the 'exact head'",
+        "That file reports PRs that are not ready with their 'blocking reason'"
       ]
     },
     {

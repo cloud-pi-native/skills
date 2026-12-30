@@ -37,14 +37,14 @@ upgrades, and the drift they leave behind. This is not feature work
 per `cpn-dev` — a maintenance change ships no new behavior, and its merge is a
 claim until the running system is re-read.
 
-Read `references/renovate.md` when landing dependency PRs: the renovate pass,
+Read `references/renovate.md` when processing dependency PRs: the renovate pass,
 ecosystem by ecosystem, known red classes, and gh CLI quirks.
 `references/flake-input-bump.md` covers deploying a merged fix that lives in a
 repo pinned as a flake input.
 
 ## When to Use
 
-- Renovate or Dependabot PRs to land, per language ecosystem — the
+- Renovate or Dependabot PRs to process, per language ecosystem — the
   daily pass across the org's repos.
 - Judging green/red on renovate PRs with `gh pr checks`.
 - A runtime, pin, or digest to bump: a flake input or nixpkgs pin, a
@@ -53,7 +53,7 @@ repo pinned as a flake input.
 - A pinned dependency misbehaving — read its released changelog before
   touching the repo.
 - A merge refused with "All comments must be resolved" or "Required status
-  check X is expected" despite `--admin`.
+  check X is expected".
 - After any maintenance merge: validate the running state, then close
   tracking.
 
@@ -81,7 +81,7 @@ The symptom says which layer is lying; read it before editing anything:
 | Vendored source hash breaks            | rebuild the fixed-output derivation, compare the hash |
 | PVC full, storage must grow            | `kubectl get pvc -A`; `df -h` inside the pod     |
 | NixOS config before a switch           | `nix flake check --accept-flake-config --no-pure-eval` |
-| Trivial fix, no runtime impact         | land it; no post-merge validation loop needed    |
+| Trivial fix, no runtime impact         | hand it over; no post-merge validation loop needed|
 
 ## Upgrade procedure
 
@@ -119,7 +119,7 @@ applied in an isolated workspace per `cpn-delegate`.
    Add no heading the shape lacks. Link the issue as Development
    metadata; review it per `cpn-review` before requesting the human gate.
 
-7. Land per `cpn-merge`, by the method the repo allows, then confirm
+7. Hand over per `cpn-merge` and stop. Once a person has merged, confirm
    `main` advanced. Merge is a claim — nothing downstream follows from it
    yet.
 
@@ -204,9 +204,8 @@ applied in an isolated workspace per `cpn-delegate`.
 - Closing the issue on merge leaves its running-state items unproven.
 - A fleet-wide pin bump puts every host on the same closure at once: a slow
   host is contention, not a broken config.
-- `--admin` bypasses approvals and rulesets-with-bypass-actors, never a
-  missing required status check: a required check no workflow emits on PRs
-  makes the PR unmergeable — escalate as an issue, do not retry.
+- A required check no workflow emits on PRs makes the PR unmergeable —
+  escalate as an issue, do not retry.
 - "All comments must be resolved" can be your OWN `learning:` inline notes
   from a prior approval — resolve self-authored threads via GraphQL
   `resolveReviewThread`, never a foreign reviewer's.
@@ -245,7 +244,7 @@ section.
 
 - `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
   landing, access); read once per session.
-- `references/renovate.md` — the dependency pass, fleet landing
+- `references/renovate.md` — the dependency pass, fleet pass
   mechanics, gh CLI quirks, known red classes, chronic-red trackers.
 - `references/flake-input-bump.md` — deploy a merged fix through a
   consumer's flake-input pin.

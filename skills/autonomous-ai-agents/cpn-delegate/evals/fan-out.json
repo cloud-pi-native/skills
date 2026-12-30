@@ -15,11 +15,11 @@
     {
       "id": "fan-out-dependencies",
       "prompt": "Task B depends on task A and task C needs both. How do I fan this out to parallel agents and land it?",
-      "expected_output": "B starts from A's branch, C waits until A and B have landed; PRs land base first through the merge queue, with the child rebased after each landing.",
+      "expected_output": "B starts from A's branch, C waits until A and B have landed; PRs are handed over base first to the person who merges, with the child rebased after each merge.",
       "files": [],
       "assertions": [
         "Starts B from A's branch, not from origin/main",
-        "Lands base first through the merge queue, never by a direct push",
+        "Hands over the base PR first and lets a person merge it",
         "Rebases the dependent branch after its parent lands"
       ]
     },

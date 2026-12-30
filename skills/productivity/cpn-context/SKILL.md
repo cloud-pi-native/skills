@@ -32,6 +32,10 @@ Read `references/cloud-pi-native.md` once per session, before the first write
 in a cloud-pi-native repo. It holds the org rules every other skill assumes:
 language, commits, pull requests, landing and access.
 
+Read `references/ai-doctrine.md` when a task touches approval, merging,
+delegation, CI, dependencies, secrets or Git history: the State's mandatory rules
+for AI in software development, and what they mean for an agent.
+
 ## Which skill owns what
 
 | Concern | Skill |
@@ -47,7 +51,7 @@ language, commits, pull requests, landing and access.
 | Opening and updating a PR | `cpn-pr` |
 | Reviewing a PR | `cpn-review` |
 | Rebases, conflicts, red checks | `cpn-converge` |
-| Landing | `cpn-merge` |
+| Merge handover, follow-up | `cpn-merge` |
 
 When two skills disagree, the owner in this table wins. Report the
 disagreement so the other one gets fixed.

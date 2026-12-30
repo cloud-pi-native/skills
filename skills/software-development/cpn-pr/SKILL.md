@@ -76,7 +76,7 @@ gh pr list --state closed --limit 200 --search "updated:>=$(date -d '30 days ago
 ## Resolve conflicts on an existing PR
 
 Follow the [shared Git policy](https://github.com/cloud-pi-native/console/blob/main/docs/agents/git-and-release.md#resolving-pull-request-conflicts).
-Keep this operation separate from landing (`cpn-merge`).
+Keep this operation separate from the merge handover (`cpn-merge`).
 
 1. Inspect the PR target, remote head, requested reviewers and worktree status.
    Use the existing isolated worktree when clean; do not absorb unrelated work.
@@ -192,7 +192,8 @@ ref=$(gh pr view <N> --repo "$REPO" --json headRefName --jq .headRefName) &&
   gh workflow run workflow-merge-queue.yml --repo "$REPO" --ref "$ref"
 ```
 
-Landing once gates pass (ledger, threads, CI, human approval): `cpn-merge`.
+Once the gates pass (ledger, threads, CI, human approval), hand the PR over to
+the person who merges: `cpn-merge`.
 
 ## Pitfalls
 

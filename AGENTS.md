@@ -50,7 +50,10 @@ The issue body is the problem statement (in French) with acceptance criteria as
 a command-decidable tasklist; the PR proves it. Validate assumptions before
 work (identity, push rights, toolchain, issue existence) and report `BLOCKED:`
 with evidence rather than silently narrowing scope. Done is proven, not
-asserted: every landing claim is verified against real command output.
+asserted: every landing claim is verified against real command output. A
+person merges: agents prepare the PR, hand over the proof and stop
+(`cpn-merge`). The rules come from the State's AI doctrine:
+`skills/productivity/cpn-context/references/ai-doctrine.md`.
 
 ## Version Control
 

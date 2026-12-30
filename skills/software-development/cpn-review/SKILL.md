@@ -12,7 +12,7 @@ metadata:
 # PR review & reconciliation
 
 Review = read + verdict. Reconciliation = threads + DoD ledger + CI report.
-Neither merges — merge follows human approval; see `cpn-merge`.
+Neither approves nor merges: a person does both; see `cpn-merge`.
 
 ## Prerequisites
 
@@ -86,10 +86,12 @@ An unmet requirement is a reported blocker, never a silent scope change.
 gh pr review <N> --repo "$REPO" \
   --request-changes --body "…" # only on blocking/important findings
 gh pr review <N> --repo "$REPO" \
-  --approve --body "…" # checks complete and no blocking/important findings
-gh pr review <N> --repo "$REPO" \
-  --comment --body "…" # incomplete review without a confirmed blocker
+  --comment --body "…" # favorable or incomplete review: say which
 ```
+
+Never submit `--approve`: from a person's account it would count as the human
+approval that the merge requires (doctrine, rule R1). State a favorable verdict in the comment and
+leave the approval to the reviewer.
 
 A `blocking`/`important` finding qualifies only when it is discrete,
 actionable, and demonstrates a delivery problem introduced by the change:

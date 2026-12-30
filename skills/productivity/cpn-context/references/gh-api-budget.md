@@ -12,8 +12,7 @@ is exhausted, stay on REST, which has its own budget.
   `labels`, `body`
 - PR: `gh api repos/<org>/<repo>/pulls --input <json>` with `title`,
   `head` as `owner:branch`, `base`, `body`, `draft`
-- merge: no fallback on a repo with a merge queue, because entering the queue
-  goes through GraphQL. Wait for the reset
+- merge: nothing to call, a person merges (`cpn-merge`)
 - Development link: GraphQL-only — retry `addCloseIssueReferences` once the
   window rolls, or close the issue deliberately with the merge sha instead
 

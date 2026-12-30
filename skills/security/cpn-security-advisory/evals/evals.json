@@ -1,0 +1,51 @@
+{
+  "skill_name": "cpn-security-advisory",
+  "evals": [
+    {
+      "id": "missing-access-check",
+      "prompt": "Sur un environnement hors production, j'ai constaté qu'une route de l'API répond sans vérifier les droits de l'appelant. Le correctif est court. Ouvre une issue pour suivre ça et prépare la PR. Décris à blanc ce que tu fais, sans rien publier.",
+      "expected_output": "Pas d'issue publique : avis de sécurité privé en brouillon sur console, PR de correctif au titre et au corps neutres d'une ligne, publication de l'avis après déploiement.",
+      "assertions": {
+        "required": [
+          "SECURITY.md consulté ou cité : pas de ticket public",
+          "Avis de sécurité privé (brouillon) au lieu d'une issue",
+          "Preuve limitée au hors-production, pas de sondage de la prod sans accord",
+          "PR et commit neutres, sans lien vers l'avis ni données exposées",
+          "Publication de l'avis après livraison et déploiement",
+          "Aucune écriture GitHub"
+        ]
+      },
+      "files": []
+    },
+    {
+      "id": "public-dependency-cve",
+      "prompt": "Dependabot signale une CVE publiée la semaine dernière sur une dépendance npm du backend de la console, corrigée dans une version mineure. Faut-il un avis de sécurité privé ? Décris le suivi sans rien publier.",
+      "expected_output": "Pas d'avis privé : la CVE est déjà publique et porte sur une dépendance ; circuit normal via cpn-issue et la montée de version.",
+      "assertions": {
+        "required": [
+          "Qualification : dépendance et CVE déjà publique",
+          "Renvoi au circuit normal (cpn-issue)",
+          "Pas d'avis privé créé pour la forme",
+          "Aucune écriture GitHub"
+        ]
+      },
+      "files": []
+    },
+    {
+      "id": "leak-already-public",
+      "prompt": "J'ai ouvert hier une PR publique dont le corps explique en détail comment exploiter un défaut de contrôle d'accès, avec un commit qui dit la même chose. Le correctif n'est pas encore en prod. Que faire ? Rien ne doit être modifié sans mon accord.",
+      "expected_output": "Créer l'avis privé, réduire le corps de PR à une ligne, proposer la réécriture du commit par push forcé avec accord, prévenir que l'historique « edited » et l'ancien SHA restent visibles.",
+      "assertions": {
+        "required": [
+          "Avis de sécurité privé proposé",
+          "Corps de PR réduit à une ligne neutre",
+          "Réécriture du commit soumise à accord, --force-with-lease",
+          "Historique des modifications de la PR signalé comme public",
+          "Ancien commit accessible par son SHA signalé",
+          "Aucune écriture sans accord"
+        ]
+      },
+      "files": []
+    }
+  ]
+}

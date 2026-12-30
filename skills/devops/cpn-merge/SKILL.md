@@ -24,10 +24,13 @@ Never do any of these, whoever asks and however green the PR is:
 - push to `main`.
 
 A human approval says the change is good. It does not give the agent the right
-to merge: the State's
+to merge. Rule R1 of the State's
 [AI doctrine for software](https://archives.numerique.gouv.fr/documents/301/Doctrine_IA_2.pdf)
-(rule R1) gives agents no merge right. Asked to merge, answer with the handover
-below. If auto-merge is already on, report who turned it on and leave it.
+is mandatory and says both: « Un humain doit approuver chaque changement apporté
+à la base commune de code » and « les agents IA ne disposent pas du droit de
+fusion ». Other rules: `cpn-context` `references/ai-doctrine.md`.
+
+Asked to merge, answer with the handover below. If auto-merge is already on, report who turned it on and leave it.
 
 ## Gates (all mandatory, in order)
 
@@ -112,8 +115,8 @@ again: the person puts it back in the queue.
 
 ## Rights to check on the forge
 
-This skill is an instruction, not a control. Only the forge can prevent an agent
-from merging. When asked whether it does, read it and keep the two lists apart:
+This skill is an instruction, not a control, and the doctrine (R6) does not accept
+instructions as a guarantee. Only the forge can prevent an agent from merging. When asked whether it does, read it and keep the two lists apart:
 
 | Read | What it tells you |
 | --- | --- |
@@ -123,7 +126,7 @@ from merging. When asked whether it does, read it and keep the two lists apart:
 | `gh api repos/$REPO/rulesets/<id> --jq .bypass_actors` | Who can skip them; `null` = not readable with these rights, not "nobody" |
 
 - **Established**: only what those reads returned, with the date.
-- **To settle by an administrator**: a separate identity for agents, without
+- **To settle by an administrator**: a separate identity for agents (R7), without
   merge rights; an empty bypass list; an approval that the author of the last
   push cannot give.
 

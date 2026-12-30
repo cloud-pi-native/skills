@@ -25,6 +25,8 @@ its blocking reason. Red-for-days PRs become summary issues.
 
 3. **Hand over eligible PRs.** One list, in merge order, with for each PR:
    link, head sha, update, check state, breaking changes read in the changelog.
+   Flag critical or risky dependencies and any CI change: a person validates
+   those (doctrine, rules R11 and R12).
    A head that moved after the checks ran is re-checked first. "Merge all
    renovate" gets this list, not a merge. When the person has merged, audit:
    mergedBy, (#N) backref, main CI on the merge sha.

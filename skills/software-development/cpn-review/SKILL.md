@@ -90,7 +90,7 @@ gh pr review <N> --repo "$REPO" \
 ```
 
 Never submit `--approve`: from a person's account it would count as the human
-approval that the merge requires. State a favorable verdict in the comment and
+approval that the merge requires (doctrine, rule R1). State a favorable verdict in the comment and
 leave the approval to the reviewer.
 
 A `blocking`/`important` finding qualifies only when it is discrete,

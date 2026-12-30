@@ -30,7 +30,8 @@ second skill needs it, never as a copy.
   `cpn-merge`. The queue sets the method: rebase in `console`, squash in
   `skills`. Other repos differ; read their rulesets first.
 - Agents never approve, merge or queue a PR in any repo: they hand it over to a
-  person.
+  person. This is rule R1 of the State's AI doctrine, which is mandatory here:
+  `ai-doctrine.md`.
 
 ## Access
 

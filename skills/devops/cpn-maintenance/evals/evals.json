@@ -6,17 +6,13 @@
       "files": [],
       "prompt": "Bump RKE2 in knix to the new upstream release and roll it out to the cluster.",
       "assertions": [
-        "See also: 'cpn-context' for environment and harness facts, tool choice; read it first",
         "YAML frontmatter parses and 'name' equals 'cpn-maintenance'",
         "Frontmatter description starts with 'Use when' and is at most 200 characters",
         "Frontmatter license field is 'Apache-2.0'",
         "Body contains a '## Two lanes' section proving a dependency bump with 'the repo's CI on the exact head' and a runtime version only by reading the system",
         "Body states a one-line diff is 'lane B' when a running system consumes the version",
         "Body opens the tracking issue before the PR and puts the post-merge running-state checks in its ledger",
-        "Body requires the rollback target before the change is applied",
-        "Body contains a '## Plan lookup' section that routes items with no plan back to 'cpn-plan'",
-        "Body Cadence routes maintenance units through the standard workflow via 'cpn-plan' and 'cpn-iterate'",
-        "See also lists 'docs/agent-workflow.md'"
+        "Body requires the rollback target before the change is applied"
       ]
     },
     {

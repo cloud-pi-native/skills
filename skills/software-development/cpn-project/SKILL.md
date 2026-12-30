@@ -91,7 +91,7 @@ Avancer sur le signal, remonter sur marche arrière :
 | Issue  | Done   | issue fermée délibérément, ledger N sur N                   |
 | PR     | Active | PR ouverte depuis la worktree d'isolation                   |
 | PR     | Review | PR sortie du brouillon et revue demandée                    |
-| PR     | Done   | PR fusionnée (rebase via la merge queue sur `main`)         |
+| PR     | Done   | PR fusionnée (via la merge queue sur `main`)                |
 | Toute  | Parked | rationale explicite requise                                 |
 
 Le signal `Review` part une fois, quand la PR n'est plus en brouillon et que la revue est demandée — pas à chaque push de branche. La carte d'une PR fusionnée ne retourne pas en backlog quand
@@ -237,5 +237,5 @@ gh api graphql -f query='
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

@@ -1,12 +1,7 @@
 # Cloud-pi-native PR Resolution Specifics
 
 Load when reconciling review threads on a cloud-pi-native org PR — these
-override the the cloud-pi-native org defaults while the generic gates in SKILL.md still
-apply.
-
-- Repos: `cloud-pi-native/*`; the strictest repo (`console`) blocks
-  self-approval via branch protection → a verbal `lgtm` suffices (merge
-  itself stays in the dev-workflow / `gh pr merge`).
+apply on top of the generic gates.
 
 - Target repo: resolve it once — the cloud-pi-native repo of the PR under
   work, else the checkout's:

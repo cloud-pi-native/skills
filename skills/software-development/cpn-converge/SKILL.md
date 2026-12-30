@@ -1,7 +1,9 @@
 ---
 name: cpn-converge
 description: >-
-  Use when a branch stack needs  onto moved main, conflicts or divergent changes block the repo, or a PR's review threads, DoD ledger, and red required checks need reconciliation before landing.
+  Use when a branch or stack must be rebased onto a moved main, conflicts or
+  divergent commits block it, or a PR's review threads and red required checks
+  must be settled before landing.
 version: 0.6.1
 author: Automata
 license: Apache-2.0
@@ -16,7 +18,6 @@ metadata:
     related_skills:
       - cpn-dev
       - cpn-delegate
-      - cpn-async
       - cpn-merge
       - cpn-review
       - cpn-context
@@ -35,12 +36,9 @@ commits**. Reusable standalone — any skill may call this loop directly, with
 or without the rebase. Exit condition: `git status --porcelain` clean, no
 duplicate commits in the log, push accepted.
 
-Org specifics: `references/cloud-pi-native.md` (this catalog assumes the
-cloud-pi-native org).
-
 ## When to Use
 
-- Trunk moved (squash-landed PR, cascading rebase) and your stack must
+- Trunk moved (landed PR, cascading rebase) and your stack must
   follow: "rebase and resolve the conflicts".
 - "Rebase my branch stack onto main and fix the conflicts."
 - `git rebase origin/main` stops on conflict markers.
@@ -178,9 +176,7 @@ git push origin <branch>                     # plain when fast-forward
 ```
 
 A non-fast-forward rejection after a remote rewrite is expected — answer it
-with `--force-with-lease`, not `--force`. Where the org's host setup
-requires push-signing overrides, read `references/cloud-pi-native.md` for
-the exact flags. After a successful push, prune finished worktrees
+with `--force-with-lease`, not `--force`. After a successful push, prune finished worktrees
 (`git worktree prune`) — a rewrite orphans the old commits.
 
 ## Pitfalls
@@ -196,10 +192,8 @@ the exact flags. After a successful push, prune finished worktrees
   shape — the rebase succeeds against the wrong base and git flags no
   conflict, so the branch pushes and fails only at eval time. Audit the
   final tree against the pre-rebase head before pushing (see
-  Verification). For Nix machines repos the concrete gate is the per-host
-  eval sweep (`nix eval .#nixosConfigurations.<h>.config.system.build.toplevel.drvPath`
-  — see `nixos-config-verification`); `nix-instantiate --parse` proves
-  syntax only, never scope or option merges.
+  Verification). Run the repo's own type check
+  or build on the result.
 - **Shared worktrees.** Rebase in ONE worktree only — another worktree on
   the same branch goes stale mid-rebase (`git worktree list` to see them).
   Concurrent editors on the same branch: scope with
@@ -249,28 +243,13 @@ git diff <pre-rebase-head>..<new-head> --stat
 
 ## See also
 
-- `cpn-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `cpn-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
-- `cpn-merge` — rewritten stack PRs land there; never force-push stack
-  branches.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.
+- `cpn-merge` — rewritten stack PRs land there.
 - `references/pr-resolve.md` — the GitHub plane (review threads, DoD
   ledger, red required checks, approvals): Gate 1 routes there and its
   Gate 3 drives this convergence loop back onto the PR.
-- `cpn-dev` — landing gates; never force-push stack branches.
-  mixes them.
+- `cpn-pr` — approval and the pinned lease before rewriting a shared PR branch.
 - `cpn-delegate` — isolate before resolving when the main checkout is
   crowded; mandatory fresh-workspace isolation for every implementation
   unit.
-- `cpn-async` — multi-link stacks whose streams each need this loop.
-
-## Execution ledger
-
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `cpn-context`
-for the ledger toolset.

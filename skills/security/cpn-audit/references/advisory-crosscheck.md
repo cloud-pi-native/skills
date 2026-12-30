@@ -112,8 +112,7 @@ file.
 
 ## Synthetic-reproduction eval
 
-The staged fixture procedure (`cpn-review`
-`references/toolchain.md`) builds two throwaway local repos (a
+The staged fixture procedure builds two throwaway local repos (a
 package-lock pinning a known-vulnerable version, a repo with no
 manifest) plus a fixture advisory file, runs the sweep offline
 end to end, and asserts the vulnerable pin flags, the safe pin

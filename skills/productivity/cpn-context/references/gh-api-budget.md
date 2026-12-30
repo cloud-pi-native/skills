@@ -12,10 +12,8 @@ is exhausted, stay on REST, which has its own budget.
   `labels`, `body`
 - PR: `gh api repos/<org>/<repo>/pulls --input <json>` with `title`,
   `head` as `owner:branch`, `base`, `body`, `draft`
-- merge: `gh api repos/<org>/<repo>/pulls/<N>/merge --method PUT
-  --input <json>` with `merge_method: squash`, `commit_title`,
-  `commit_message`; the admin bypass applies to the authenticated account
-  exactly as `--admin` does
+- merge: no fallback on a repo with a merge queue, because entering the queue
+  goes through GraphQL. Wait for the reset
 - Development link: GraphQL-only — retry `addCloseIssueReferences` once the
   window rolls, or close the issue deliberately with the merge sha instead
 

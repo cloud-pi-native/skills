@@ -6,7 +6,7 @@ description: >-
   whose evidence moved after triage.
 license: Apache-2.0
 metadata:
-  version: '1.2.3'
+  version: 1.3.0
 ---
 
 # Triage
@@ -211,7 +211,8 @@ dont la dérivation a changé.
 Table : item, type, champs posés (ou requalifiés, ancien → nouveau), preuve
 de relecture ; comptages avant/après du sweep ; reste non traité au-delà du
 CAP ; chaque échec avec sa raison. Ne rien fermer pendant un sweep — la
-clôture est délibérée (`cpn-issue`).
+clôture est délibérée (`cpn-issue`). Après un sweep, finir par la ligne
+`Consigné :` (`cpn-doc` `references/record.md`).
 
 ## Clustering des issues (épics)
 

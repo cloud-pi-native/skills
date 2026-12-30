@@ -79,3 +79,5 @@ déclarée — puis le train post-merge de `cpn-maintenance`.
 - `cpn-maintenance` — the generic upgrade train (issue, rollback target,
   post-merge validation) this skill plugs into.
 - `cpn-commit` — commit conventions.
+- `cpn-doc` `references/record.md` — étape de clôture, à suivre après chaque montée :
+  corriger la référence du composant là où la montée l'a démentie.

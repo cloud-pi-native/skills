@@ -46,6 +46,17 @@
         ]
       },
       "files": []
+    },
+    {
+      "id": "iterate-record-before-next-pull",
+      "prompt": "La première carte est livrée ; elle a pris deux heures à cause d'une étape du runbook qui était fausse. Il reste du budget, tire la suivante.",
+      "expected_output": "Avant de tirer la carte suivante, l'agent suit cpn-doc references/record.md : il corrige le runbook, consigne la leçon, puis publie le bloc de statut avec la ligne « Consigné : ».",
+      "assertions": [
+        "Follows cpn-doc references/record.md before pulling the next card",
+        "Corrects the runbook step that was wrong",
+        "The status block carries a 'Consigné :' line"
+      ],
+      "files": []
     }
   ]
 }

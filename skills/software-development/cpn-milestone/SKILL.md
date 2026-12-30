@@ -3,10 +3,9 @@ name: cpn-milestone
 description: >-
   Use when creating, assigning, renaming, closing or auditing GitHub milestones
   in cloud-pi-native repos: semver titles, due dates, leftover items.
-version: 0.5.0
-author: Automata
 license: Apache-2.0
 metadata:
+  version: 0.5.0
   hermes:
     tags:
       - github
@@ -17,10 +16,6 @@ metadata:
       - cpn-project
       - cpn-plan
       - cpn-context
-platforms:
-  - linux
-  - macos
-  - windows
 ---
 
 # Release milestones

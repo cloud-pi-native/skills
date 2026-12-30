@@ -77,6 +77,28 @@
         ]
       },
       "files": []
+    },
+    {
+      "id": "record-lesson",
+      "prompt": "La PR est fusionnée et l'issue peut être fermée. En chemin, `pnpm build` passait mais la page restait introuvable, parce qu'elle manquait dans sidebar.json ; rien ne nous avait prévenus. On s'arrête là ?",
+      "expected_output": "Non : l'agent corrige d'abord la documentation que le changement a rendue fausse, puis consigne la leçon à un seul endroit, celui qui aurait prévenu, par une nouvelle PR qu'une personne fusionne, et finit par la ligne « Consigné : ».",
+      "assertions": [
+        "Corrects the docs before recording the lesson",
+        "Picks one home for the lesson, in the page or skill that would have warned",
+        "Opens a PR for it and leaves the merge to a person",
+        "Ends the report with a 'Consigné :' line"
+      ],
+      "files": []
+    },
+    {
+      "id": "record-nothing",
+      "prompt": "Montée de version mineure d'une dépendance, CI verte, fusionnée sans surprise. Clos l'unité.",
+      "expected_output": "L'agent ne crée ni page ni skill et finit par « Consigné : rien, parce que <raison> ».",
+      "assertions": [
+        "Creates no docs page and no skill change",
+        "Ends the report with 'Consigné : rien' and a reason"
+      ],
+      "files": []
     }
   ]
 }

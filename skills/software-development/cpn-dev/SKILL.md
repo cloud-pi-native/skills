@@ -5,7 +5,7 @@ description: >-
   isolation, quality gates, PR workflow, or local Playwright E2E testing.
 license: Apache-2.0
 metadata:
-  version: '1.5.1'
+  version: 1.6.0
 ---
 
 # Dev workflow
@@ -47,13 +47,16 @@ behind it; no bare-request implementation.
    at creation via `cpn-triage`. Triage alone does not schedule the issue.
 3. **Work on a planned issue**: follow the Socle selection below; never
    promote a new issue as part of opening or triaging it. Branch from
-   `origin/main`, implement, commit.
+   `origin/main`, implement, commit. Correct the docs that the change makes
+   wrong in the same diff: `cpn-doc` `references/record.md`.
 4. **Draft PR** via `cpn-pr`: verify Socle, `PI`, `Epic`, draft state, exclusive
    team review request, the native issue link, Assignee and Milestone before handing off.
 5. **Human approving review is the merge gate**, and a person merges: hand over
    per `cpn-merge`.
 6. **Close deliberately**: verify every acceptance box, then close the issue
-   with an evidence comment. Never rely on PR-merge auto-close.
+   with an evidence comment. Never rely on PR-merge auto-close. Then record
+   what landing taught, per `cpn-doc` `references/record.md`: the unit ends with
+   its `Consigné :` line.
 7. **Issue status on every transition.** Each phase moves the linked issue's
    native planning status — `setIssueStatus` with the per-repo status ids from
    `repository.planningStatuses`, read back after the write (mechanism in
@@ -101,7 +104,7 @@ Details live in the `cpn-issue`, `cpn-commit`, `cpn-pr`, `cpn-review`,
 git worktree add ../console.<topic> -b <branch> origin/main
 ```
 
-## Verify
+## Verification
 
 Charge `references/architecture.md` avant de toucher permissions,
 rôles ou masques propriétaire ; `references/db-migrations.md`

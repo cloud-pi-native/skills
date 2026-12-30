@@ -76,15 +76,18 @@ missing one fails before review.
 
 - `skills/<category>/<name>/SKILL.md` under the Hermes category that
   matches the subject; frontmatter `name` equals the directory.
-- Frontmatter fields (all required): `name`, `description`, `version`
-  (`0.1.0` for new skills), `author`, `license: Apache-2.0`, `platforms`,
-  `metadata.hermes.tags`, `metadata.hermes.related_skills`.
+- Frontmatter keys, in this order: `name`, `description`,
+  `license: Apache-2.0`, `metadata.version` (`0.1.0` for new skills). A skill
+  may add `metadata.hermes` with `tags` and `related_skills`. No other root
+  key: the version lives under `metadata`, and a skill for every platform
+  lists none.
 - `description`: imperative `Use when …`, at most 200 characters, names the
   real triggers. Make it pushy on trigger phrases, not on length: agents
   undertrigger skills, so spell out the contexts ("even if the user never
   names the skill") inside the budget instead of adding words. Quote it
   when it contains a colon.
-- `related_skills`: every entry resolves to a skill that exists in this repo.
+- `related_skills`, when present: every entry resolves to a skill that exists
+  in this repo.
 - No tracking paragraph. Every harness has its own todo list, so a skill does
   not ask for one or explain it. State only what proves that a step is done.
   Cross-cutting text (tracking, org rules, harness commands) stays in
@@ -154,7 +157,12 @@ Every `references/*.md` in the catalog obeys:
    - Section order: `## When to Use`, `## Procedure` (numbered, each step
      with a checkable completion criterion), `## Pitfalls`,
      `## Verification`, `## See also`. The heading is always `## Pitfalls`;
-     `## Gotchas` is never used.
+     `## Gotchas` is never used. A French skill writes `## Prérequis` and
+     `## Vérification` and keeps `## Pitfalls` and `## See also`.
+     `## See also` comes last.
+   - A skill that repeats work, or carries a unit from issue to merge, ends
+     with the closing step in `cpn-doc` `references/record.md`. Point to it;
+     never copy it.
    - One default tool per decision; alternatives are an escape hatch, not a
      menu.
    - Headings state scope conditions, never paraphrase the title or a

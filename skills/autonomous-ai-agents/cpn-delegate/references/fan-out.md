@@ -57,7 +57,9 @@ the new `main`, because the queue rewrites the parent's commits:
 git rebase --onto origin/main <old-parent-tip> <branch>
 ```
 
-Retire each worktree as in `SKILL.md`, After landing.
+Collect what each child learned before you retire its worktree, because its
+session is the only other copy: `cpn-doc` `references/record.md`. Retire each
+worktree as in `SKILL.md`, After landing.
 
 ## Measurement
 

@@ -6,7 +6,7 @@ description: >-
   cleanup, for an operator without admin rights.
 license: Apache-2.0
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Campagnes de recette Socle
@@ -59,7 +59,7 @@ ajoute ce que le terrain a appris.
   [socle-recette-app](https://github.com/cloud-pi-native/socle-recette-app) et
   [socle-recette-infra](https://github.com/cloud-pi-native/socle-recette-infra).
 
-## Pièges
+## Pitfalls
 
 - `values-demo.yaml` va dans le dépôt `deploiement`, pas dans
   `repo-applicatif`.
@@ -79,6 +79,9 @@ ajoute ce que le terrain a appris.
    l'ordre inverse, puis vérifier leur absence dans chaque service.
 4. Résumer pour l'équipe : constats et actions proposées. La mise en production
    reste une décision humaine.
+5. Suivre `cpn-doc` `references/record.md` : corriger la page que la campagne a
+   démentie, ajouter ici le piège rencontré, et finir le résumé par la ligne
+   `Consigné :`.
 
 ## See also
 

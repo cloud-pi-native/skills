@@ -84,7 +84,7 @@ When a proposal converges:
 Close when answered, converted, or abandoned with a stated reason. Never
 delete a discussion — it is the decision record.
 
-## Verify
+## Verification
 
 `gh api graphql` read-back of the discussion state and, after conversion,
 the linked issue number in the closing comment.

@@ -73,7 +73,7 @@ EOF
 Fold work into the last commit with `git commit --amend` — never amend a
 commit that is already pushed and under review.
 
-## Verify
+## Verification
 
 `git log -1 --format=%B` — shape matches the table; footer `Refs #N` present
 when an issue stands behind the commit.

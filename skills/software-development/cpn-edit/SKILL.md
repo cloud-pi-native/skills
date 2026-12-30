@@ -4,10 +4,9 @@ description: >-
   Use when a write-phase change needs authoring conventions: match edited files
   to a topic in the index and load its reference (TS, console domain code,
   k8s/helm, prose, GitHub text, skills).
-version: 1.0.0
-author: Automata
 license: Apache-2.0
 metadata:
+  version: 1.1.0
   hermes:
     tags:
       - editing
@@ -16,10 +15,6 @@ metadata:
       - identification
     related_skills:
       - cpn-dev
-platforms:
-  - linux
-  - macos
-  - windows
 ---
 
 # Authoring umbrella (cpn-edit)
@@ -54,21 +49,21 @@ cross-reference shorthand) and `references/text.md` owns the sentence content.
 The comment bar and prose caps live in the prose topic:
 `references/text.md`. Topic files point at them from there.
 
+## Verification
+
+No standalone command: each topic file carries its own verification
+block; this skill only routes to it.
+
+## Evals routing
+
+`evals/evals.json` carries the routing evals: three identification-routing matches
+(two trigger phrasings plus one variant), one no-double-apply edge case, and
+one anatomy check. Run with the repository's eval harness; assertions check
+scope routing, not trivia.
+
 ## See also
 
 `cpn-dev` (dev loop write phase), `cpn-commit`, `cpn-pr`, `cpn-context`.
 
 - `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
   landing, access); read once per session.
-
-## Verification
-
-No standalone command: each topic file carries its own verification
-block; this skill only routes to it.
-
-## evals routing
-
-`evals/evals.json` carries the routing evals: three identification-routing matches
-(two trigger phrasings plus one variant), one no-double-apply edge case, and
-one anatomy check. Run with the repository's eval harness; assertions check
-scope routing, not trivia.

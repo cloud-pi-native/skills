@@ -6,7 +6,7 @@ description: >-
   queues.
 license: Apache-2.0
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Merge handover
@@ -138,8 +138,10 @@ instructions as a guarantee. Only the forge can prevent an agent from merging. W
    issue on merge alone.
 3. Close the issue deliberately — tasklist N/N plus acceptance — then
    `gh issue close <N> -R "$REPO" -c "Réglée par <PR URL>"`.
-4. Rebase the next stacked PR onto the new `main`.
-5. Clean up the worktree and branch: `cpn-delegate` · After landing.
+4. Record what landing taught, per `cpn-doc` `references/record.md`. A docs or
+   skill change it calls for is a new PR, handed over like this one.
+5. Rebase the next stacked PR onto the new `main`.
+6. Clean up the worktree and branch: `cpn-delegate` · After landing.
 
 ## Pitfalls
 

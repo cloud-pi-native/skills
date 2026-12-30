@@ -1,5 +1,9 @@
 # Récupération après perte du `Cluster` CNPG (§7)
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 > Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `keycloak-bitnami.md` indique le fichier qui porte chaque section.
 
 À lire uniquement si l'incident du §7 (prune du `Cluster` CNPG pendant l'adoption) s'est produit malgré la règle et le backup manuel obligatoire.

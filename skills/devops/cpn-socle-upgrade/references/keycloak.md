@@ -1,5 +1,9 @@
 # Upgrade Keycloak `keycloakx` courant (socle)
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 Référence fonctionnelle : `docs/keycloakx.md` du dépôt
 `cloud-pi-native/socle` (sauvegardes, montée, retour arrière, changements de
 la 26.8). Ce runbook

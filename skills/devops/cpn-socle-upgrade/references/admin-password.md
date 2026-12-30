@@ -1,5 +1,9 @@
 # Mot de passe admin, scripts admin-tools et écritures Vault (§13-§16, §18)
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 > Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `keycloak-bitnami.md` indique le fichier qui porte chaque section.
 
 À lire avant tout reset ou déblocage d'un compte admin, avant de lancer un script `admin-tools/*.yaml` qui écrit dans Vault, ou sur un `invalid_grant` / `403` du job de post-configuration.

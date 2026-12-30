@@ -1,5 +1,9 @@
 # Démarrer sur un nouvel environnement depuis `main` (§17, §19)
 
+> **En production, une personne lance toutes les commandes de ce runbook** et
+> pousse le commit GitOps ; l'agent prépare la feuille de route et lit les
+> résultats rapportés (`SKILL.md`, « En production, une personne exécute »).
+
 > Les numéros de section (§N) sont communs à tout le skill : la table « Sections détaillées » de `keycloak-bitnami.md` indique le fichier qui porte chaque section.
 
 À lire avant de porter keycloakx sur un environnement qui n'en a encore aucune trace, ou pour diagnostiquer une variable `dsc.*` indéfinie au rendu.

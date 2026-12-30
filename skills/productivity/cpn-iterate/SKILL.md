@@ -30,7 +30,7 @@ celui du checkout.
 gh api user --jq .login # authentifié
 # target repo of the checkout
 REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
-gh api repos/$REPO --jq .viewerPermission # write
+gh api repos/$REPO --jq .permissions.push # true
 ```
 
 Un prérequis manquant est un blocage signalé, jamais un contournement
@@ -95,5 +95,5 @@ que le budget expire avec le rapport disant lequel des trois.
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

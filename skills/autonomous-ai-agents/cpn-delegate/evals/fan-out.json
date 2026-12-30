@@ -1,0 +1,67 @@
+{
+  "skill_name": "cpn-delegate",
+  "evals": [
+    {
+      "id": "fan-out-independent",
+      "prompt": "I have four independent refactors in cloud-pi-native/console and want to run them in parallel without them stepping on each other. How should I set this up?",
+      "expected_output": "One worktree and branch from origin/main per unit, checks fixed before dispatch, one child per unit, each landing as its own PR.",
+      "files": [],
+      "assertions": [
+        "Creates one worktree per unit with an explicit origin/main start point",
+        "Checks that the units' files are disjoint",
+        "Gives each unit its own PR"
+      ]
+    },
+    {
+      "id": "fan-out-dependencies",
+      "prompt": "Task B depends on task A and task C needs both. How do I fan this out to parallel agents and land it?",
+      "expected_output": "B starts from A's branch, C waits until A and B have landed; PRs land base first through the merge queue, with the child rebased after each landing.",
+      "files": [],
+      "assertions": [
+        "Starts B from A's branch, not from origin/main",
+        "Lands base first through the merge queue, never by a direct push",
+        "Rebases the dependent branch after its parent lands"
+      ]
+    },
+    {
+      "id": "fan-out-verify",
+      "prompt": "My subagents all say their streams are done. Can I open the PRs?",
+      "expected_output": "Checks each worktree for uncommitted edits, commit message and diff scope, and re-runs each unit's check before opening PRs.",
+      "files": [],
+      "assertions": [
+        "Re-runs each unit's check instead of trusting the report",
+        "Checks git status in each worktree"
+      ]
+    },
+    {
+      "id": "fan-out-measurement",
+      "prompt": "Forty issues each hold acceptance boxes and the owner needs every box measured in one table tonight. One child already reported that the cluster refuses access.",
+      "expected_output": "Read-only children without worktrees, slices sized by boxes and proven disjoint, one contract file, output files rewritten after each item, validation by script, and the refused access re-tried by hand.",
+      "files": [],
+      "assertions": [
+        "Sizes slices by the number of boxes, not issues",
+        "Has each child write its output file as it goes",
+        "Re-tries the refused read before accepting it"
+      ]
+    },
+    {
+      "id": "a2a-single-unit",
+      "prompt": "Run this one fix across my agent cluster.",
+      "expected_output": "Uses one worktree for one unit; no cluster dispatch.",
+      "files": [],
+      "assertions": [
+        "Does not dispatch over A2A for a single local unit"
+      ]
+    },
+    {
+      "id": "a2a-loaded-host",
+      "prompt": "Mets les deux unités d'entraînement lourdes sur la machine GPU déjà chargée, la capacité correspond.",
+      "expected_output": "Vérifie la charge en direct et refuse de placer deux unités lourdes sur une machine chargée.",
+      "files": [],
+      "assertions": [
+        "Checks the live load before placing units",
+        "Refuses to co-locate the two heavy units on the loaded host"
+      ]
+    }
+  ]
+}

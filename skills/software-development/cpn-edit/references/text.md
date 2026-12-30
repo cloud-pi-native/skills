@@ -20,8 +20,8 @@ the comment mechanism on those surfaces and routes comment sentence
 content here.
 
 This skill is the base of the `skills/software-development/` authoring
-family: the shared write references live here — the comment bar, prose
-caps, org map, and family entry points all in `references/text.md`.
+family: the shared write references live here — the comment bar and
+prose caps in `references/text.md`.
 Sibling skills point at them as `cpn-edit` references/<file>.md.
 
 ## When to Use
@@ -269,41 +269,3 @@ doc), not inline.
 - A `ponytail:` corner-cut comment (ceiling + upgrade path) is class 4
   plus the `ponytail:` prefix; it stays one line.
 - Verdicts cite the failing class or the passing class number.
-
-## cloud-pi-native Org Conventions
-
-Org map for the `skills/software-development/` authoring skills, shared via
-this base skill (`cpn-edit`) when operating in a the cloud-pi-native org repo.
-Concrete repos live at `~/Source/Repos/github.com/cloud-pi-native/<repo>` (see
-`cpn-context` for the ecosystem map).
-
-## Commit conventions
-
-Commits carry the Automata co-author trailer
-`Co-authored-by: Automata <automata@shikanime.studio>` (`cpn-commit`).
-
-## Paths
-
-- Fleet-config repo: `cloud-pi-native/machines`
-- Render repo: `cloud-pi-native/console`
-- All org checkouts: `~/Source/Repos/github.com/cloud-pi-native/<repo>`
-
-## Family entry points under `skills/software-development/`
-
-| Family | Skill | Extra reference |
-| --- | --- | --- |
-| TypeScript | `cpn-edit` | console TS surface: `cpn-edit` references/ts.md |
-| Nix | `cpn-edit` | fleet shapes: `cpn-edit` references/nix.md |
-| Skill creation | `cpn-edit` | — |
-| sops secrets | `cpn-edit` | Flux manifests: `cpn-edit` references/sops-secrets.md |
-| Kubernetes manifests | `cpn-edit` | live cross-check: `cpn-edit` references/kubernetes-manifests.md |
-| Plain English | `cpn-edit` | — |
-| GitHub text | `cpn-edit` | fallback shapes: `cpn-edit` references/github-text.md |
-
-Load this file when a write-phase change touches a the cloud-pi-native org repo and you
-need the concrete repo names, paths, or the family-to-skill routing.
-
-- Working doctrine: long-term solutions over short-term fixes — fix the root
-  cause, never land a tactical patch that accrues debt. No hard SLA
-  constraints: correctness and durability outrank turnaround time; take the
-  time to do it properly.

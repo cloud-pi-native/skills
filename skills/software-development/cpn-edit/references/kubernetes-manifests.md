@@ -28,9 +28,7 @@ CRDs) when operating in a the cloud-pi-native org, see the sections below.
 Don't use for: the Nix side of a render flake — that is
 `cpn-edit`. sops-encrypted `.enc.*` files — that is
 `cpn-edit`. Workspace, commit, and PR mechanics
-— `cpn-delegate` / `cpn-commit` / `cpn-pr`. Deep recipes for Gateway route
-audits live in `cpn-dev`'s `references/route-audit.md` behind an explicit
-load condition.
+— `cpn-delegate` / `cpn-commit` / `cpn-pr`.
 
 ## Procedure
 
@@ -370,10 +368,6 @@ SecurityPolicy, the `<app>-oidc-client` `secretGenerator` in the overlay
 kustomization, and the authelia client registration inside the authelia
 configuration envelope. Forgetting the generator still renders cleanly but
 deploys a SecurityPolicy whose Secret never exists.
-
-Full recipe — SecurityPolicy shape, authelia client entry, envelope
-registration, render verification:
-`cpn-edit` references/sops-secrets.md`.
 
 ## Reviving an orphaned PR branch
 

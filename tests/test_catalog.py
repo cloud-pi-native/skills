@@ -132,6 +132,18 @@ class CheckerFixtures(unittest.TestCase):
             r = run_checker(tmp)
             self.assertEqual(r.returncode, 0, r.stderr + r.stdout)
 
+    def test_dead_cross_skill_pointer_fails(self) -> None:
+        for pointer in (
+            "`cpn-gone` `references/foo.md`",
+            "`cpn-gone/references/foo.md`",
+            "`cpn-gone` → `references/foo.md`",
+        ):
+            with tempfile.TemporaryDirectory() as tmp:
+                write_fixture(tmp, body=f"# Demo\n\nRead {pointer}.\n")
+                r = run_checker(tmp)
+                self.assertEqual(r.returncode, 1)
+                self.assertIn("dead cross-skill pointers", r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

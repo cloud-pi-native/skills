@@ -13,9 +13,7 @@ the merge-queue pre-check runs from the parent's isolated workspace.
 - Thread/CI GraphQL mechanics: `resolve.md`.
 - CodeRabbit evaluation rules: `coderabbit.md`.
 - Worked thread-closure comment: `example-comment.md`.
-- Org facts: `pr-resolve-cloud-pi-native.md` (cloud-pi-native, self-approval
-  quirks, merge-queue workflow ids),
-  `pr-resolve-cloud-pi-native.md` (cloud-pi-native repos).
+- Org facts and the merge-queue workflow: `pr-resolve-cloud-pi-native.md`.
 
 ## When to Use
 
@@ -69,24 +67,14 @@ gh pr view <M> --repo <org>/<repo> --json body,state --jq .body
 if new commits landed after the last review. Check approval via the query in
 `resolve.md`.
 
-After resolving threads or pushing a fix, re-request the reviewer: remove
-then re-add with `gh pr edit`, then re-verify approval on the new head.
-A remove+add cycle emits a new review request (and a new reviewer
-notification); a request that is already pending notifies nobody — an
-operator's "re-ask review" means running the remove+add cycle again, not
-checking that the request exists (`requested_reviewers` listing the
-reviewer is the silent case, not the ask). Read the request back via REST
-(`gh api repos/$R/pulls/$N/requested_reviewers
---jq '.users[].login, .teams[].slug'`) — the GraphQL `reviewRequests` field
-breaks on team spreads, and the REST payload is `{users:[], teams:[]}`, not
-a bare list.
-Resolving threads alone does not clear `CHANGES_REQUESTED` — that state comes
-from submitted reviews, not thread state. Org approver and command live in
-`pr-resolve-cloud-pi-native.md` and `cpn-merge`.
+After resolving threads or pushing a fix, re-request the review with the
+procedure in `cpn-review`, Reconcile step 2, then verify approval on the new
+head. Never remove a reviewer to ask again: the call replaces the whole set and
+can leave the PR with none. Resolving threads does not clear
+`CHANGES_REQUESTED`, which comes from submitted reviews.
 
-- Where branch protection blocks self-approval, a verbal `lgtm` from the
-  user satisfies this gate (see `pr-resolve-cloud-pi-native.md`) — merge
-  stays in `cpn-merge` (`gh pr merge --squash --admin`).
+- The gate is a human approving review recorded on GitHub. A verbal `lgtm` does
+  not satisfy the merge queue.
 - CI: `gh pr checks <M> --repo <org>/<repo>`. Exit codes: 0 = all pass,
   1 = failing (or no checks), 8 = pending. Non-required red checks do not
   block landing.
@@ -110,9 +98,8 @@ from submitted reviews, not thread state. Org approver and command live in
     local-only green. A lint check
     failing on commit metadata (e.g. commitlint `body-max-line-length`
     after enforcement recently landed on `main`) is code-caused history,
-    not flake or infra: rewrap the offending commit bodies (`git describe`
-    re-signs and re-points the branch, or `git commit --amend`/rebase
-    per body), re-push, re-query checks. No re-run helps; find the
+    not flake or infra: rewrap the offending commit bodies (`git commit --amend`, or
+    `git rebase -i` with `reword`), re-push, re-query checks. No re-run helps; find the
     offenders first with:
 
     ```bash
@@ -213,16 +200,14 @@ merge, but e2e validation driven on the branch:
    - FAIL → block the landing, report the failure + logs; do not check boxes
      or resolve threads silently.
 
-Workflow id and impact rules per org: `pr-resolve-cloud-pi-native.md` /
-`pr-resolve-cloud-pi-native.md` as applicable.
+Workflow and impact rules: `pr-resolve-cloud-pi-native.md`.
 
 ## Output
 
 Readiness verdict:
 
 - Ledger: N of N satisfied, listing open items.
-- Approval: `cpn-review` approval on current head (or verbal `lgtm` per
-  `pr-resolve-cloud-pi-native.md`).
+- Approval: a human approving review on the current head.
 - Conversations: every thread resolved with one-line rationale, or list needing
   author decision.
 - CI: green / pending / failing.
@@ -235,7 +220,7 @@ Then stop — merging is `cpn-merge`'s job.
 - Resolving silently — discarded suggestions owe a one-line why.
 - Trusting a checkbox without evidence — verify each criterion against the diff.
 - Reconciling after new commits without re-review — approval is bound to a head
-  commit. Re-request the reviewer (remove then re-add); resolving threads does
+  commit. Re-request the review as in Gate 3; resolving threads does
   not clear `CHANGES_REQUESTED`.
 - Treating issue/PR comments as gate threads — only inline review threads gate.
 - Bulk-resolving CodeRabbit threads or applying its suggested patch unread —
@@ -247,8 +232,6 @@ Then stop — merging is `cpn-merge`'s job.
   identical failure gets traced, not re-rolled.
 - Merging from this skill — it only reconciles; defer to `cpn-merge`.
 - Read `pr-resolve-cloud-pi-native.md` for its org before any write there.
-- Verifying a reviewer-request exists instead of re-asking — a pending
-  request notifies nobody; the operator's re-ask is the remove+add cycle.
 - Treating a review's mention of another PR as that review's scope — a
   point owned by a sibling PR (fix shipped there, doc lives in its own
   PR) is satisfied by citing the sibling PR's commit, not by new work in
@@ -292,7 +275,7 @@ Then stop — merging is `cpn-merge`'s job.
 ```bash
 # readiness verdict re-checked: ledger N/N, approval present, threads resolved
 gh pr view "$N" --repo "$R" --json reviewDecision,state
-gh api repos/"$R"/pulls/"$N"/comments --jq '.[].isResolved' 2>/dev/null || true
+# threads: the GraphQL query in resolve.md, every isResolved true
 gh pr checks "$N" --repo "$R"   # exit 0 — required checks green on the head
 ```
 

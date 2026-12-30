@@ -1,10 +1,10 @@
 ---
 name: cpn-socle-upgrade
 description: >-
-  Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x bumps,
-  Keycloak Bitnami→keycloakx migration, SonarQube Community Build, through the
-  socle render → GitOps → Argo CD loop.
-version: 1.0.0
+  Use when upgrading a socle component: GitLab 18.x→19.x or 19.x bumps, Keycloak
+  Bitnami→keycloakx or keycloakx versions, SonarQube, Grafana, through the socle
+  render → GitOps → Argo CD loop.
+version: 1.2.0
 author: Automata
 license: Apache-2.0
 metadata:
@@ -15,6 +15,7 @@ metadata:
       - gitlab
       - keycloak
       - sonarqube
+      - grafana
     related_skills:
       - cpn-maintenance
       - cpn-commit
@@ -38,10 +39,13 @@ sa référence et la suivre pas à pas.
 | GitLab 18.11 → 19.x : PostgreSQL 16→17 CNPG, Redis→Valkey, MinIO→S3, paliers 19.2 / 19.5 | `references/gitlab-19.md` |
 | GitLab 19.x courant : bump mineure ou patch, couple chart/opérateur, migrations | `references/gitlab.md` |
 | Keycloak Bitnami figé → `keycloakx` : port de chart, CNPG, cutover, incidents | `references/keycloak-bitnami.md` |
+| Keycloak `keycloakx` courant : mineure (26.7 → 26.8, scale à 0) ou patch, rendu, fenêtre, retour arrière | `references/keycloak.md` |
 | SonarQube Community Build : `sonarqube.chartVersion`, pod en CrashLoopBackOff | `references/sonarqube.md` |
+| Grafana / grafana-operator (`dso-grafana`) : version des instances, labels de cache, UID cardinality, Angular, recette | `references/grafana.md` |
 
 Un environnement GitLab encore en 18.x passe par `gitlab-19.md` avant
-`gitlab.md`. Les sous-références conditionnelles du Keycloak sont indexées
+`gitlab.md`. Un Keycloak encore sur le chart Bitnami passe par
+`keycloak-bitnami.md` avant `keycloak.md`. Les sous-références conditionnelles du Keycloak sont indexées
 dans la table « Sections détaillées » de `keycloak-bitnami.md`.
 
 ## Règles communes — non négociables
@@ -70,8 +74,8 @@ déclarée — puis le train post-merge de `cpn-maintenance`.
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed
-  throughout this skill; read first.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.
 - `cpn-maintenance` — the generic upgrade train (issue, rollback target,
   post-merge validation) this skill plugs into.
 - `cpn-commit` — commit conventions.

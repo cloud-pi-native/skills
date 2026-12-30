@@ -135,6 +135,7 @@ Operates on code: the authoring family, the local code loop, and the GitHub revi
 | `cpn-milestone` | Use when creating, assigning, renaming, closing or auditing GitHub milestones in cloud-pi-native repos: semver titles, due dates, leftover items. |
 | `cpn-pr` | Use when drafting or revising pull request titles and descriptions, opening, updating or triaging a PR, rebasing its branch, or resolving pull request conflicts in this repo. |
 | `cpn-project` | Use when boarding an issue or PR on the Socle project or setting its Status to the real phase: runtime resolution of the board and field ids, onboarding, transitions, drift audit. |
+| `cpn-recette` | Use when preparing, running or closing a Socle acceptance campaign (recette): test identities, project names, evidence per case, field pitfalls and cleanup, for an operator without admin rights. |
 | `cpn-review` | Use when reviewing a PR or reconciling its review threads in this repo: ticket/Epic scope, documentation and downstream impact, French findings, DoD ledger, never merge. |
 | `cpn-test` | Use when the target repo is the console-family monorepo and you run or interpret its test stack — unit, e2e, migration validation or the SonarQube gate — before pushing or on red CI. |
 | `cpn-triage` | Use when triaging issues or PRs in this repo, one item or the whole backlog: sweep untriaged items, fill every empty derivable field, and requalify items whose evidence moved after triage. |

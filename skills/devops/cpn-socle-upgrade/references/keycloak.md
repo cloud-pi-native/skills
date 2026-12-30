@@ -154,9 +154,19 @@ kubectl get dsc conf-dso -o jsonpath='{.spec.global.smtp}{"\n"}'
 Keycloak reste à 0 pendant toute la restauration : un pod de la nouvelle
 mineure redémarrerait la migration.
 
-- Dump logique, en place :
-  `pg_restore -U postgres -d keycloak --clean --if-exists --no-owner --role=keycloak`
-  depuis le primaire.
+- Dump logique, dans une base recréée vide :
+
+  ```sh
+  kubectl exec -n $NS "$PRIMARY" -c postgres -- psql -U postgres -v ON_ERROR_STOP=1 \
+    -c 'DROP DATABASE keycloak WITH (FORCE)' -c 'CREATE DATABASE keycloak OWNER keycloak'
+  kubectl exec -i -n $NS "$PRIMARY" -c postgres -- \
+    pg_restore -U postgres -d keycloak --no-owner --role=keycloak < keycloak-pre.dump
+  ```
+
+  Ne pas restaurer par-dessus avec `--clean` : les tables ajoutées par la
+  nouvelle mineure ne sont pas dans le dump. Elles restent, et leurs clés
+  étrangères font échouer la restauration. Vérifier le dump
+  (`pg_restore -l`) avant le `DROP`, et zéro erreur après la restauration.
 - Ou recovery CNPG sur le backup manuel, avec un
   `dsc.keycloakx.cnpg.backupPath` distinct de l'ancienne archive
   (`cnpg-recovery.md`).

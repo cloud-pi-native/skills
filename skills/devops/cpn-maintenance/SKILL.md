@@ -37,28 +37,15 @@ upgrades, and the drift they leave behind. This is not feature work
 per `cpn-dev` — a maintenance change ships no new behavior, and its merge is a
 claim until the running system is re-read.
 
-References load on demand: `references/cloud-pi-native.md` before the first pass
-(repo paths, runtime roster, boards, landing mechanics, validation
-commands, deeper-diagnosis routing), and `references/renovate.md` when
-landing dependency PRs — the renovate pass, ecosystem by ecosystem, plus
-this fleet's landing mechanics, known red classes, and gh CLI quirks.
-`references/flake-input-bump.md` covers deploying a merged fix that lives
-in a repo pinned as a flake input.
-
-## Plan lookup
-
-Before working an item, read the `cpn-plan` that produced it and use its
-unit table and dates. The plan owns Start date and Target date; never
-replace them with a guess. If no plan exists, say so and route the item
-back to `cpn-plan` before proceeding. The dependency sweep over
-already-open renovate PRs is the one exception: it runs under standing
-authorization and reports per PR, it does not open new units.
+Read `references/renovate.md` when landing dependency PRs: the renovate pass,
+ecosystem by ecosystem, known red classes, and gh CLI quirks.
+`references/flake-input-bump.md` covers deploying a merged fix that lives in a
+repo pinned as a flake input.
 
 ## When to Use
 
 - Renovate or Dependabot PRs to land, per language ecosystem — the
-  daily pass across the org's repos; which orgs live in
-  `references/cloud-pi-native.md`.
+  daily pass across the org's repos.
 - Judging green/red on renovate PRs with `gh pr checks`.
 - A runtime, pin, or digest to bump: a flake input or nixpkgs pin, a
   cluster runtime such as knix/RKE2, kernel, or containerd, an OCI image,
@@ -101,14 +88,6 @@ The symptom says which layer is lying; read it before editing anything:
 Ordered; each phase's gate holds before the next. One component per train,
 applied in an isolated workspace per `cpn-delegate`.
 
-Track the train in the execution ledger: one entry per upgrade-train phase and
-per host/service validated, marked complete only when the phase's gate has
-passed and the live state has been read back, and marked skipped with a reason
-when a phase does not apply (e.g. lane A's running-state validation on a trivial
-fix) — the ledger is the execution record; status prose only reports outcomes.
-When running under the Hermes harness, read `cpn-context` for the
-ledger toolset.
-
 1. Classify the lane and pick exactly one component. Two versions in one
    PR make a failed validation unattributable.
 
@@ -140,7 +119,7 @@ ledger toolset.
    Add no heading the shape lacks. Link the issue as Development
    metadata; review it per `cpn-review` before requesting the human gate.
 
-7. Land per `cpn-merge`: squash pinned to the verified head, then confirm
+7. Land per `cpn-merge`, by the method the repo allows, then confirm
    `main` advanced. Merge is a claim — nothing downstream follows from it
    yet.
 
@@ -205,9 +184,8 @@ ledger toolset.
 
 ## Cadence
 
-- Maintenance units enter through the standard workflow
-  (`docs/agent-workflow.md`): `cpn-plan` cuts the unit, the board card is
-  picked up by `cpn-iterate`, and this skill runs it. Dependency sweeps
+- An upgrade needs its issue and rollback target, not a milestone plan.
+  Dependency sweeps
   over already-open renovate PRs keep their standing authorization (green
   on the exact head, `references/renovate.md`); runtime upgrades are
   deliberate, sequential, and one component per train, issue, and ledger.
@@ -265,14 +243,8 @@ section.
 
 ## See also
 
-- `cpn-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `cpn-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
-- `docs/agent-workflow.md` — the standard workflow map this skill plugs
-  into.
-- `cpn-plan` / `cpn-iterate` — the plan plane and the loop that picks
-  maintenance units off the board.
+- `cpn-context` — org rules (language, commits, landing, access); read its
+  `references/cloud-pi-native.md` once per session.
 - `references/renovate.md` — the dependency pass, fleet landing
   mechanics, gh CLI quirks, known red classes, chronic-red trackers.
 - `references/flake-input-bump.md` — deploy a merged fix through a

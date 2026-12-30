@@ -1,30 +1,52 @@
-# Cloud-pi-native Org Environment Facts
+# cloud-pi-native org rules
 
-Environment facts for running the workflow family in cloud-pi-native repos
-(loaded by `cpn-context` when operating in cloud-pi-native repos):
+The one file for rules that hold in every `cloud-pi-native` repo. Read it once
+per session. A skill states only what is specific to it; add a rule here when a
+second skill needs it, never as a copy.
 
-- Org identity: `cloud-pi-native`. Target repo: any `cloud-pi-native` repo —
-  resolve it from the task or the checkout (`gh repo view --json
-  nameWithOwner --jq .nameWithOwner`); `console` is the most-worked one.
-  Artifact language for user-facing text (issues, discussions, PRs) is
-  French; commits are English.
-- Effective permissions: `yorha-operator` holds `pull` only on cpn repos —
-  `.permissions.triage: false` and `.permissions.push: false`.
-  No push, no issue-metadata
-  writes; milestone creation returns 404 without the triage right (reported
-  during the console#3203 template migration). PRs are authored under
-  `shikanime`; metadata writes go to a human with triage.
-- Org issue fields: `orgs/cloud-pi-native/issue-fields` returns 404 — a
-  valid "absent for this viewer" state, not a parse error. The REST
-  endpoint 404s for non-admin members even where fields exist; known
-  field ids live in `cpn-triage` → `references/cloud-pi-native.md`.
-- Org projects: `gh project list` returns nothing under this token. The
-  `Socle` board (project 2) exists but board state is identity-scoped —
-  card existence and Status read only under `shikanime` (`cpn-dev` →
-  `references/cloud-pi-native.md`).
-- Discussions: `cloud-pi-native/.github` has `has_discussions: false` —
-  no org-level RFC surface; RFCs live in `console` Discussions
-  (General / Ideas, `cpn-discussion` → `references/cloud-pi-native.md`).
-- cloud-pi-native mirrors (e.g. `cloud-pi-native-console`) are a separate
-  case — probe per repo, never infer rights from the org
-  (`cpn-triage` → `references/write-permissions.md`).
+## Scope and language
+
+- Work targets `cloud-pi-native/*` repos. Resolve the repo from the task, else
+  from the checkout: `gh repo view --json nameWithOwner --jq .nameWithOwner`.
+  Outside the org, confirm the target with the user first.
+- Issues, discussions, PR bodies and review comments are in **French**. Commit
+  messages are in English. Labels, milestones and field options stay as stored.
+- A repo's own `AGENTS.md`, `CONTRIBUTING.md` and `docs/agents/` win over this
+  catalog where they differ.
+
+## Issues, commits and pull requests
+
+- Lifecycle: discussion (only if the direction is unsettled) → issue → PR.
+- A PR needs an issue behind it. In `console`, documentation or typo changes
+  with no functional effect are exempt (`CONTRIBUTING.md`).
+- The body links the issue with `Refs #N`, never a closing keyword: issues close
+  deliberately, once the result is checked.
+- Commits are conventional and signed, with the trailer
+  `Co-authored-by: Automata <automata@shikanime.studio>` on agent-assisted
+  work: `cpn-commit`.
+- Members push branches to `origin`, not to a fork.
+- In `console` and `skills`, `main` takes changes only through the merge queue,
+  by rebase, after one approval on the current head and a green
+  `Check jobs status`. No squash, no direct push: `cpn-merge`. Other repos
+  differ; read their rulesets first.
+
+## Access
+
+Rights depend on the account, and a missing right often looks like missing
+data. Probe before writing:
+
+```bash
+gh api user --jq .login
+gh api "repos/$REPO" --jq '{push: .permissions.push, triage: .permissions.triage}'
+```
+
+- `triage: false` refuses every label, assignee, milestone and field write,
+  each with a different misleading error (a milestone creation answers 404).
+  Hand those writes to someone with the right; do not retry field by field.
+- `orgs/cloud-pi-native/issue-fields` answers 404 for an account that may not
+  read it. That does not prove the fields are absent.
+- The `Socle` board reads as empty or `NOT_FOUND` for an account without board
+  access. Never conclude that a card was deleted from that: `cpn-project`.
+- `cloud-pi-native/.github` has no Discussions. Org-wide topics go to the
+  `console` Discussions: `cpn-discussion`.
+- When a call reports a rate limit: `gh-api-budget.md`.

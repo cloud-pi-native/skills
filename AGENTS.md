@@ -21,9 +21,11 @@ Every skill carries the `cpn-*` prefix and the catalog assumes the
 from `cloud-pi-native/console` (they used to live at
 `.agents/skills/<name>/`; paths inside the files were rewritten to
 `skills/<category>/<name>/`), and the console-relevant workflows from
-`cloud-pi-native/skills` were re-adapted here under `cpn-*` names. Each
-skill ships `references/cloud-pi-native.md` as its org reference; skill
-bodies are in French (console-migrated) or English (re-adapted).
+`cloud-pi-native/skills` were re-adapted here under `cpn-*` names. The
+org rules live in one file, `cpn-context` `references/cloud-pi-native.md`; a
+skill ships a file of that name only for what is specific to it, and never
+copies a common rule. Skill bodies are in French (console-migrated) or English
+(re-adapted).
 
 `README.md` holds the catalog tables; `skills.json` and the `agents` field of
 `package.json` are the machine-readable manifests. `docs/` carries the

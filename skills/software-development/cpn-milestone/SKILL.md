@@ -214,10 +214,8 @@ An empty audit output means every title conforms.
 
 ## See also
 
-- `cpn-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `cpn-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+- `cpn-context` — org rules (language, commits, landing, access); read its
+  `references/cloud-pi-native.md` once per session.
 - `cpn-triage` — per-item assignment during sweeps; this skill is the
   plane owner behind it.
 - `cpn-commit` / `cpn-pr` / `cpn-issue` — the family title standard this
@@ -231,13 +229,3 @@ An empty audit output means every title conforms.
 
 - `references/nixpkgs-calendar.md` — the nixpkgs release calendar; re-read every
   cycle when aligning release planes to a nixpkgs release (dates move).
-
-## Execution ledger
-
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `cpn-context`
-for the ledger toolset.

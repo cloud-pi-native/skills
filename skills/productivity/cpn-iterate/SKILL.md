@@ -95,5 +95,5 @@ que le budget expire avec le rapport disant lequel des trois.
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` — org rules (language, commits, landing, access); read its
+  `references/cloud-pi-native.md` once per session.

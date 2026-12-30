@@ -82,5 +82,5 @@ reads `MERGED`.
 `cpn-dev` (lifecycle, quality gates) · `cpn-commit` · `cpn-pr` ·
 `cpn-merge` (landing).
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` — org rules (language, commits, landing, access); read its
+  `references/cloud-pi-native.md` once per session.

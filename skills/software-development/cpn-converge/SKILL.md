@@ -34,9 +34,6 @@ commits**. Reusable standalone — any skill may call this loop directly, with
 or without the rebase. Exit condition: `git status --porcelain` clean, no
 duplicate commits in the log, push accepted.
 
-Org specifics: `references/cloud-pi-native.md` (this catalog assumes the
-cloud-pi-native org).
-
 ## When to Use
 
 - Trunk moved (squash-landed PR, cascading rebase) and your stack must
@@ -177,9 +174,7 @@ git push origin <branch>                     # plain when fast-forward
 ```
 
 A non-fast-forward rejection after a remote rewrite is expected — answer it
-with `--force-with-lease`, not `--force`. Where the org's host setup
-requires push-signing overrides, read `references/cloud-pi-native.md` for
-the exact flags. After a successful push, prune finished worktrees
+with `--force-with-lease`, not `--force`. After a successful push, prune finished worktrees
 (`git worktree prune`) — a rewrite orphans the old commits.
 
 ## Pitfalls
@@ -248,10 +243,8 @@ git diff <pre-rebase-head>..<new-head> --stat
 
 ## See also
 
-- `cpn-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `cpn-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+- `cpn-context` — org rules (language, commits, landing, access); read its
+  `references/cloud-pi-native.md` once per session.
 - `cpn-merge` — rewritten stack PRs land there; never force-push stack
   branches.
 - `references/pr-resolve.md` — the GitHub plane (review threads, DoD
@@ -262,13 +255,3 @@ git diff <pre-rebase-head>..<new-head> --stat
 - `cpn-delegate` — isolate before resolving when the main checkout is
   crowded; mandatory fresh-workspace isolation for every implementation
   unit.
-
-## Execution ledger
-
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `cpn-context`
-for the ledger toolset.

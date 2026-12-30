@@ -137,5 +137,5 @@ est confirmée dans le Backlog du PI courant, sans affectation à `PI`.
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` — org rules (language, commits, landing, access); read its
+  `references/cloud-pi-native.md` once per session.

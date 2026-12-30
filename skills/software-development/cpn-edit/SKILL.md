@@ -56,14 +56,10 @@ the prose topic: `references/text.md`. Topic files point at them from there.
 
 ## See also
 
-- `cpn-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `cpn-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
 `cpn-dev` (dev loop write phase), `cpn-commit`, `cpn-pr`, `cpn-context`.
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` — org rules (language, commits, landing, access); read its
+  `references/cloud-pi-native.md` once per session.
 
 ## Verification
 
@@ -76,13 +72,3 @@ block; this skill only routes to it.
 (two trigger phrasings plus one variant), one no-double-apply edge case, and
 one anatomy check. Run with the repository's eval harness; assertions check
 scope routing, not trivia.
-
-## Execution ledger
-
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `cpn-context`
-for the ledger toolset.

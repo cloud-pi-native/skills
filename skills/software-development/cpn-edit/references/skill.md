@@ -87,19 +87,10 @@ missing one fails before review.
   names the skill") inside the budget instead of adding words. Quote it
   when it contains a colon.
 - `related_skills`: every entry resolves to a skill that exists in this repo.
-- A tracker line in the body — the execution-ledger tracker: "Track the
-  <work> in the harness todo toolset (`todo_list`): one entry per
-  <procedure unit>, marked complete only when
-  the unit's done condition has passed and been read back, and marked
-  skipped with a reason when the unit does not apply — the todo list is the
-  execution record; status prose only reports outcomes." Every procedural
-  skill carries it, placed where the body's flow puts it; the harness
-  enforces step discipline through the todo toolset, not through prose
-  compliance. Two harness handoffs ride the same doctrine: a step that
-  cannot complete in-session defers through a Hermes cron job
-  (`cronjob_manage`, mechanics in `the schedule skill`), never prose-parked; and
-  a step that needs a decision asks through the `clarify` tool with
-  choices, never as open prose.
+- No tracking paragraph. Every harness has its own todo list, so a skill does
+  not ask for one or explain it. State only what proves that a step is done.
+  Cross-cutting text (tracking, org rules, harness commands) stays in
+  `cpn-context`; a copy in each skill costs tokens at every load and drifts.
 - `evals/evals.json`: `{"evals": [...], "skill_name": "<name>"}`; each entry
   carries `id`, `prompt`, `expected_output`, `files`, and 3-5 objective
   `assertions` gradeable without a human.
@@ -109,7 +100,7 @@ missing one fails before review.
   provenance (snapshot and last-touch commits) in the importing commit and
   beside the text, and keeps the vendor's license file next to the skill.
   A whole vendored skill also adapts the frontmatter to the anatomy, is
-  exempt from the body-skeleton and tracker-line rules, and carries the
+  exempt from the body-skeleton rule, and carries the
   vendor as `author`.
 - Every audit surface ships fixture evals staged per the
   procedures in `cpn-review` `references/toolchain.md`: inline

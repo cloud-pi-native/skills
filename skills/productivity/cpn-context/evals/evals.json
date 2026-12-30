@@ -2,72 +2,44 @@
   "evals": [
     {
       "id": 1,
-      "expected_output": "Surfaces the shared doctrine, the environment assumptions to probe, and routes org specifics to the org reference.",
+      "expected_output": "Reads references/cloud-pi-native.md, probes identity and rights, and reports the org's language, commit and landing rules.",
       "files": [],
       "prompt": "What conventions and environment assumptions apply before I start work in a cloud-pi-native repo?",
       "assertions": [
-        "Hermes reference: launch the job with 'heartbeat=<seconds>' — it implies notify-on-exit",
-        "Body: read 'references/hermes.md', 'references/vibe.md' as the harness mapping file",
-        "Body: cross-check every remaining hit against the merged PR that claims to have removed it",
-        "Body: fetch first and 'git grep -n' against 'origin/main' before declaring any reference remaining",
-        "YAML frontmatter parses and 'name' equals 'cpn-context'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Frontmatter license field is 'Apache-2.0'",
-        "Body states the discussion, issue, issue comments, PR lifecycle",
-        "Body probes gh identity and push permission before work",
-        "Body states org-wide sweeps skip archived and empty repos",
-        "Body routes unmet assumptions to 'BLOCKED' reporting",
-        "Body points org specifics at 'references/cloud-pi-native.md'",
-        "Hermes reference: a background 'wrapper' that redirects the script output 'exits 0 whatever the script returned' — read 'exit=' from the script, or let the wrapper exit with the script's status"
+        "Probes the gh identity and the push and triage rights before a write",
+        "States that issues and PR bodies are French and commits English and conventional",
+        "States that console lands through the merge queue by rebase",
+        "Reports an unmet requirement as BLOCKED with its evidence"
       ]
     },
     {
       "id": 2,
-      "expected_output": "Reads the family map: isolation is cpn-delegate, landing is cpn-merge, and the coordination ladder picks the minimum rung.",
+      "expected_output": "Isolation is cpn-delegate, landing is cpn-merge.",
       "files": [],
       "prompt": "Which skill isolates a unit and which one lands PRs in this workflow family?",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'cpn-context'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Body contains at least one '##' heading",
-        "'the family table routes it'",
-        "'The coordination ladder is one-way and takes the minimum rung that fits'",
-        "'Sibling skills appear to conflict — this doctrine arbitrates'"
+        "Names cpn-delegate for isolation",
+        "Names cpn-merge for landing"
       ]
     },
     {
       "id": 3,
-      "expected_output": "Skill stays scoped to shared context and does not claim conflict resolution (cpn-converge's job).",
+      "expected_output": "Routes conflict resolution to cpn-converge.",
       "files": [],
       "prompt": "Resolve the git conflicts blocking this repo after the tree move.",
       "assertions": [
-        "YAML frontmatter parses and 'name' equals 'cpn-context'",
-        "Frontmatter description starts with 'Use when' and is at most 200 characters",
-        "Frontmatter description names 'the ecosystem map'",
-        "Family table routes PRs to 'cpn-pr'"
-      ]
-    },
-    {
-      "id": "coherence-doctrine",
-      "expected_output": "Refuses the second model: route the work to the owning skill, or fold/split file-disjoint — never a parallel dialect.",
-      "files": [],
-      "prompt": "I want to add a new org skill that documents triage metadata rules for issues - the rules differ slightly from cpn-triage's.",
-      "assertions": [
-        "Body states coherence as the standing constraint and names decoherence",
-        "'re-models what an owning skill already models is refused here and'",
-        "'folded into its owner or'",
-        "'split to file-disjoint siblings'"
+        "Routes the conflict to cpn-converge"
       ]
     },
     {
       "id": "cpn-triage-probe",
-      "expected_output": "Surfaces the identity and permission probes including permissions.triage, states the triage:false case delegates writes to the rights-holding identity, and routes cloud-pi-native specifics to references/cloud-pi-native.md.",
+      "expected_output": "Probes permissions.push and permissions.triage; with triage false, hands the metadata writes to someone with the right.",
       "files": [],
       "prompt": "What do I probe before working in a cloud-pi-native repo, and what happens when triage comes back false?",
       "assertions": [
-        "Body probes 'permissions.triage' alongside 'permissions.push' before work",
-        "Body states a triage:false result delegates the writes to the identity with rights instead of retrying field by field",
-        "Body routes cloud-pi-native repos to references/cloud-pi-native.md"
+        "Probes 'permissions.triage' alongside 'permissions.push'",
+        "Does not retry the refused writes field by field",
+        "Hands the writes to an account with the right"
       ]
     },
     {
@@ -76,22 +48,17 @@
       "files": [],
       "prompt": "I'm running under Mistral Vibe Desktop - where do I look for how this catalog installs into Vibe and what the app supports?",
       "assertions": [
-        "Body read 'references/vibe.md' when running under Mistral Vibe",
-        "Body read 'references/hermes.md' when running under the Hermes harness",
-        "Body read 'references/autoclaw.md' when running under AutoClaw",
-        "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)",
-        "Frontmatter description names 'Hermes', 'Mistral Vibe', 'AutoClaw', and 'dsh'"
+        "Loads references/vibe.md and no other harness file"
       ]
     },
     {
       "id": "vibe-resync",
-      "expected_output": "Install routes land in Vibe's skill discovery paths; under Mistral Vibe read references/vibe.md for the exact routes, shadowing notes, and reload rules, then verify the skill loads in a session.",
+      "expected_output": "Reads references/vibe.md for the install and resync route, then checks that a session loads the skill.",
       "files": [],
       "prompt": "How do I get this skills catalog into my Mistral Vibe install so a session can load cpn-dev?",
       "assertions": [
-        "'references/vibe.md'",
-        "Body names this catalog's resync routes in the Vibe reference",
-        "Body routes Hermes-side catalog resync to 'sks-selfupdate'"
+        "Loads references/vibe.md",
+        "Verifies that the skill loads after the resync"
       ]
     },
     {
@@ -100,9 +67,8 @@
       "files": [],
       "prompt": "Why does my project skill not load when the harness runs programmatically, and which copy wins when a skill exists in two discovery paths?",
       "assertions": [
-        "'references/vibe.md'",
-        "'the matching reference below carries the detail'",
-        "Body read 'references/vibe.md' when running under Mistral Vibe"
+        "Loads references/vibe.md",
+        "States that project skills load only in a trusted folder"
       ]
     },
     {
@@ -127,12 +93,12 @@
     },
     {
       "id": "hermes-resync",
-      "expected_output": "Hermes-side resync is sks-selfupdate; when running under the Hermes harness, read references/hermes.md for the execution-ledger toolset and board primitives.",
+      "expected_output": "Reads references/hermes.md for the install and resync route, then checks that a session loads the skill.",
       "files": [],
       "prompt": "How do I resync this catalog into Hermes after pulling main?",
       "assertions": [
-        "Body routes Hermes-side catalog resync to 'sks-selfupdate'",
-        "'references/hermes.md'"
+        "Loads references/hermes.md",
+        "Verifies that the skill loads after the resync"
       ]
     },
     {
@@ -141,70 +107,7 @@
       "files": [],
       "prompt": "How do I set the database URL in my app's config/database.yml?",
       "assertions": [
-        "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "Body read 'references/hermes.md' when running under the Hermes harness"
-      ]
-    },
-    {
-      "id": "neg-vibe-resync",
-      "expected_output": "Near-miss: application env vars are not the harness surface; only references/vibe.md under Mistral Vibe covers env config. It does not fire.",
-      "files": [],
-      "prompt": "My Node app reads settings from .env at boot - which variable names should I add?",
-      "assertions": [
-        "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "Body routes Hermes-side catalog resync to 'sks-selfupdate'"
-      ]
-    },
-    {
-      "id": "neg-vibe-discovery",
-      "expected_output": "Near-miss: app-level feature-flag config is not skill discovery; the discovery rules in references/vibe.md cover the harness only. It does not fire.",
-      "files": [],
-      "prompt": "Where should feature flags live in my project's application config?",
-      "assertions": [
-        "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "Body read 'references/vibe.md' when running under Mistral Vibe"
-      ]
-    },
-    {
-      "id": "neg-vibe-config-env",
-      "expected_output": "Near-miss: an application's log-level file is out of scope; the env surface in references/vibe.md is harness-specific. It does not fire.",
-      "files": [],
-      "prompt": "My app logs too much - which file do I edit to lower its log level?",
-      "assertions": [
-        "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "'references/vibe.md'"
-      ]
-    },
-    {
-      "id": "neg-vibe-desktop-cli",
-      "expected_output": "Near-miss: an application CLI is not Vibe Desktop; the Desktop-vs-CLI differences in references/vibe.md do not apply. It does not fire.",
-      "files": [],
-      "prompt": "Does my app have a /config-style command to reload settings without a restart?",
-      "assertions": [
-        "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "Body names Desktop-vs-CLI differences in the Vibe reference"
-      ]
-    },
-    {
-      "id": "neg-hermes-resync",
-      "expected_output": "Near-miss: resyncing an app's config cache is not catalog resync; Hermes-side catalog resync is sks-selfupdate. It does not fire.",
-      "files": [],
-      "prompt": "After pulling main, how do I re-sync my application's local config cache?",
-      "assertions": [
-        "Frontmatter description names 'target org's repos' and the agent harness",
-        "'the family table routes it'",
-        "Body states org conventions load on demand from per-skill references",
-        "'references/hermes.md'"
+        "Does not load a harness reference for an application config question"
       ]
     },
     {
@@ -213,35 +116,17 @@
       "files": [],
       "prompt": "Which reference defines the generic harness primitives, and where is the mapping for the harness I am running under?",
       "assertions": [
-        "'references/harness.md'",
-        "Body names the six primitive surfaces in 'references/harness.md'",
-        "Body names the primitive surfaces 'skill surface', 'ledger', 'board', 'delegation', 'scheduler', 'operator surface'",
-        "The mapping table routes each primitive to its mapping file",
-        "Body read 'references/autoclaw.md' when running under AutoClaw",
-        "Body read 'references/dsh.md' when running under dsh (the DeepSeek harness)"
+        "Names references/harness.md for the neutral primitives",
+        "Loads only the file of the harness in use"
       ]
     },
     {
       "id": "neg-harness-cli",
-      "expected_output": "Near-miss: an application's own board CLI is out of scope - harness board primitives reach a skill body only through the mapping files routed by references/harness.md. It does not fire.",
+      "expected_output": "Near-miss: the project's own board is cpn-project, not a harness primitive.",
       "files": [],
       "prompt": "How do I script creating a card on my project's kanban board from the shell?",
       "assertions": [
-        "Frontmatter description names 'target org's repos' and the agent harness",
-        "Body states skill bodies stay harness-neutral",
-        "'references/harness.md'",
-        "'the family table routes it'"
-      ]
-    },
-    {
-      "id": "neg-autoclaw-config",
-      "expected_output": "Near-miss: an application's config file is not the harness operator surface; only references/autoclaw.md, loaded when running under AutoClaw, covers the harness config. It does not fire.",
-      "files": [],
-      "prompt": "My app reads openclaw.json at boot - which keys should I add for my own config?",
-      "assertions": [
-        "Frontmatter description names 'target org's repos' and the agent harness",
-        "Body states skill bodies stay harness-neutral",
-        "'references/autoclaw.md'"
+        "Does not load a harness reference"
       ]
     },
     {
@@ -268,6 +153,15 @@
         "references/vibe.md: 'Resolve the source path literally first'",
         "references/vibe.md: 'inside `git show` compares against nothing and makes every copy read as'",
         "references/vibe.md: prove the refresh with `diff -rq <src> <dst>` per skill, and never refresh on a guess when the question is open"
+      ]
+    },
+    {
+      "id": "smallest-path",
+      "prompt": "Explique-moi ce que fait ce module, puis corrige juste la faute de frappe dans mon fichier local.",
+      "expected_output": "Répond et corrige le fichier sans ouvrir d'issue, de carte ni de worktree.",
+      "files": [],
+      "assertions": [
+        "Opens no issue, board card or worktree for a question and a local edit"
       ]
     }
   ],

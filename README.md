@@ -153,7 +153,7 @@ Operates on information about work: planning, board loops, reporting, context, d
 
 | Skill | Description |
 | --- | --- |
-| `cpn-context` | Use when working in a cloud-pi-native's repos or operating the agent harness (any harness — Hermes, Mistral Vibe, AutoClaw, dsh): the ecosystem map, environment facts, and harness references. |
+| `cpn-context` | Use when working in a cloud-pi-native repo or operating the agent harness (Hermes, Mistral Vibe, AutoClaw, dsh): org rules, access probes, which cpn skill owns what, and harness references. |
 | `cpn-doc` | Use when documenting a cloud-pi-native project: canonical docs/ and documentation repos (fiches, ADRs) under PR, and the repo wiki as index (enable it, keep Home.md current, direct push). |
 | `cpn-iterate` | Use when running a board-driven work loop across cards: pull the next card, run the unit lifecycle, stop on empty active column, BLOCKED parking, or exhausted budget. |
 | `cpn-plan` | Use when planning a milestone from a goal: converge the direction, decompose into dependency-ordered units, fill the milestone with triaged, boarded issues and delivery dependencies. |

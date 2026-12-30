@@ -35,9 +35,8 @@ findings as issues, and fastlane small fixes. Read-only posture: an audit
 never closes, dismisses, silences, acks, resolves, or re-triggers anything
 — resolution is an operator decision.
 
-Org targets (orgs in scope, filing repos, cluster context, endpoints) live
-in `references/cloud-pi-native.md`; read it before the first sweep and when a
-target moved. The fleet ledger — known flappers and standing gap
+Take the target (repos, cluster context, endpoints) from the task; ask when it
+names none. The fleet ledger — known flappers and standing gap
 candidates — lives in `references/findings-ledger.md`; read it before
 dedup. Live per-sweep findings and resolutions go to the operational
 state dir, never into the catalogued ledger.
@@ -152,10 +151,8 @@ findings, confirmed resolutions, and carry-over.
 
 ## See also
 
-- `cpn-context` — environment and harness facts, tool choice; read it
-  first. When running under the Hermes harness, read `cpn-context`
-  `references/hermes.md` for the harness primitives (execution ledger,
-  board/kanban, delegation, CLI).
+- `cpn-context` — org rules (language, commits, landing, access); read its
+  `references/cloud-pi-native.md` once per session.
 - `cpn-issue` — issue body shape for filed findings.
 - `cpn-maintenance` (`references/renovate.md`) — owns renovate PR checks;
   the CI surface drops them.
@@ -203,13 +200,3 @@ delete by name and verify `not found`:
 JSON dumps fetched for offline runs (scrapes, routes,
 certificates, series) live in the scratch or work dir. Remove
 them with the dir; they are point-in-time reads, never state.
-
-## Execution ledger
-
-Track the work in the execution ledger: one entry per work item (gate, review
-round, investigation phase, issue, or hypothesis check; one plain entry for a
-single short action), marked complete only when the item's gate has passed and
-the read-back confirms it, and marked skipped with a reason when the item does
-not apply — the ledger is the execution record; status prose only reports
-outcomes. When running under the Hermes harness, read `cpn-context`
-for the ledger toolset.

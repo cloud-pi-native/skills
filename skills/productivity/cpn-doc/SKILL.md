@@ -52,8 +52,7 @@ the repo under PR.
 
 ## Procedure
 
-1. **Scope the target repo.** Read `references/cloud-pi-native.md` first
-   — work targets `cloud-pi-native/*` only. Probe the wiki flag:
+1. **Scope the target repo.** Work targets `cloud-pi-native/*` only. Probe the wiki flag:
    `gh api repos/OWNER/REPO --jq .has_wiki`.
 2. **Enable the wiki (API).** `gh repo edit OWNER/REPO --enable-wiki` when
    false, then re-probe — verify `true`.
@@ -106,8 +105,8 @@ the repo under PR.
 - `cpn-context` — environment and harness facts; read it first.
 - `cpn-dev`, `cpn-commit`, `cpn-pr` — the change loop (issue → PR →
   land); wiki changes skip it by design.
-- `references/cloud-pi-native.md` — org scope and conventions assumed
-  throughout this skill; read first.
+- `cpn-context` — org rules (language, commits, landing, access); read its
+  `references/cloud-pi-native.md` once per session.
 - `references/documentation-repos.md` — when authoring in the two
   documentation repos (fiches, ADRs, landing gates, git pitfalls).
 - `references/wiki-home-cdp.md` — when the first wiki page must be

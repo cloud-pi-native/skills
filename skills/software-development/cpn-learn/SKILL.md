@@ -42,13 +42,6 @@ From scratch:
   grounding, not a source to inventory.
 - Reworking, evaluating or standardizing an existing skill.
 
-Track the work in the execution ledger: one entry per source inventoried,
-cadrage question asked, or unit written, marked complete only when the
-unit's file is written and read back, and marked skipped with a reason
-when the unit does not apply — the ledger is the execution record; status
-prose only reports outcomes. Read `cpn-context` for the ledger toolset of
-the harness in use.
-
 ## Procedure
 
 The shape is a decision tree up front — the request class picks the path,
@@ -112,7 +105,7 @@ that names its path applies to that path only.
    verbatim passage beyond a short quoted phrase. From scratch: write the
    skill and its resources per the profile, explaining the reason for
    each rule and never copying another CPN skill's rules. Done when every
-   unit or planned file is written and read back, and the ledger shows it.
+   unit or planned file is written and read back.
 7. **Reconcile the index.** From a source in the knowledge-base layout:
    diff the `SKILL.md` index against the files actually written under
    `references/` — every file has an index line with its load condition,
@@ -198,9 +191,7 @@ that command exists.
   and the references coherence rules.
 - `cpn-issue`, `cpn-delegate`, `cpn-dev`, `cpn-pr` — the issue, the
   isolation and the shipping loop the new skill passes through.
-- `cpn-context` — environment and harness facts, tool choice; read it
-  first.
 - `docs/authoring-practices.md` — categorization and single file versus
   `references/`.
-- `references/cloud-pi-native.md` — org scope and conventions assumed
-  throughout this skill; read first.
+- `cpn-context` — org rules (language, commits, landing, access); read its
+  `references/cloud-pi-native.md` once per session.

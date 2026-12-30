@@ -64,7 +64,7 @@ git branch -d <branch>
 git fetch --prune
 ```
 
-The queue lands by rebase, so the merged commits have new SHAs and
+The queue rewrites commits (rebase or squash), so they have new SHAs and
 `git branch -d` can refuse the branch as unmerged. Use `-D` only once the PR
 reads `MERGED`.
 

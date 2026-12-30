@@ -86,7 +86,7 @@
       },
       {
         "name": "cpn-merge",
-        "description": "Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and human approval gates, then land through the merge queue (rebase).",
+        "description": "Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and human approval gates, then land through the merge queue.",
         "path": "skills/devops/cpn-merge"
       },
       {

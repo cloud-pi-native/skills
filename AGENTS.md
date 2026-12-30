@@ -72,9 +72,10 @@ annotated release tags are plain git too (`git tag -s` +
 
 ## Protect `main`
 
-The `main` ruleset (copied from `cloud-pi-native/console`) requires:
+The `main` ruleset requires:
 1 approving review, linear history, signed commits, no force-push/deletion,
-and landing through the merge queue (rebase), with the `Check jobs status`
+and landing through the merge queue (squash: one commit
+per PR), with the `Check jobs status`
 required check green.
 
 ## Adding a New Skill

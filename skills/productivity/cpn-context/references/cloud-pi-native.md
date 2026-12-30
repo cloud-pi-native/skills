@@ -26,9 +26,9 @@ second skill needs it, never as a copy.
   work: `cpn-commit`.
 - Members push branches to `origin`, not to a fork.
 - In `console` and `skills`, `main` takes changes only through the merge queue,
-  by rebase, after one approval on the current head and a green
-  `Check jobs status`. No squash, no direct push: `cpn-merge`. Other repos
-  differ; read their rulesets first.
+  after one approval on the current head and a green `Check jobs status`:
+  `cpn-merge`. The queue sets the method: rebase in `console`, squash in
+  `skills`. Other repos differ; read their rulesets first.
 
 ## Access
 

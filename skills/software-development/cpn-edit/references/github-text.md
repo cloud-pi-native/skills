@@ -191,7 +191,7 @@ grep -rl "Signed-off-by" .github/ 2>/dev/null
 - `gh pr merge` message flags are `-t <subject>` / `-b <body>`; `-m` is the
   `--merge` strategy boolean. Two `-m "text"` flags fail with "accepts at
   most 1 arg(s)". On a repo that lands
-  by rebase through the queue, neither applies: the commits land as written.
+  by rebase, neither applies: the commits land as written.
 - A CODEOWNERS-gated merge needs an approval pinned to the exact head SHA,
   and any force-push voids the old approval — say so and ask for a
   re-approval instead of retrying the merge. Land per `cpn-merge`.

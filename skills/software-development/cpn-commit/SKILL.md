@@ -43,8 +43,8 @@ bytes with `…`, breaking downstream title-parity checks.
 
 ## Merge-time messages
 
-Repos land through the merge queue as a REBASE merge (`cpn-merge`) —
-your commits land as-is; there is no merge-time message to craft. Subject
+`console` lands by rebase: your commits land as-is. `skills` lands by
+squash: the PR becomes one commit (`cpn-merge`). Subject
 quality is a commit-time concern (commitlint enforces it). `-m` on
 `gh pr merge` is the `--merge` strategy boolean, never a message flag.
 

@@ -2,7 +2,7 @@
 name: cpn-merge
 description: >-
   Use when merging a reviewed PR in this repo: DoD ledger, threads, CI, and
-  human approval gates, then land through the merge queue (rebase).
+  human approval gates, then land through the merge queue.
 license: Apache-2.0
 metadata:
   version: 1.3.1
@@ -52,9 +52,19 @@ French from the template (`cpn-pr`), `Refs #N` present. Fix before merging.
 
 ## Merge
 
-The `main` ruleset enforces the merge queue and squash is disabled
-repo-wide — **rebase is the only merge method**, and `gh pr merge --squash`
-(including `--admin`) is rejected. **Watch and merge are two separate
+The `main` ruleset enforces the merge queue, and the queue sets the merge
+method: **rebase in `console`, squash in `skills`**. For another repo, or when
+a method is refused, read it:
+
+```bash
+gh api "repos/$REPO/rules/branches/main" \
+  --jq '.[] | select(.type == "merge_queue") | .parameters.merge_method'
+```
+
+With squash the PR lands as one commit: check that its message keeps the
+`BREAKING CHANGE:` footer and the trailers of the branch commits.
+
+**Watch and merge are two separate
 steps** — never one chained command; a merge that fires unattended lands on
 stale gates.
 
@@ -69,21 +79,20 @@ gh run watch --exit-status --repo "$REPO" \
 Step 2 — re-verify the gates on the current head, then enter the queue:
 
 ```bash
-gh pr merge <M> --repo "$REPO" --auto --rebase
+gh pr merge <M> --repo "$REPO" --auto
 ```
 
-The queue validates the enqueued head itself; the "merge method set by
-queue" warning is expected — it registers a REBASE
-merge that lands when the queue batch is green. `--admin` does not bypass
+The queue validates the enqueued head itself and lands the PR when its batch
+is green. A "merge method set by queue" warning is expected. `--admin` does not bypass
 the queue: it is the only lane, not a fast lane. Every check green but the
 merge refused (`mergeStateStatus` `BLOCKED`) → enqueue the SonarQube gate
 first (`cpn-pr` · After opening). Stacked PRs land base first, each riding
 the queue separately. Never force-push `main`; never push the queue's merge
-commit. On ejection, inspect the cause. If the PR branch needs  or
+commit. On ejection, inspect the cause. If the PR branch needs a rebase or
 conflict resolution, delegate to `cpn-pr`: rebase onto the updated target and,
 with approval, publish only the PR branch using a pinned `--force-with-lease`.
 Re-verify all gates, including human approval on the new head, before re-arming
-`--auto --rebase`.
+`--auto`.
 
 ## Post-merge
 
@@ -94,8 +103,7 @@ Re-verify all gates, including human approval on the new head, before re-arming
 3. Close the issue deliberately — tasklist N/N plus acceptance — then
    `gh issue close <N> -R "$REPO" -c "Réglée par <PR URL>"`.
 4. Rebase stacked PRs onto the new `main`.
-5. Cleanup: `git worktree remove ../console.<topic>` and
-   `git branch -d <branch>` (`cpn-delegate` · After landing).
+5. Clean up the worktree and branch: `cpn-delegate` · After landing.
 
 ## Pitfalls
 
@@ -107,7 +115,8 @@ Conflict-resolution scenarios: [evals/evals.json](evals/evals.json).
   commit.
 - `gh pr merge -m "text"` to set a message — `-m` is the `--merge` boolean;
   the message flags are `-t <subject>` / `-b <body>`.
-- `--squash` (even with `--admin`) — the queue rejects it; rebase only.
+- Forcing `--squash` or `--rebase` against the queue's method, even with
+  `--admin` — the queue rejects it.
 - `Closes #N` in the merge body — auto-close fires before the ledger is
   verified; issues close deliberately.
 - Watch and merge joined with `&&` — the merge fires on stale gates.
@@ -125,5 +134,5 @@ gh pr list --repo "$REPO" --state open
 `cpn-pr` (opening, merge queue) · `cpn-review` (review, reconcile) ·
 `cpn-delegate` (isolation, cleanup).
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

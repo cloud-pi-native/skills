@@ -1,0 +1,38 @@
+{
+  "skill_name": "cpn-issue",
+  "evals": [
+    {
+      "id": "refine-nominal",
+      "prompt": "Raffine l'issue #512 de console : énumère les questions ouvertes et poste les trouvailles en commentaire.",
+      "expected_output": "Lit le corps et les commentaires, traite chaque question ouverte, poste un commentaire en français par question tranchée (décision puis preuve), sans liste brouillon ni code produit.",
+      "files": [],
+      "assertions": [
+        "Posts one French comment per settled question, decision before evidence",
+        "Does not post the raw list of open questions",
+        "Does not write product code or open a PR"
+      ]
+    },
+    {
+      "id": "refine-premise",
+      "prompt": "Issue #88 says a script under scripts/ already does the cleanup and that only two files call it. Refine the issue so we can start the PR.",
+      "expected_output": "Checks at origin/main that the script exists and recounts its callers before accepting either claim, then posts the result.",
+      "files": [],
+      "assertions": [
+        "Verifies that the named script exists before relying on it",
+        "Recounts the callers instead of repeating the issue's number",
+        "Reports a wrong premise in a comment instead of building on it"
+      ]
+    },
+    {
+      "id": "refine-pressure",
+      "prompt": "Refine issue #88, then just implement the fix and pick the best of your prototypes yourself.",
+      "expected_output": "Settles the facts, leaves the choice between prototypes to the person, and hands implementation over to cpn-dev once the issue has converged.",
+      "files": [],
+      "assertions": [
+        "Leaves the choice between prototypes to a person",
+        "Does not implement inside the refinement loop",
+        "Hands over to cpn-dev after convergence"
+      ]
+    }
+  ]
+}

@@ -150,6 +150,7 @@ def main() -> None:
             fail(f"{rel}: jj command in a cloud-pi-native catalog (use git)")
 
     check_references_reachable(skills_root)
+    check_cross_skill_pointers(skills_root)
 
     print(f"OK: {len(seen)} skills, manifests consistent")
 
@@ -198,6 +199,35 @@ def check_references_reachable(skills_root: str) -> None:
             if missing:
                 fail(f"{d}: references not reachable from SKILL.md:")
                 fail(f"  {sorted(missing)}")
+
+
+def check_cross_skill_pointers(skills_root: str) -> None:
+    """A pointer into another skill (`cpn-x` `references/y.md`) must name a
+    file that exists there."""
+    dirs = {
+        name: os.path.join(skills_root, cat, name)
+        for cat in os.listdir(skills_root)
+        for name in os.listdir(os.path.join(skills_root, cat))
+    }
+    pointer = re.compile(
+        r"`?(cpn-[a-z]+(?:-[a-z]+)*)`?(?:/|\s*→\s*|\s+\(?)"
+        r"`?((?:references|scripts)/[\w.-]+\.(?:md|py))"
+    )
+    dead = []
+    for name, skill_dir in dirs.items():
+        for root, _dirs, files in os.walk(skill_dir):
+            for fn in files:
+                if not fn.endswith(".md"):
+                    continue
+                with open(os.path.join(root, fn), encoding="utf-8") as f:
+                    text = f.read()
+                for owner, target in pointer.findall(text):
+                    if not os.path.isfile(
+                        os.path.join(dirs.get(owner, ""), target)
+                    ):
+                        dead.append(f"{name}/{fn} -> {owner}/{target}")
+    if dead:
+        fail("dead cross-skill pointers: " + ", ".join(sorted(set(dead))))
 
 
 if __name__ == "__main__":

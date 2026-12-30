@@ -1,8 +1,8 @@
 ---
 name: cpn-issue
 description: >-
-  Use when drafting or revising issue titles and descriptions, opening,
-  triaging, or closing an issue in this repo, including epics and their GitHub
+  Use when drafting, opening, refining, triaging or closing an issue in this
+  repo, including its title, its open questions, epics and their GitHub
   sub-issues.
 license: Apache-2.0
 metadata:
@@ -23,7 +23,7 @@ Issue-first repo norm: no PR without an issue behind it (lifecycle in the
 # target repo of the checkout
 REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
 gh api user --jq .login # authenticated
-gh api repos/$REPO --jq .viewerPermission # write to triage
+gh api repos/$REPO --jq .permissions.push # true
 ```
 
 An unmet requirement is a reported blocker, never a silent scope change.
@@ -187,6 +187,10 @@ silent metadata edit is the defect this rule prevents.
 
 ## Iterate & close
 
+- The problem is still unclear, or facts are missing: read
+  `references/refine.md` and settle the open questions in the comments before
+  any PR.
+
 - The body stays the stable problem statement; decisions go to the comment
   thread via `gh issue comment <N> --body-file <file>`, one line per decision;
   lasting references are appended to the body's Références section.
@@ -300,5 +304,5 @@ gh issue view <N> --repo "$REPO" \
 
 ## See also
 
-- `references/cloud-pi-native.md` — org scope and conventions assumed throughout
-  this skill; read first.
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.

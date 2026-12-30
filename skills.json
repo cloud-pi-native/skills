@@ -5,11 +5,6 @@
   "license": "Apache-2.0",
   "skills": [
     {
-      "name": "cpn-async",
-      "description": "Use when splitting multi-unit work into parallel, isolated git worktrees (depth-tree fan-out) and landing as independent plain `gh pr` merges.",
-      "path": "skills/autonomous-ai-agents/cpn-async"
-    },
-    {
       "name": "cpn-audit",
       "description": "Use when auditing fleet or org health: security alerts, redteam, CI failures, alerting, Flux readiness, k8s events, SDLC efficiency, source-code audits — dedup, file findings, fastlane fixes.",
       "path": "skills/security/cpn-audit"
@@ -31,7 +26,7 @@
     },
     {
       "name": "cpn-delegate",
-      "description": "Use when isolating one unit of work in a fresh git worktree — the default working surface for every implementation unit.",
+      "description": "Use when isolating a unit of work in a git worktree, or splitting work into parallel units for several agents: one worktree, branch and PR per unit.",
       "path": "skills/autonomous-ai-agents/cpn-delegate"
     },
     {
@@ -56,13 +51,8 @@
     },
     {
       "name": "cpn-issue",
-      "description": "Use when drafting or revising issue titles and descriptions, opening, triaging, or closing an issue in this repo, including epics and their GitHub sub-issues.",
+      "description": "Use when drafting, opening, refining, triaging or closing an issue in this repo, including its title, its open questions, epics and their GitHub sub-issues.",
       "path": "skills/software-development/cpn-issue"
-    },
-    {
-      "name": "cpn-issue-refine",
-      "description": "Use when iterating a problem to convergence inside its GitHub issue via research and comments before deriving the PR.",
-      "path": "skills/software-development/cpn-issue-refine"
     },
     {
       "name": "cpn-iterate",
@@ -128,11 +118,6 @@
       "name": "cpn-socle-upgrade",
       "description": "Use when upgrading a socle component: GitLab 18.x→19.x or routine 19.x bumps, Keycloak Bitnami→keycloakx migration, SonarQube Community Build, through the socle render → GitOps → Argo CD loop.",
       "path": "skills/devops/cpn-socle-upgrade"
-    },
-    {
-      "name": "cpn-swarm",
-      "description": "Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sandbox.",
-      "path": "skills/autonomous-ai-agents/cpn-swarm"
     },
     {
       "name": "cpn-test",

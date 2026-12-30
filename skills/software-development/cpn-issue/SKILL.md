@@ -1,8 +1,8 @@
 ---
 name: cpn-issue
 description: >-
-  Use when drafting or revising issue titles and descriptions, opening,
-  triaging, or closing an issue in this repo, including epics and their GitHub
+  Use when drafting, opening, refining, triaging or closing an issue in this
+  repo, including its title, its open questions, epics and their GitHub
   sub-issues.
 license: Apache-2.0
 metadata:
@@ -186,6 +186,10 @@ silent metadata edit is the defect this rule prevents.
   the release calendar only — never invent one.
 
 ## Iterate & close
+
+- The problem is still unclear, or facts are missing: read
+  `references/refine.md` and settle the open questions in the comments before
+  any PR.
 
 - The body stays the stable problem statement; decisions go to the comment
   thread via `gh issue comment <N> --body-file <file>`, one line per decision;

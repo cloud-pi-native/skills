@@ -109,7 +109,7 @@ fits inside the current work and the parent will verify and fold in the
 result itself; card it when the unit must outlive the session, needs an
 audit trail, belongs to a different profile, or the join must survive the
 parent crashing. The two compose: a delegated parent may mirror its tree
-to cards (see `cpn-async`).
+to cards (see `cpn-delegate`).
 
 A child self-report is never proof: verify the artifact before the card
 moves to done. When the harness has no board, degrade gracefully to the
@@ -201,20 +201,18 @@ pass; the per-harness routes live in the mapping files
 | Concern | Skill |
 | --- | --- |
 | Pre-issue convergence | `cpn-discussion` |
-| Issues and the gate ledger | `cpn-issue`, `cpn-issue-refine`, `cpn-triage` |
-| Isolation for every unit | `cpn-delegate` |
+| Issues and the gate ledger | `cpn-issue`, `cpn-triage` |
+| Isolation and fan-out | `cpn-delegate` |
 | Commits | `cpn-commit` |
 | Review | `cpn-review` |
 | PRs | `cpn-pr`, `cpn-pr`, `cpn-triage` |
 | Landing | `cpn-merge` |
-| Fan-out and swarm | `cpn-async`, `cpn-swarm` |
 | Board state | `cpn-project` |
 | Live execution state | harness board primitives (see "Board substrate") |
 | End-of-loop block | a status block |
 
-The coordination ladder is one-way and takes the minimum rung that fits:
-`cpn-delegate` — one unit; `cpn-async` — N parallel units, one repo;
-`cpn-swarm` — units needing different machines or capabilities.
+`cpn-delegate` picks the smallest shape that fits the work: one worktree,
+parallel worktrees, or other machines.
 
 ## Procedure
 

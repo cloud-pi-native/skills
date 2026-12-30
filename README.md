@@ -23,7 +23,7 @@ flowchart LR
   CTX[cpn-context] --> PLAN[cpn-plan / cpn-milestone]
   PLAN --> DISC[cpn-discussion]
   DISC --> TRI[cpn-triage]
-  TRI --> ISS[cpn-issue / cpn-issue-refine]
+  TRI --> ISS[cpn-issue]
   ISS --> BOARD[cpn-project / cpn-iterate]
   BOARD --> W[cpn-delegate]
   W --> DEV[cpn-dev / cpn-edit / cpn-commit / cpn-test]
@@ -40,7 +40,7 @@ flowchart LR
 | Plan | `cpn-plan`, `cpn-milestone` | Converge the direction, decompose into dependency-ordered units, fill the milestone; milestone/release-plane mechanics. |
 | Discuss | `cpn-discussion` | RFC discussion as the pre-issue stage when the problem is unconverged. |
 | Triage | `cpn-triage` | Sweep the backlog/notifications: fields, labels, clustering into épics/sub-issues. |
-| Issue | `cpn-issue`, `cpn-issue-refine` | French problem statement + command-decidable acceptance tasklist; iterate the issue to convergence. |
+| Issue | `cpn-issue` | French problem statement + command-decidable acceptance tasklist; iterate the issue to convergence. |
 | Board | `cpn-project`, `cpn-iterate` | Card on the Socle project, Status moved to the real phase; the loop pulls the next card. |
 | Isolate | `cpn-delegate` | One fresh worktree per unit so concurrent WIP never folds in. |
 | Implement | `cpn-dev`, `cpn-edit`, `cpn-commit`, `cpn-test` | Local loop, authoring conventions, conventional commits, unit/e2e test stack. |
@@ -51,8 +51,8 @@ flowchart LR
 | Document | `cpn-doc` | Docs repos, ADRs, and the wiki index. |
 
 Continuous org operations run alongside the loop: `cpn-audit` (fleet/org
-health), `cpn-maintenance` (renovate/runtime bumps), and `cpn-async` /
-`cpn-swarm` for parallel fan-out of multi-unit work.
+health) and `cpn-maintenance` (renovate/runtime bumps). `cpn-delegate` also
+owns the parallel fan-out of multi-unit work.
 
 ## Quick Start
 
@@ -130,8 +130,7 @@ Operates on code: the authoring family, the local code loop, and the GitHub revi
 | `cpn-dev` | Use when contributing to this repo: issue-first lifecycle, workspace isolation, quality gates, PR workflow, or local Playwright E2E testing. |
 | `cpn-discussion` | Use when opening, answering, converting, or closing a GitHub discussion in this repo: RFC framing, French prose, category by purpose, conversion to issue when converged. |
 | `cpn-edit` | Use when a write-phase change needs authoring conventions: match edited files to a topic in the index and load its reference (TS, console domain code, k8s/helm, prose, GitHub text, skills). |
-| `cpn-issue` | Use when drafting or revising issue titles and descriptions, opening, triaging, or closing an issue in this repo, including epics and their GitHub sub-issues. |
-| `cpn-issue-refine` | Use when iterating a problem to convergence inside its GitHub issue via research and comments before deriving the PR. |
+| `cpn-issue` | Use when drafting, opening, refining, triaging or closing an issue in this repo, including its title, its open questions, epics and their GitHub sub-issues. |
 | `cpn-learn` | Use when turning a source — doc URL, code directory, book, spec, notes — into a skill, or creating, changing or evaluating a catalog skill from scratch: design approval, with/without comparison. |
 | `cpn-milestone` | Use when provisioning, assigning or auditing GitHub milestones: milestone shape and title convention, release planes per org, drift audit, rename backfill. |
 | `cpn-pr` | Use when drafting or revising pull request titles and descriptions, opening, updating or triaging a PR, rebasing its branch, or resolving pull request conflicts in this repo. |
@@ -161,13 +160,11 @@ Operates on information about work: planning, board loops, reporting, context, d
 
 ### Autonomous AI agents
 
-Agent orchestration and substrate: workspaces, fan-out, swarm, identity switching.
+Agent orchestration and substrate: worktrees and parallel fan-out.
 
 | Skill | Description |
 | --- | --- |
-| `cpn-async` | Use when splitting multi-unit work into parallel, isolated git worktrees (depth-tree fan-out) and landing as independent plain `gh pr` merges. |
-| `cpn-delegate` | Use when isolating one unit of work in a fresh git worktree — the default working surface for every implementation unit. |
-| `cpn-swarm` | Use when distributing a task across a cluster of agents over A2A — route by capability need, machine resource, and runner pressure, optionally in a disposable sandbox. |
+| `cpn-delegate` | Use when isolating a unit of work in a git worktree, or splitting work into parallel units for several agents: one worktree, branch and PR per unit. |
 
 ## Development
 

@@ -1,7 +1,20 @@
-# A2A Transport (Hermes)
+# A2A dispatch across machines
 
-Harness-specific A2A setup for Hermes agents. The routing doctrine lives in
-`SKILL.md`; read this when enabling or debugging A2A delivery.
+Read this when units need a machine, a model or a permission that this host
+does not have. For units in one repo on one machine, `references/fan-out.md`
+is enough. The setup below is for Hermes agents.
+
+## Route
+
+1. List the units with the capability and machine each one needs, and record
+   the list in the linked issue before dispatching.
+2. Check that each target answers (its Agent Card) and has room for the unit
+   now. Check again before every dispatch. Never put two heavy units on a
+   loaded host.
+3. Send each unit to the least loaded host that fits. Tell it the same things
+   a local child is told (`references/fan-out.md`, Dispatch).
+4. Re-run each unit's check yourself before you accept its result. Report a
+   stuck unit as `BLOCKED:` with the evidence.
 
 ## Enable
 
@@ -9,7 +22,7 @@ In `config.yaml`: `gateway.platforms.a2a.enabled: true` and a port via
 `extra.port`; list peers under `a2a_agents`. Then `hermes tools enable a2a`
 on each host.
 
-Swarm delivery rides the Hermes `a2a` toolset / inbound JSON-RPC server.
+Delivery rides the Hermes `a2a` toolset / inbound JSON-RPC server.
 
 **Outbound tools (call other agents):**
 

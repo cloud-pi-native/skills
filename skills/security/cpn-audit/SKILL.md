@@ -19,7 +19,7 @@ metadata:
       - monitoring
     related_skills:
       - cpn-issue
-      - cpn-async
+      - cpn-delegate
       - cpn-maintenance
       - cpn-context
 platforms:
@@ -47,7 +47,7 @@ state dir, never into the catalogued ledger.
 1. **Read the surface section**, including its pitfalls and fastlane
    scope. Deepen a read you cannot trust, or a path the feeds do not
    model, in a disposable sandbox, fanning out
-   independent trials with `cpn-async`: promote findings, never the
+   independent trials with `cpn-delegate`: promote findings, never the
    sandbox.
 
 2. **Enumerate** with the surface's command and record its listed fields.

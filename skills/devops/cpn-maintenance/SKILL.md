@@ -126,7 +126,7 @@ ledger toolset.
 4. Record the rollback target before applying anything: the previous
    version/digest/commit/pin and the command that returns to it. An upgrade
    with no named rollback is not ready. Post it as an issue comment
-   per `cpn-issue-refine`, never in the body.
+   per `cpn-issue`, never in the body.
 
 5. Apply in isolation. A `cpn-delegate` workspace off `origin/main`, the
    bump, then the repo's own gate: `nix fmt` plus the eval/build of the

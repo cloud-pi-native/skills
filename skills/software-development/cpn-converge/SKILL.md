@@ -16,7 +16,6 @@ metadata:
     related_skills:
       - cpn-dev
       - cpn-delegate
-      - cpn-async
       - cpn-merge
       - cpn-review
       - cpn-context
@@ -263,7 +262,6 @@ git diff <pre-rebase-head>..<new-head> --stat
 - `cpn-delegate` — isolate before resolving when the main checkout is
   crowded; mandatory fresh-workspace isolation for every implementation
   unit.
-- `cpn-async` — multi-link stacks whose streams each need this loop.
 
 ## Execution ledger
 

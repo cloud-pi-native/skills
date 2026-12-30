@@ -37,12 +37,12 @@ One doctrine, full view (see README "The lifecycle" for the flow diagram):
 dev/test/commit → PR → review/converge → merge → release → docs/wiki**
 
 mapped to skills: `cpn-context` → `cpn-plan`/`cpn-milestone` →
-`cpn-discussion` → `cpn-triage` → `cpn-issue`/`cpn-issue-refine` →
+`cpn-discussion` → `cpn-triage` → `cpn-issue` →
 `cpn-project`/`cpn-iterate` → `cpn-delegate` → `cpn-dev`/`cpn-edit`/
 `cpn-commit`/`cpn-test` → `cpn-pr` → `cpn-review`/`cpn-converge` →
 `cpn-merge` → `cpn-release-notes`/`cpn-release-patch`/`cpn-pi-transition` →
 `cpn-doc`, with `cpn-audit`/`cpn-maintenance` running continuously
-and `cpn-async`/`cpn-swarm` fanning out multi-unit work.
+and `cpn-delegate` fanning out multi-unit work.
 
 The issue body is the problem statement (in French) with acceptance criteria as
 a command-decidable tasklist; the PR proves it. Validate assumptions before

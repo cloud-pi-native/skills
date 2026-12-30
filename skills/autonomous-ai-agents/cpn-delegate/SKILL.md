@@ -1,21 +1,29 @@
 ---
 name: cpn-delegate
 description: >-
-  Use when isolating one unit of work in a fresh git worktree — the default
-  working surface for every implementation unit.
+  Use when isolating a unit of work in a git worktree, or splitting work into
+  parallel units for several agents: one worktree, branch and PR per unit.
 license: Apache-2.0
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Work isolation
+# Work isolation and fan-out
 
-One unit of work = one worktree off `origin/main`. A checkout holding
-unrelated work in progress is never the editing surface.
+One unit of work = one worktree off `origin/main`, one branch, one PR. A
+checkout holding unrelated work in progress is never the editing surface.
 
-Resolve the target repo from the task or the checkout, e.g.
-`gh repo view --json nameWithOwner --jq .nameWithOwner`; worktrees are
-named `<repo>.<topic>`.
+Take the smallest shape that fits:
+
+| Work | Shape |
+| --- | --- |
+| One unit | One worktree, no child agent |
+| Several independent units in one repo | One worktree and one child agent per unit: read `references/fan-out.md` |
+| Many read-only measurements | Child agents without worktrees: `references/fan-out.md`, Measurement |
+| Units that need another machine or model | A2A dispatch: read `references/a2a.md` |
+
+If the harness already opened the session in a fresh worktree or a cloud
+clone, use it. Do not nest a second one.
 
 ## Procedure
 
@@ -23,14 +31,17 @@ named `<repo>.<topic>`.
    inside it:
 
 ```bash
+git fetch origin
 git worktree add ../<repo>.<topic> -b <branch> origin/main
 cd ../<repo>.<topic>
 ```
 
 - `<branch>` = `<type>/<slug>`, prefix matching the commit type
   (`feat/vault-rotation`, `docs/repo-skills`).
-- Pin `origin/main`, never local `main` (stale).
-- `pnpm install` in the worktree: Husky hooks and deps are per-worktree.
+- Name `origin/main` explicitly: without it, git starts from the current
+  `HEAD`.
+- Install dependencies in the worktree (`pnpm install` in `console`): hooks
+  and `node_modules` are per worktree.
 
 2. Implement, commit per `cpn-commit` — one logical change.
 
@@ -53,26 +64,23 @@ git branch -d <branch>
 git fetch --prune
 ```
 
+The queue lands by rebase, so the merged commits have new SHAs and
+`git branch -d` can refuse the branch as unmerged. Use `-D` only once the PR
+reads `MERGED`.
+
 ## Pitfalls
 
 - `rm -rf` on a worktree holding uncommitted work — WIP loss;
   `git worktree remove` refuses unless clean.
-- Basing on local `main` — rebase onto `origin/main` before pushing
-  (`cpn-pr`).
 - Two units in one worktree — out-of-scope fixes become follow-up issues
   (`cpn-dev`).
-
-## Verify
-
-```bash
-git worktree list
-git status --porcelain # clean before switching units
-```
+- One branch checked out in two worktrees — git refuses it; branches are
+  shared by every worktree of the repo.
 
 ## See also
 
 `cpn-dev` (lifecycle, quality gates) · `cpn-commit` · `cpn-pr` ·
-`cpn-merge` (landing, cleanup).
+`cpn-merge` (landing).
 
 - `references/cloud-pi-native.md` — org scope and conventions assumed throughout
   this skill; read first.

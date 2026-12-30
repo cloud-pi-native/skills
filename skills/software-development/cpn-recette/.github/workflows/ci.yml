@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    paths:
+      - 'skills/software-development/cpn-recette/**'
+  pull_request:
+    paths:
+      - 'skills/software-development/cpn-recette/**'
+
+jobs:
+  validate:
+    name: Validate SKILL.md
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check SKILL.md exists
+        run: |
+          test -f skills/software-development/cpn-recette/SKILL.md
+      - name: Check SKILL.md is not empty
+        run: |
+          test -s skills/software-development/cpn-recette/SKILL.md
+      - name: Check SKILL.md has required sections
+        run: |
+          grep -q "^# cpn-recette" skills/software-development/cpn-recette/SKILL.md
+          grep -q "^## 1\. Contexte" skills/software-development/cpn-recette/SKILL.md
+          grep -q "^## 2\. Prérequis" skills/software-development/cpn-recette/SKILL.md

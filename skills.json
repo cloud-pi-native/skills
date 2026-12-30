@@ -120,6 +120,11 @@
       "path": "skills/devops/cpn-release-patch"
     },
     {
+      "name": "cpn-recette",
+      "description": "Use when executing Socle test campaigns on environments like mi-integration or pp-recette: standard procedure, prerequisites, common pitfalls, and REX for non-admin operators.",
+      "path": "skills/software-development/cpn-recette"
+    },
+    {
       "name": "cpn-review",
       "description": "Use when reviewing a PR or reconciling its review threads in this repo: ticket/Epic scope, documentation and downstream impact, French findings, DoD ledger, never merge.",
       "path": "skills/software-development/cpn-review"

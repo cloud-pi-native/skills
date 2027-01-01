@@ -4,10 +4,9 @@ description: >-
   Use when a branch or stack must be rebased onto a moved main, conflicts or
   divergent commits block it, or a PR's review threads and red required checks
   must be settled before landing.
-version: 0.6.1
-author: Automata
 license: Apache-2.0
 metadata:
+  version: 0.6.1
   hermes:
     tags:
       - git
@@ -21,10 +20,6 @@ metadata:
       - cpn-merge
       - cpn-review
       - cpn-context
-platforms:
-  - linux
-  - macos
-  - windows
 ---
 
 # Branch convergence

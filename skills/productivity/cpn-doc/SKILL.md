@@ -6,7 +6,7 @@ description: >-
   (enable it, keep Home.md current, direct push).
 license: Apache-2.0
 metadata:
-  version: 0.1.0
+  version: 0.2.0
 ---
 
 # Project Documentation
@@ -22,6 +22,8 @@ index that links to it.
 - "Add a fiche or an ADR to a cloud-pi-native documentation repo."
 - "Set up / enable the wiki for <repo>."
 - "Add a page to <repo>'s wiki, or backfill technical documentation into it."
+- A work loop reaches its closing step: read `references/record.md`. It says
+  which docs to correct, where the lesson goes and what to report.
 
 Don't use for: content that needs review — the wiki bypasses branch
 protection, so org-sensitive or secret-adjacent material always stays in
@@ -109,5 +111,8 @@ the repo under PR.
   landing, access); read once per session.
 - `references/documentation-repos.md` — when authoring in the two
   documentation repos (fiches, ADRs, landing gates, git pitfalls).
+- `references/record.md` — when a unit of work ends: docs corrected, lesson
+  recorded, one line in the report.
+- `cpn-learn` — how a lesson changes a catalog skill.
 - `references/wiki-home-cdp.md` — when the first wiki page must be
   created from the shell (CDP drive of the web-UI-only step).

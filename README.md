@@ -48,7 +48,7 @@ flowchart LR
 | Review | `cpn-review`, `cpn-converge` | PR verdict against ticket/Epic/docs impact; rebase and reconcile threads on moved main. |
 | Land | `cpn-merge` | The agent proves the DoD ledger, CI and human approval; a person merges. |
 | Release | `cpn-release-notes`, `cpn-release-patch`, `cpn-pi-transition` | RC/stable notes, hotfix backports, PI iteration moves. |
-| Document | `cpn-doc` | Docs repos, ADRs, and the wiki index. |
+| Document | `cpn-doc`, `cpn-learn` | Docs repos, ADRs, and the wiki index; every unit ends by correcting the docs and recording its lesson. |
 
 Continuous org operations run alongside the loop: `cpn-audit` (fleet/org
 health) and `cpn-maintenance` (renovate/runtime bumps). `cpn-delegate` also

@@ -293,7 +293,7 @@ bougé est un changement incomplet.
 - A well-structured issue can still be an implementation plan. Keep its acceptance criteria about the expected result, not the proposed code changes.
 - A documentation link is not proof that its terms were checked; read the relevant content and report unavailable or missing definitions honestly.
 
-## Verify
+## Verification
 
 For a new issue, verify the Socle initialization via `cpn-project`, in addition to:
 

@@ -6,7 +6,7 @@ description: >-
   design approval, with/without comparison.
 license: Apache-2.0
 metadata:
-  version: '0.1.0'
+  version: 0.1.1
 ---
 
 # Skill Creation
@@ -40,7 +40,8 @@ From scratch:
   when the user mentions X."
 - Authoring from an execution the agent just ran — the execution is the
   grounding, not a source to inventory.
-- Reworking, evaluating or standardizing an existing skill.
+- Reworking, evaluating or standardizing an existing skill, including for a
+  lesson that a unit of work left behind (`cpn-doc` `references/record.md`).
 
 ## Procedure
 

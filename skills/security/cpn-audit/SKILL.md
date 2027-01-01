@@ -85,7 +85,11 @@ state dir, never into the catalogued ledger.
    listed and marked resolved in the ledger; the audit closes nothing
    automatically.
 
-8. **Memory loop.** Before reporting: honcho_search this surface's audit
+8. **Record.** Follow `cpn-doc` `references/record.md`: a false positive, a dead
+   vantage or a new check goes in the surface's reference file. The report
+   ends with the `Consigné :` line.
+
+9. **Memory loop.** Before reporting: honcho_search this surface's audit
    and honcho_context for recurring context (findings that recur,
    remediations in flight, known flappers), re-verifying the top open
    items instead of rediscovering them. After reporting: honcho_conclude
@@ -149,14 +153,6 @@ issues filed (links), PRs left open, resolutions since last sweep, top
 open items re-verified. The ledger is updated in the same run: new tracked
 findings, confirmed resolutions, and carry-over.
 
-## See also
-
-- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
-  landing, access); read once per session.
-- `cpn-issue` — issue body shape for filed findings.
-- `cpn-maintenance` (`references/renovate.md`) — owns renovate PR checks;
-  the CI surface drops them.
-
 ## Cleanup
 
 Resources an audit run or fixture eval leaves behind, and their
@@ -200,3 +196,11 @@ delete by name and verify `not found`:
 JSON dumps fetched for offline runs (scrapes, routes,
 certificates, series) live in the scratch or work dir. Remove
 them with the dir; they are point-in-time reads, never state.
+
+## See also
+
+- `cpn-context` `references/cloud-pi-native.md` — org rules (language, commits,
+  landing, access); read once per session.
+- `cpn-issue` — issue body shape for filed findings.
+- `cpn-maintenance` (`references/renovate.md`) — owns renovate PR checks;
+  the CI surface drops them.

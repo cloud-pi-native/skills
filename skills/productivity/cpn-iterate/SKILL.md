@@ -6,7 +6,7 @@ description: >-
   exhausted budget.
 license: Apache-2.0
 metadata:
-  version: '1.0.1'
+  version: 1.1.0
 ---
 
 # Boucle d'itération
@@ -48,9 +48,12 @@ silencieux.
    parallèle.
 3. **Exécuter.** L'unité elle-même est le cycle `cpn-dev`, de bout en bout
    — ce skill ne le re-dérive pas.
-4. **Clore l'itération.** Un bloc de statut par itération : carte prise,
-   résultat de l'unité, preuves (PR, issue). Une carte bloquée est garée
-   avec sa rationale sur la carte (`cpn-project`), pas dans la prose.
+4. **Clore l'itération.** Suivre `cpn-doc` `references/record.md` avant de
+   tirer la carte suivante : la leçon d'une carte peut changer la façon de
+   traiter la prochaine. Puis un bloc de statut par itération : carte prise,
+   résultat de l'unité, preuves (PR, issue) et ligne `Consigné :`. Une carte
+   bloquée est garée avec sa rationale sur la carte (`cpn-project`), pas dans
+   la prose.
 5. **Arrêter ou recommencer.** Une condition d'arrêt (ci-dessous) finit la
    boucle ; sinon, retirer.
 

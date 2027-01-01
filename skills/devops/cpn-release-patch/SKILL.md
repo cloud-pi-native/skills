@@ -96,7 +96,7 @@ that release PR: hand it over per `cpn-merge`.
   also changed between tags — resolve in favor of the milestone PR's intent,
   then re-run the step 3 gates before pushing.
 
-## Verify
+## Verification
 
 `git ls-remote origin refs/heads/hotfix/<x.y.z>` equals `$TIP`, and
 the release-please PR targets `hotfix/<x.y.z>`.

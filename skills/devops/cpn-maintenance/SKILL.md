@@ -4,10 +4,9 @@ description: >-
   Use when maintaining the org's repos, fleet, and runtimes: renovate and
   language dependency bumps, nixpkgs/runtime upgrades, and the issue → PR → land
   → post-merge validation loop.
-version: 0.2.1
-author: Automata
 license: Apache-2.0
 metadata:
+  version: 0.3.0
   hermes:
     tags:
       - maintenance
@@ -24,10 +23,6 @@ metadata:
       - cpn-project
       - cpn-audit
       - cpn-context
-platforms:
-  - linux
-  - macos
-  - windows
 ---
 
 # Maintenance
@@ -151,6 +146,10 @@ applied in an isolated workspace per `cpn-delegate`.
     validation reopens the card, leaves its ledger item unchecked, and lands
     the evidence as a comment.
 
+11. Follow `cpn-doc` `references/record.md`: correct the runbook or page the
+    upgrade made wrong, and record a new trap in the skill that owns the
+    component. A routine bump records nothing, and says so.
+
 ## Format drift
 
 - Run the repo's `nix fmt` BEFORE drafting a content change; if it
@@ -233,7 +232,8 @@ running-state evidence, rollback target, board card state.
 
 ## Memory loop
 
-In memory-equipped environments, close the loop around the report:
+Memory complements step 11 and never replaces it: what others need goes in a
+repo. In memory-equipped environments, close the loop around the report:
 `honcho_search "renovate sweep"` and `honcho_context` before reporting
 reuse recurring context (PRs reported in previous runs and why they are
 stuck, repos with known renovate CI quirks); `honcho_conclude` after it

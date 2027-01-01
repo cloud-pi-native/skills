@@ -4,10 +4,9 @@ description: >-
   Use when working in a cloud-pi-native repo or operating the agent harness
   (Hermes, Mistral Vibe, AutoClaw, dsh): org rules, access probes, which cpn
   skill owns what, and harness references.
-version: 0.4.0
-author: Automata
 license: Apache-2.0
 metadata:
+  version: 0.4.1
   hermes:
     tags:
       - environment
@@ -20,10 +19,6 @@ metadata:
       - cpn-commit
       - cpn-merge
       - cpn-pr
-platforms:
-  - linux
-  - macos
-  - windows
 ---
 
 # Org and harness context
@@ -52,6 +47,8 @@ for AI in software development, and what they mean for an agent.
 | Reviewing a PR | `cpn-review` |
 | Rebases, conflicts, red checks | `cpn-converge` |
 | Merge handover, follow-up | `cpn-merge` |
+| Docs, and the record that closes a unit | `cpn-doc` |
+| Changing a skill, including for a lesson | `cpn-learn` |
 
 When two skills disagree, the owner in this table wins. Report the
 disagreement so the other one gets fixed.
